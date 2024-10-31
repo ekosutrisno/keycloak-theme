@@ -1,8 +1,58 @@
 <#import "field.ftl" as field>
 <#macro userProfileFormFields>
 	<#assign currentGroup="">
-	
-	<#list profile.attributes as attribute>
+	<@field.group name=profile.attributes[0].name label=advancedMsg(profile.attributes[0].displayName!'') error=kcSanitize(messagesPerField.get('${profile.attributes[0].name}'))?no_esc required=profile.attributes[0].required>
+		<div class="${properties.kcInputWrapperClass!}">
+			<#if profile.attributes[0].annotations.inputHelperTextBefore??>
+				<div class="${properties.kcInputHelperTextBeforeClass!}" id="form-help-text-before-${attribute.name}" aria-live="polite">${kcSanitize(advancedMsg(attribute.annotations.inputHelperTextBefore))?no_esc}</div>
+			</#if>
+			<p>${profile.attributes[0].group!}</p>
+			<@inputFieldByType attribute=profile.attributes[0]/>
+			<#if profile.attributes[0].annotations.inputHelperTextAfter??>
+				<div class="${properties.kcInputHelperTextAfterClass!}" id="form-help-text-after-${profile.attributes[0].name}" aria-live="polite">${kcSanitize(advancedMsg(profile.attributes[0].annotations.inputHelperTextAfter))?no_esc}</div>
+			</#if>
+		</div>
+	</@field.group>
+	<@field.group name=profile.attributes[1].name label=advancedMsg(profile.attributes[1].displayName!'') error=kcSanitize(messagesPerField.get('${profile.attributes[1].name}'))?no_esc required=profile.attributes[1].required>
+		<div class="${properties.kcInputWrapperClass!}">
+			<#if profile.attributes[1].annotations.inputHelperTextBefore??>
+				<div class="${properties.kcInputHelperTextBeforeClass!}" id="form-help-text-before-${attribute.name}" aria-live="polite">${kcSanitize(advancedMsg(attribute.annotations.inputHelperTextBefore))?no_esc}</div>
+			</#if>
+			<p>${profile.attributes[0].group!}</p>
+			<@inputFieldByType attribute=profile.attributes[1]/>
+			<#if profile.attributes[1].annotations.inputHelperTextAfter??>
+				<div class="${properties.kcInputHelperTextAfterClass!}" id="form-help-text-after-${profile.attributes[1].name}" aria-live="polite">${kcSanitize(advancedMsg(profile.attributes[1].annotations.inputHelperTextAfter))?no_esc}</div>
+			</#if>
+		</div>
+	</@field.group>
+	<div class="grid lg:grid-cols-2 gap-4">
+		<@field.group name=profile.attributes[2].name label=advancedMsg(profile.attributes[2].displayName!'') error=kcSanitize(messagesPerField.get('${profile.attributes[2].name}'))?no_esc required=profile.attributes[2].required>
+			<div class="${properties.kcInputWrapperClass!}">
+				<#if profile.attributes[2].annotations.inputHelperTextBefore??>
+					<div class="${properties.kcInputHelperTextBeforeClass!}" id="form-help-text-before-${attribute.name}" aria-live="polite">${kcSanitize(advancedMsg(attribute.annotations.inputHelperTextBefore))?no_esc}</div>
+				</#if>
+				<@inputFieldByType attribute=profile.attributes[2]/>
+				<#if profile.attributes[2].annotations.inputHelperTextAfter??>
+					<div class="${properties.kcInputHelperTextAfterClass!}" id="form-help-text-after-${profile.attributes[2].name}" aria-live="polite">${kcSanitize(advancedMsg(profile.attributes[2].annotations.inputHelperTextAfter))?no_esc}</div>
+				</#if>
+			</div>
+		</@field.group>
+		<@field.group name=profile.attributes[3].name label=advancedMsg(profile.attributes[3].displayName!'') error=kcSanitize(messagesPerField.get('${profile.attributes[3].name}'))?no_esc required=profile.attributes[3].required>
+			<div class="${properties.kcInputWrapperClass!}">
+				<#if profile.attributes[3].annotations.inputHelperTextBefore??>
+					<div class="${properties.kcInputHelperTextBeforeClass!}" id="form-help-text-before-${attribute.name}" aria-live="polite">${kcSanitize(advancedMsg(attribute.annotations.inputHelperTextBefore))?no_esc}</div>
+				</#if>
+				<@inputFieldByType attribute=profile.attributes[3]/>
+				<#if profile.attributes[3].annotations.inputHelperTextAfter??>
+					<div class="${properties.kcInputHelperTextAfterClass!}" id="form-help-text-after-${profile.attributes[3].name}" aria-live="polite">${kcSanitize(advancedMsg(profile.attributes[3].annotations.inputHelperTextAfter))?no_esc}</div>
+				</#if>
+			</div>
+		</@field.group>
+	</div>
+		<#nested "beforeField" profile.attributes[0]>
+		<#nested "afterField" profile.attributes[1]>
+
+	<#--  <#list profile.attributes as attribute>
 
 		<#assign group = (attribute.group)!"">
 		<#if group != currentGroup>
@@ -13,7 +63,7 @@
 					data-${key}="${value}"
 				</#list>
 				>
-
+				<p class="text-2xl text-red-600"></p>
 					<#assign groupDisplayHeader=group.displayHeader!"">
 					<#if groupDisplayHeader != "">
 						<#assign groupHeaderText=advancedMsg(groupDisplayHeader)!group>
@@ -49,7 +99,7 @@
 			</div>
 		</@field.group>
 		<#nested "afterField" attribute>
-	</#list>
+	</#list>  -->
 
 	<#list profile.html5DataAnnotations?keys as key>
         <script type="module" src="${url.resourcesPath}/js/${key}.js"></script>
@@ -81,8 +131,9 @@
 </#macro>
 
 <#macro inputTag attribute value>
-	<span class="${properties.kcInputClass} <#if error?has_content>${properties.kcError}</#if>">
-		<input type="<@inputTagType attribute=attribute/>" id="${attribute.name}" name="${attribute.name}" value="${(value!'')}" class="${properties.kcInputClass!}"
+	<span class="<#if error?has_content>${properties.kcError}</#if>">
+		<input type="<@inputTagType attribute=attribute/>" id="${attribute.name}" name="${attribute.name}" value="${(value!'')}" 
+			class="px-4 py-2.5 bg-white text-gray-800 rounded-lg border border-gray-300 focus:outline-none focus:border-purple-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-purple-500 w-full"
 			aria-invalid="<#if messagesPerField.existsError('${attribute.name}')>true</#if>"
 			<#if attribute.readOnly>disabled</#if>
 			<#if attribute.autocomplete??>autocomplete="${attribute.autocomplete}"</#if>
