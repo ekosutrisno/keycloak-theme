@@ -27,11 +27,11 @@
                             </div>
                         </#if>
 
-                        <div>
-                            <#if realm.rememberMe && !usernameHidden??>
+                        <#if realm.rememberMe && !usernameHidden??>
+                            <div class="mt-4">
                                 <@field.checkbox name="rememberMe" label=msg("rememberMe") value=login.rememberMe?? />
-                            </#if>
-                        </div>
+                            </div>
+                        </#if>
 
                         <@buttons.loginButton />
                     </form>
@@ -41,8 +41,10 @@
 
     <#elseif section = "info" >
         <#if realm.password && realm.registrationAllowed && !registrationDisabled??>
-            <div id="kc-registration">
-                <span>${msg("noAccount")} <a href="${url.registrationUrl}">${msg("doRegister")}</a></span>
+            <div id="kc-registration-container" class="text-gray-600 text-center mt-4">
+                <div id="kc-registration">
+                    <span>${msg("noAccount")} <a href="${url.registrationUrl}" class="text-brand-600">${msg("doRegister")}</a></span>
+                </div>
             </div>
         </#if>
     <#elseif section = "socialProviders" >
