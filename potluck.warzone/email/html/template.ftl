@@ -43,9 +43,6 @@
                                             <div style="color: #999999;">
                                                 <p style="font-family: 'Roboto', sans-serif; vertical-align: top; font-size: 12px; text-align: left; line-height: 125%;" valign="top" align="center">
                                                     <span style="text-align: center;">This email was sent by ${realmName}.</span>
-                                                    <span style="text-align: center;">${realmName} is licensed and monitored by the relevant authorized authorities.</span>
-                                                </p>
-                                                <p style="font-family: 'Roboto', sans-serif; vertical-align: top; font-size: 12px; text-align: left; line-height: 125%;" valign="top" align="center">
                                                     <span style="text-align: center;">If you have any questions or concerns, please contact us at support@email.com.</span>
                                                 </p>
                                             </div>
