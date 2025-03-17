@@ -55,7 +55,7 @@ Customized Pages:
 * Clone this repo
 
 ```sh
-git clone https://github.com/ekosutrisno/keycloak-potluck-warzone-theme.git
+git clone https://gitlab.com/erajayaswasembada/systemarchitect/eraid/eraid-keycloak-theme.git
 ```
 
 * Copy all theme files and folders to the `themes` directory in your Keycloak installation
@@ -105,7 +105,7 @@ services:
     image: quay.io/keycloak/keycloak:26.0.0
     container_name: keycloak
     volumes:
-      - ./potluck-warzone-1.0.0.jar:/opt/keycloak/providers/potluck-warzone-1.0.0.jar
+      - ./eraid-1.0.0.jar:/opt/keycloak/providers/eraid-1.0.0.jar
     environment:
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: admin123

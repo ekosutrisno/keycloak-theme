@@ -994,12 +994,12 @@ select{
   height: 1.75rem;
 }
 
-.h-full{
-  height: 100%;
-}
-
 .h-8{
   height: 2rem;
+}
+
+.h-full{
+  height: 100%;
 }
 
 .max-h-screen{
@@ -1050,6 +1050,10 @@ select{
   width: 1.75rem;
 }
 
+.w-8{
+  width: 2rem;
+}
+
 .w-full{
   width: 100%;
 }
@@ -1061,10 +1065,6 @@ select{
 
 .w-screen{
   width: 100vw;
-}
-
-.w-8{
-  width: 2rem;
 }
 
 .max-w-5xl{
@@ -1098,6 +1098,10 @@ select{
 
 .max-w-xl{
   max-width: 36rem;
+}
+
+.max-w-md{
+  max-width: 28rem;
 }
 
 .flex-1{
@@ -1515,6 +1519,11 @@ select{
 .text-xs{
   font-size: 0.75rem;
   line-height: 1rem;
+}
+
+.text-xl{
+  font-size: 1.25rem;
+  line-height: 1.75rem;
 }
 
 .font-medium{
