@@ -19,4 +19,4 @@ Customized Page:
 
 ## Build Theme into JAR File
 
-Copy `potluck.warzone` folder into `theme` folder and then run `mvn clean package`
+Copy `eraid.v1` folder into `theme` folder and then run `mvn clean package`

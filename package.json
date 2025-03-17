@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "dev": "npx tailwindcss -i ./potluck.warzone/common/resources/css/tailwind.css -o ./potluck.warzone/common/resources/css/styles.css --watch"
+    "dev": "npx tailwindcss -i ./eraid.v1/common/resources/css/tailwind.css -o ./eraid.v1/common/resources/css/styles.css --watch"
   },
   "devDependencies": {
     "@tailwindcss/forms": "^0.5.9",

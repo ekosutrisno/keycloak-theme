@@ -74,7 +74,7 @@ npm run dev
 
 ## Build JAR
 
-* If you make any changes and run `npm run dev`, you need to copy and replace the `potluck.warzone` folder from the root directory to `theme/potluck.warzone`.
+* If you make any changes and run `npm run dev`, you need to copy and replace the `eraid.v1` folder from the root directory to `theme/eraid.v1`.
 * Ensure that Java (`java -version`) and Maven (`mvn -version`) are installed on your machine.
 * Run `mvn clean package`.
 
