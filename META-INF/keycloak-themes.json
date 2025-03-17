@@ -1,0 +1,14 @@
+{
+    "themes": [
+        {
+            "name": "potluck.warzone",
+            "types": [
+                "login",
+                "email",
+                "admin",
+                "welcome",
+                "account"
+            ]
+        }
+    ]
+}
