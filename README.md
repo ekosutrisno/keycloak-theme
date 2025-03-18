@@ -7,6 +7,8 @@ Author: **IT Architecture Team Erajaya**
 * Tested on `Chromium-based` browsers, `Firefox`, and `Safari`.
 * Generated Jar file size under `350kb`.
 
+![Welcome Page](./public/welcome_page.png)
+
 ## Change Theme
 
 Via Realm (Will used by all client by default)
@@ -124,48 +126,16 @@ services:
 
 ## Preview Page
 
-### Login Page
+### Login Admin Page
 
-![Login Page](./public/login.webp)
+![Login Admin Page](./public/login_admin.png)
 
-### Login With OTP Page
+### Login User Page
 
-![Login Page](./public/otp.webp)
+![Login User Page](./public/login_user.png)
 
-### Update Password Page
+### Forgot Password Page
 
-![Login Page](./public/update_password.webp)
-
-### Setup 2FA OTP Page
-
-![Login Page](./public/2fa_config.webp)
-
-### Setup Passkeys
-
-![Login Page](./public/passkeys.webp)
-
-### Setup Recovery Code
-
-![Login Page](./public/recovery_codes.webp)
-
-### Reauthenticate
-
-![Login Page](./public/re_authentication.webp)
-
-### Update Email
-
-![Login Page](./public/update_email.webp)
-
-### Select 2FA
-
-![Login Page](./public/select_login_auth.webp)
-
-### OAuth Consent and Grant
-
-![Login Page](./public/oauth_consent_grant.webp)
-
-### Delete Account
-
-![Login Page](./public/delete_account.webp)
+![Login Forgot Password Page](./public/login_forgot_password.png)
 
 For the Register, forgot password, and others, you can try it out by yourself.
