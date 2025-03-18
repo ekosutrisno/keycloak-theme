@@ -5,12 +5,13 @@ services:
     image: quay.io/keycloak/keycloak:26.1.2
     container_name: keycloak
     volumes:
-      - ./eraid-1.0.0.jar:/opt/keycloak/providers/eraid-1.0.0.jar
+      - ./keycloak.conf:/opt/keycloak/conf/keycloak.conf
+      - ./eraid-1.2.0.jar:/opt/keycloak/providers/eraid-1.2.0.jar
     environment:
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: admin123
     ports:
-      - "8080:8080"
+      - "8888:8080"
     command:
       - start-dev
       - --features=preview

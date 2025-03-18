@@ -3,11 +3,12 @@
         {
             "name": "eraid.v1",
             "types": [
-                "login",
-                "email",
                 "admin",
-                "welcome",
-                "account"
+                "account",
+                "common",
+                "email",
+                "login",
+                "welcome"
             ]
         }
     ]
