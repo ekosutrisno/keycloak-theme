@@ -998,6 +998,10 @@ select{
   height: 2rem;
 }
 
+.h-auto{
+  height: auto;
+}
+
 .h-full{
   height: 100%;
 }
@@ -1088,6 +1092,10 @@ select{
   max-width: max-content;
 }
 
+.max-w-md{
+  max-width: 28rem;
+}
+
 .max-w-screen-2xl{
   max-width: 1536px;
 }
@@ -1098,10 +1106,6 @@ select{
 
 .max-w-xl{
   max-width: 36rem;
-}
-
-.max-w-md{
-  max-width: 28rem;
 }
 
 .flex-1{
@@ -1374,18 +1378,8 @@ select{
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 
-.from-white\/5{
-  --tw-gradient-from: rgb(255 255 255 / 0.05) var(--tw-gradient-from-position);
-  --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position);
-  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
-}
-
 .to-white{
   --tw-gradient-to: #fff var(--tw-gradient-to-position);
-}
-
-.to-white\/75{
-  --tw-gradient-to: rgb(255 255 255 / 0.75) var(--tw-gradient-to-position);
 }
 
 .bg-cover{
@@ -1516,14 +1510,14 @@ select{
   line-height: 1.25rem;
 }
 
-.text-xs{
-  font-size: 0.75rem;
-  line-height: 1rem;
-}
-
 .text-xl{
   font-size: 1.25rem;
   line-height: 1.75rem;
+}
+
+.text-xs{
+  font-size: 0.75rem;
+  line-height: 1rem;
 }
 
 .font-medium{
@@ -1695,6 +1689,16 @@ select{
 
 .shadow-blue-600\/20{
   --tw-shadow-color: rgb(37 99 235 / 0.2);
+  --tw-shadow: var(--tw-shadow-colored);
+}
+
+.shadow-brand-100{
+  --tw-shadow-color: #daecff;
+  --tw-shadow: var(--tw-shadow-colored);
+}
+
+.shadow-brand-100\/50{
+  --tw-shadow-color: rgb(218 236 255 / 0.5);
   --tw-shadow: var(--tw-shadow-colored);
 }
 

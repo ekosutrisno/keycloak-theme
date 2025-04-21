@@ -67,9 +67,22 @@
     </#if>
     <script type="module" src="${url.resourcesPath}/js/passwordVisibility.js"></script>
     <script type="module">
-        import { checkCookiesAndSetTimer } from "${url.resourcesPath}/js/authChecker.js";
-        checkCookiesAndSetTimer("${url.ssoLoginInOtherTabsUrl?no_esc}");
+      import { startSessionPolling } from "${url.resourcesPath}/js/authChecker.js";
+
+      startSessionPolling(
+        "${url.ssoLoginInOtherTabsUrl?no_esc}"
+      );
     </script>
+    <#if authenticationSession?? && authenticationSession.authSessionIdHash?? &&
+      authenticationSession.authSessionIdHash?has_content>
+      <script type="module">
+        import { checkAuthSession } from "${url.resourcesPath}/js/authChecker.js";
+
+        checkAuthSession(
+          "${authenticationSession.authSessionIdHash}"
+        );
+      </script>
+    </#if>
 </head>
 
 <body id="keycloak-bg-custom" class="max-w-screen-2xl mx-auto min-h-screen h-full bg-cover bg-[url(../img/background_white.png)] bg-fixed">
