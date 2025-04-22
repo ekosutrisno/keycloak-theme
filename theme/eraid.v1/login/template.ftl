@@ -85,10 +85,10 @@
     </#if>
 </head>
 
-<body id="keycloak-bg-custom" class="max-w-screen-2xl min-h-screen h-full bg-cover bg-[url(../img/background_white.png)] bg-fixed">
-  <div class="p-6 w-full mx-auto flex flex-col justify-center min-h-screen bg-gradient-to-b from-white/5 to-white/75">
+<body id="keycloak-bg-custom" class="max-w-screen-2xl mx-auto min-h-screen h-full bg-cover bg-[url(../img/background_white.png)] bg-fixed">
+  <div class="p-6 w-full mx-auto flex flex-col justify-center min-h-screen">
     <main class="max-w-sm w-full mx-auto">
-      <header id="kc-header-custom" class="mb-10 font-semibold text-3xl">
+      <header id="kc-header-custom" class="mb-5 font-semibold text-3xl">
         <p class="text-brand-800 text-2xl">${kcSanitize(msg("loginTitleHtml",(realm.displayNameHtml!'')))?no_esc}</p>
       </header>
       <div class="text-slate-700">

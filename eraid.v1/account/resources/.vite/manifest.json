@@ -1,0 +1,98 @@
+{
+  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplay-Bold.woff2": {
+    "file": "assets/RedHatDisplay-Bold-4NfIjmgI.woff2",
+    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplay-Bold.woff2"
+  },
+  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplay-BoldItalic.woff2": {
+    "file": "assets/RedHatDisplay-BoldItalic-pTGisv8w.woff2",
+    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplay-BoldItalic.woff2"
+  },
+  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplay-Medium.woff2": {
+    "file": "assets/RedHatDisplay-Medium-C1BzJLzv.woff2",
+    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplay-Medium.woff2"
+  },
+  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplay-MediumItalic.woff2": {
+    "file": "assets/RedHatDisplay-MediumItalic-ZwmBpJRm.woff2",
+    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplay-MediumItalic.woff2"
+  },
+  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplayVF-Italic.woff2": {
+    "file": "assets/RedHatDisplayVF-Italic-CRpusWc8.woff2",
+    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplayVF-Italic.woff2"
+  },
+  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplayVF.woff2": {
+    "file": "assets/RedHatDisplayVF-CYDHf1NI.woff2",
+    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplayVF.woff2"
+  },
+  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatMono/RedHatMono-Italic.woff2": {
+    "file": "assets/RedHatMono-Italic-CV5TsSDj.woff2",
+    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatMono/RedHatMono-Italic.woff2"
+  },
+  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatMono/RedHatMono-Regular.woff2": {
+    "file": "assets/RedHatMono-Regular-e08YtVYm.woff2",
+    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatMono/RedHatMono-Regular.woff2"
+  },
+  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatMono/RedHatMonoVF-Italic.woff2": {
+    "file": "assets/RedHatMonoVF-Italic-DGQo2ogW.woff2",
+    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatMono/RedHatMonoVF-Italic.woff2"
+  },
+  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatMono/RedHatMonoVF.woff2": {
+    "file": "assets/RedHatMonoVF-C4fMH6Vz.woff2",
+    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatMono/RedHatMonoVF.woff2"
+  },
+  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatText-Italic.woff2": {
+    "file": "assets/RedHatText-Italic-BLl-MYdo.woff2",
+    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatText-Italic.woff2"
+  },
+  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatText-Medium.woff2": {
+    "file": "assets/RedHatText-Medium-CFPgPIaW.woff2",
+    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatText-Medium.woff2"
+  },
+  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatText-MediumItalic.woff2": {
+    "file": "assets/RedHatText-MediumItalic-B14GYUh6.woff2",
+    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatText-MediumItalic.woff2"
+  },
+  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatText-Regular.woff2": {
+    "file": "assets/RedHatText-Regular-BDARZx4I.woff2",
+    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatText-Regular.woff2"
+  },
+  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatTextVF-Italic.woff2": {
+    "file": "assets/RedHatTextVF-Italic-Dkj_WqbA.woff2",
+    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatTextVF-Italic.woff2"
+  },
+  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatTextVF.woff2": {
+    "file": "assets/RedHatTextVF-wYvZ7prR.woff2",
+    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatTextVF.woff2"
+  },
+  "node_modules/@patternfly/react-core/dist/styles/assets/pficon/pf-v5-pficon.woff2": {
+    "file": "assets/pf-v5-pficon-CBHTduMv.woff2",
+    "src": "node_modules/@patternfly/react-core/dist/styles/assets/pficon/pf-v5-pficon.woff2"
+  },
+  "src/main.tsx": {
+    "file": "assets/main-VeMUGg31.js",
+    "name": "main",
+    "src": "src/main.tsx",
+    "isEntry": true,
+    "css": [
+      "assets/main-CWm710vv.css"
+    ],
+    "assets": [
+      "assets/RedHatDisplay-Medium-C1BzJLzv.woff2",
+      "assets/RedHatDisplay-MediumItalic-ZwmBpJRm.woff2",
+      "assets/RedHatDisplay-Bold-4NfIjmgI.woff2",
+      "assets/RedHatDisplay-BoldItalic-pTGisv8w.woff2",
+      "assets/RedHatText-Regular-BDARZx4I.woff2",
+      "assets/RedHatText-Italic-BLl-MYdo.woff2",
+      "assets/RedHatText-Medium-CFPgPIaW.woff2",
+      "assets/RedHatText-MediumItalic-B14GYUh6.woff2",
+      "assets/RedHatMono-Regular-e08YtVYm.woff2",
+      "assets/RedHatMono-Italic-CV5TsSDj.woff2",
+      "assets/RedHatDisplayVF-CYDHf1NI.woff2",
+      "assets/RedHatDisplayVF-Italic-CRpusWc8.woff2",
+      "assets/RedHatTextVF-wYvZ7prR.woff2",
+      "assets/RedHatTextVF-Italic-Dkj_WqbA.woff2",
+      "assets/RedHatMonoVF-C4fMH6Vz.woff2",
+      "assets/RedHatMonoVF-Italic-DGQo2ogW.woff2",
+      "assets/pf-v5-pficon-CBHTduMv.woff2"
+    ]
+  }
+}
