@@ -10,7 +10,7 @@
                 <@userProfileCommons.userProfileFormFields/>
             </div>
             
-            <div id="kc-form-buttons" class="space-x-4 flex items-center justify-end">
+            <div id="kc-form-buttons" class="space-x-4 mt-4 flex items-center justify-end">
                 <#if isAppInitiatedAction??>
                     <@buttons.buttonOutline label="doCancel" name="cancel-aia" id="doCancel" class=[]/>
                     <@buttons.button label="doSubmit" name="doSubmit" id="doSubmit" class=[]/>
