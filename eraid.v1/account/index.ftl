@@ -62,13 +62,15 @@
     </#if>
 
     <style type="text/css">
-      .bg-body {
-        background-image: url("${resourceUrl}/background_white.png");
-        background-repeat: no-repeat;
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
-        min-height: 100vh;
+      @media (min-width: 769px) {
+        .bg-body {
+          background-image: url("${resourceUrl}/background_white.png");
+          background-repeat: no-repeat;
+          background-size: cover;
+          background-position: center;
+          background-attachment: fixed;
+          min-height: 100vh;
+        }
       }
     </style>
   </head>
