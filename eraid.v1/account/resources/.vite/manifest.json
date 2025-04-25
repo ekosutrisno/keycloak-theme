@@ -68,12 +68,12 @@
     "src": "node_modules/@patternfly/react-core/dist/styles/assets/pficon/pf-v5-pficon.woff2"
   },
   "src/main.tsx": {
-    "file": "assets/main-BEMXiP53.js",
+    "file": "assets/main-CNfIzSkX.js",
     "name": "main",
     "src": "src/main.tsx",
     "isEntry": true,
     "css": [
-      "assets/main-CWm710vv.css"
+      "assets/main-CJGWFFUX.css"
     ],
     "assets": [
       "assets/RedHatDisplay-Medium-C1BzJLzv.woff2",
