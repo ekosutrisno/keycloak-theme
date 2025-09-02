@@ -30,7 +30,7 @@
 
                     <ul role="list" class="flex flex-col gap-4 w-full my-4">
                         <#list authenticators.authenticators as authenticator>
-                            <li id="kc-webauthn-authenticator-item-${authenticator?index}" class="ring-1 ring-brand-200 p-2 rounded-md">
+                            <li id="kc-webauthn-authenticator-item-${authenticator?index}" class="ring-1 bg-white ring-brand-200 p-2 rounded-md">
                                 <div id="kc-webauthn-authenticator-label-${authenticator?index}" class="font-medium inline-flex items-center gap-1">
                                     <div>
                                         <#switch authenticator.transports.iconClass>

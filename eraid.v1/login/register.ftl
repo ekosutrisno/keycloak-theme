@@ -88,7 +88,7 @@
                     const match = currentUrl.match(/\/realms\/([^/]+)/);
                     const realmName = match ? match[1] : null;
 
-                    const res = await fetch("http://localhost:4443/api/v1/keycloak/user/"+ realmName +"/validate", {
+                    const res = await fetch("https://sso-dev.azec.co.id/exchange/api/v1/keycloak/user/"+ realmName +"/validate", {
                         method: "GET",
                         headers: { "X-Api-Key": "JXRGQpemYzV5wCD1sXH6hT7pYUedyc" },
                     });

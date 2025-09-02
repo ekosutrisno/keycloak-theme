@@ -5,7 +5,7 @@
 
     <groupId>com.eraid</groupId>
     <artifactId>eraid</artifactId>
-    <version>2.6.0</version>
+    <version>26.3.2</version>
 
     <build>
         <resources>

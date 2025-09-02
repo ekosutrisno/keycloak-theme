@@ -109,7 +109,7 @@
             <div>
               <img src="${resourcesPath}/public/logo_black.svg" alt="${productName} Logo" class="h-20">
             </div>
-            <p class="text-2xl">Welcome to <span class="font-semibold">EraID</span></p>
+            <p class="text-2xl">Welcome to <span class="font-semibold">FoShield</span></p>
             <p class="text-lg mt-5 text-gray-600">Single Sign-On to access multiple systems with one ID & password</p>
             <div class="mt-4 grid md:grid-cols-2 gap-4">
                 <a href="${adminUrl}" target="_blank" class="p-4 rounded-lg bg-gray-50 hover:border-[#1A92C2] transition-all cursor-pointer group hover:bg-white border shadow-xl shadow-gray-300/25">
