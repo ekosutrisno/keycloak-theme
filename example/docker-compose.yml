@@ -2,11 +2,11 @@
 
 services:
   keycloak:
-    image: quay.io/keycloak/keycloak:26.1.2
+    image: quay.io/keycloak/keycloak:26.3.2
     container_name: keycloak
     volumes:
       - ./keycloak.conf:/opt/keycloak/conf/keycloak.conf
-      - ./eraid-2.6.0.jar:/opt/keycloak/providers/eraid-2.6.0.jar
+      - ./eraid-26.3.jar:/opt/keycloak/providers/eraid-26.3.jar
     environment:
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: admin123
