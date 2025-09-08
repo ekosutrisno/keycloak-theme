@@ -60,21 +60,8 @@
         <link rel="modulepreload" href="${resourceUrl}/${import}">
       </#list>
     </#if>
-
-    <style type="text/css">
-      @media (min-width: 769px) {
-        .bg-body {
-          background-image: url("${resourceUrl}/background_white.png");
-          background-repeat: no-repeat;
-          background-size: cover;
-          background-position: center;
-          background-attachment: fixed;
-          min-height: 100vh;
-        }
-      }
-    </style>
   </head>
-  <body class="bg-body" style="overflow: overlay;">
+  <body class="dark:bg-[#121212]" style="overflow: overlay;">
     <div id="app"></div>
     <noscript>JavaScript is required to use the Account Console.</noscript>
     <script id="environment" type="application/json">

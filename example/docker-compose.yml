@@ -6,7 +6,7 @@ services:
     container_name: keycloak
     volumes:
       - ./keycloak.conf:/opt/keycloak/conf/keycloak.conf
-      - ./eraid-26.3.jar:/opt/keycloak/providers/eraid-26.3.jar
+      - ./eraid-26.3.3.jar:/opt/keycloak/providers/eraid-26.3.3.jar
     environment:
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: admin123
