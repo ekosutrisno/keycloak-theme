@@ -106,8 +106,8 @@
       <main class="h-full min-h-screen max-h-screen flex p-4 flex-col items-center justify-center">
         <div class="max-w-xl flex-1 flex flex-col items-center justify-center">
           <div>
-            <img src="${resourcesPath}/public/foshield_black.svg" alt="${productName} Logo" class="h-10 mb-2" />
-            <p class="text-2xl">Welcome to <span class="font-semibold">FoShield</span></p>
+            <img src="${resourcesPath}/public/secura_black.svg" alt="${productName} Logo" class="h-10 mb-2" />
+            <p class="text-2xl">Welcome to <span class="font-semibold">Secura</span></p>
             <p class="text-lg mt-5 text-gray-600">Single Sign-On to access multiple systems with one ID & password</p>
             <div class="mt-4 grid md:grid-cols-2 gap-4">
                 <a href="${adminUrl}" target="_blank" class="p-4 rounded-lg bg-gray-50 hover:border-[#1A92C2] transition-all cursor-pointer group hover:bg-white border shadow-xl shadow-gray-300/25">
@@ -123,7 +123,7 @@
         </div>
         <footer class="flex-shrink-0">
           <div class="text-gray-500 text-sm">
-              <p class="text-center">Copyright © <span id="footer-year"></span> FoShield</p>
+              <p class="text-center">Copyright © <span id="footer-year"></span> Secura</p>
           </div>
           <script>
               document.getElementById("footer-year").textContent = new Date().getFullYear();
