@@ -19,34 +19,40 @@
                 <input type="hidden" id="publicKeyCredentialId" name="publicKeyCredentialId"/>
                 <input type="hidden" id="authenticatorLabel" name="authenticatorLabel"/>
                 <input type="hidden" id="transports" name="transports"/>
+                <input type="hidden" id="authenticatorAttachment" name="authenticatorAttachment"/>
                 <input type="hidden" id="error" name="error"/>
                 <@passwordCommons.logoutOtherSessions/>
             </div>
         </form>
 
+        <#-- Same fields and inputs as Keycloak's base template: webauthnRegister.js fills every
+             hidden field above and reads every input below (tests/webauthn.test.js checks this). -->
         <script type="module">
+            <#outputformat "JavaScript">
             import { registerByWebAuthn } from "${url.resourcesPath}/js/webauthnRegister.js";
             const registerButton = document.getElementById('registerWebAuthn');
             registerButton.addEventListener("click", function() {
                 const input = {
-                    challenge : '${challenge}',
-                    userid : '${userid}',
-                    username : '${username}',
+                    challenge : ${challenge?c},
+                    userid : ${userid?c},
+                    username : ${username?c},
                     signatureAlgorithms : [<#list signatureAlgorithms as sigAlg>${sigAlg?c},</#list>],
-                    rpEntityName : '${rpEntityName}',
-                    rpId : '${rpId}',
-                    attestationConveyancePreference : '${attestationConveyancePreference}',
-                    authenticatorAttachment : '${authenticatorAttachment}',
-                    requireResidentKey : '${requireResidentKey}',
-                    userVerificationRequirement : '${userVerificationRequirement}',
-                    createTimeout : ${createTimeout},
-                    excludeCredentialIds : '${excludeCredentialIds}',
-                    initLabel : "${msg("webauthn-registration-init-label")?no_esc}",
-                    initLabelPrompt : "${msg("webauthn-registration-init-label-prompt")?no_esc}",
-                    errmsg : "${msg("webauthn-unsupported-browser-text")?no_esc}"
+                    rpEntityName : ${rpEntityName?c},
+                    rpId : ${rpId?c},
+                    attestationConveyancePreference : ${attestationConveyancePreference?c},
+                    authenticatorAttachment : ${authenticatorAttachment?c},
+                    requireResidentKey : ${requireResidentKey?c},
+                    residentKey : ${residentKey?c},
+                    userVerificationRequirement : ${userVerificationRequirement?c},
+                    createTimeout : ${createTimeout?c},
+                    excludeCredentialIds : ${excludeCredentialIds?c},
+                    initLabel : ${msg("webauthn-registration-init-label")?c},
+                    initLabelPrompt : ${msg("webauthn-registration-init-label-prompt")?c},
+                    errmsg : ${msg("webauthn-unsupported-browser-text")?c}
                 };
                 registerByWebAuthn(input);
-            });
+            }, { once: true });
+            </#outputformat>
         </script>
 
         <@buttons.actionGroup>

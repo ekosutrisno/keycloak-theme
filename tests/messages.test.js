@@ -116,11 +116,18 @@ describe.skipIf(!haveJars)("account console messages, as the server resolves the
 // shows unfilled placeholders, old wording or worse, so Archscape keeps only its own keys and the few
 // overrides below. Chinese is the exception: Keycloak ships zh_Hans/zh_Hant, Archscape zh_CN/zh_TW, so
 // those files mirror Keycloak's current text instead of being trimmed.
+/** Labels for the two-factor (webauthn) and passwordless passkeys, shared by login and account. */
+const PASSKEY_LABELS = [
+  "webauthn-display-name",
+  "webauthn-help-text",
+  "webauthn-passwordless-display-name",
+  "webauthn-passwordless-help-text",
+];
 const OVERRIDES = {
   // The buttons draw their own arrow, so the labels drop Keycloak's « and ».
   all: ["backToLogin", "backToApplication", "proceedWithAction"],
-  // Archscape's own English wording.
-  en: ["termsText", "emailUpdateConfirmationBodyHtml"],
+  // Archscape's own English wording, and names that tell the two passkey types apart.
+  en: ["termsText", "emailUpdateConfirmationBodyHtml", ...PASSKEY_LABELS],
 };
 const CHINESE = {
   "messages_zh_CN.properties": "messages_zh_Hans.properties",
@@ -146,6 +153,15 @@ describe.skipIf(!haveJars)("login and email messages stay in step with Keycloak"
       });
     }
   }
+
+  it("names the two passkey types differently, the same on the login pages and in the console", () => {
+    const read = (kind) =>
+      parse(readFileSync(join(ROOT, `archscape/${kind}/messages/messages_en.properties`), "utf8"));
+    const login = read("login");
+    const account = read("account");
+    for (const key of PASSKEY_LABELS) expect(login[key], key).toBe(account[key]);
+    expect(login["webauthn-display-name"]).not.toBe(login["webauthn-passwordless-display-name"]);
+  });
 
   it("keeps Archscape's English labels without Keycloak's arrows", () => {
     const own = parse(

@@ -82,19 +82,21 @@
         </div>
 
         <script type="module">
+            <#outputformat "JavaScript">
             import { authenticateByWebAuthn } from "${url.resourcesPath}/js/webauthnAuthenticate.js";
             const authButton = document.getElementById('authenticateWebAuthnButton');
             authButton.addEventListener("click", function() {
                 const input = {
                     isUserIdentified : ${isUserIdentified},
-                    challenge : '${challenge}',
-                    userVerification : '${userVerification}',
-                    rpId : '${rpId}',
-                    createTimeout : ${createTimeout},
-                    errmsg : "${msg("webauthn-unsupported-browser-text")?no_esc}"
+                    challenge : ${challenge?c},
+                    userVerification : ${userVerification?c},
+                    rpId : ${rpId?c},
+                    createTimeout : ${createTimeout?c},
+                    errmsg : ${msg("webauthn-unsupported-browser-text")?c}
                 };
                 authenticateByWebAuthn(input);
-            });
+            }, { once: true });
+            </#outputformat>
         </script>
 
     <#elseif section = "info">
