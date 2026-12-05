@@ -1,51 +1,48 @@
 <!doctype html>
+<#--
+  Secura account console: a React + Tailwind + shadcn/ui app (source in /account-ui), with
+  the same pages, routes and environment as Keycloak's own console (keycloak.v3), and no
+  PatternFly. `vp build account-ui` writes the bundle and .vite/manifest.json to
+  resources/, and Keycloak passes the manifest's entry here as entryScript/entryStyles.
+
+  Variables added after 26.3 have fallbacks, so the same file works on 26.3 to 26.8+.
+-->
 <#-- Keycloak 26.6+ passes localeDir; older 26.x falls back to the RTL languages this theme ships. -->
 <#assign pageDir = localeDir!((["ar", "fa", "he", "ur"]?seq_contains(locale?split("-")[0]))?then("rtl", "ltr"))>
+<#assign darkModeEnabled = darkMode!true>
 <html lang="${locale}" dir="${pageDir}">
-
-<head>
-  <meta charset="utf-8">
-  <base href="${resourceUrl}/">
-  <link rel="icon" type="${properties.favIconType!'image/svg+xml'}"
-    href="${resourceUrl}${properties.favIcon!'/favicon.svg'}">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="${properties.description!'The account ui is a web-based management interface.'}">
-  <title>${properties.title!'account Management'}</title>
-  <script type="importmap">
-      {
-        "imports": {
-          "react": "${resourceCommonUrl}/vendor/react/react.production.min.js",
-          "react/jsx-runtime": "${resourceCommonUrl}/vendor/react/react-jsx-runtime.production.min.js",
-          "react-dom": "${resourceCommonUrl}/vendor/react-dom/react-dom.production.min.js"
-        }
-      }
-    </script>
-  <#if devServerUrl?has_content>
-    <script type="module">
-      import { injectIntoGlobalHook } from "${devServerUrl}/@react-refresh";
-
-      injectIntoGlobalHook(window);
-      window.$RefreshReg$ = () => { };
-      window.$RefreshSig$ = () => (type) => type;
-    </script>
-    <script type="module">
-      import { inject } from "${devServerUrl}/@vite-plugin-checker-runtime";
-
-      inject({
-        overlayConfig: {},
-        base: "/",
-      });
-    </script>
-    <script type="module" src="${devServerUrl}/@vite/client"></script>
-    <script type="module" src="${devServerUrl}/src/main.tsx"></script>
-  </#if>
-  <#if entryStyles?has_content>
-    <#list entryStyles as style>
-      <link rel="stylesheet" href="${resourceUrl}/${style}">
-    </#list>
-  </#if>
-  <#if properties.styles?has_content>
-    <#list properties.styles?split(' ') as style>
+  <head>
+    <meta charset="utf-8">
+    <link rel="icon" type="${properties.favIconType!'image/svg+xml'}" href="${resourceUrl}${properties.favIcon!'/favicon.svg'}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light${darkModeEnabled?then(' dark', '')}">
+    <meta name="description" content="${properties.description!'The Account Console is a web-based interface for managing your account.'}">
+    <#-- An attribute, so FreeMarker's HTML escaping keeps any realm name intact. -->
+    <meta name="secura-realm" content="${realm.displayName!realm.name}">
+    <title>${properties.title!'Account Management'}</title>
+    <#if darkModeEnabled>
+      <#-- Before first paint: the light/dark choice shared with the login pages, else the OS. -->
+      <script>
+        (function () {
+          var stored = null;
+          try { stored = localStorage.getItem("theme"); } catch (e) {}
+          var dark = stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        })();
+      </script>
+    </#if>
+    <#-- keycloak-js needs Web Crypto (PKCE); outside a secure context Keycloak provides a shim. -->
+    <#if (isSecureContext??) && !isSecureContext>
+      <script type="module" src="${resourceCommonUrl}/vendor/web-crypto-shim/web-crypto-shim.js"></script>
+    </#if>
+    <#if entryStyles?has_content>
+      <#list entryStyles as style>
+        <link rel="stylesheet" href="${resourceUrl}/${style}">
+      </#list>
+    </#if>
+    <#if properties.styles?has_content>
+      <#list properties.styles?split(' ') as style>
         <link rel="stylesheet" href="${resourceUrl}/${style}">
       </#list>
     </#if>
@@ -57,13 +54,10 @@
         <script type="module" src="${resourceUrl}/${script}"></script>
       </#list>
     </#if>
-    <#if entryImports?has_content>
-      <#list entryImports as import>
-        <link rel="modulepreload" href="${resourceUrl}/${import}">
-      </#list>
-    </#if>
+    <#-- No entryImports preloads: Keycloak passes the manifest's chunk keys ("_x.js"), not file
+         paths, so they would 404. The entry script imports its chunks itself. -->
   </head>
-  <body class="dark:bg-[#121212]" style="overflow: overlay;">
+  <body data-page-id="account">
     <div id="app"></div>
     <noscript>JavaScript is required to use the Account Console.</noscript>
     <script id="environment" type="application/json">
@@ -76,6 +70,7 @@
         "resourceUrl": "${resourceUrl}",
         "logo": "${properties.logo!""}",
         "logoUrl": "${properties.logoUrl!""}",
+        "darkMode": ${darkModeEnabled?c},
         "baseUrl": "${baseUrl}",
         "locale": "${locale}",
         "referrerName": "${referrerName!""}",
@@ -84,15 +79,17 @@
           "isRegistrationEmailAsUsername": ${realm.registrationEmailAsUsername?c},
           "isEditUserNameAllowed": ${realm.editUsernameAllowed?c},
           "isInternationalizationEnabled": ${realm.isInternationalizationEnabled()?c},
-          "isLinkedAccountsEnabled": ${realm.identityFederationEnabled?c},
+          "isLinkedAccountsEnabled": ${(isLinkedAccountsEnabled!realm.identityFederationEnabled)?c},
           "isMyResourcesEnabled": ${(realm.userManagedAccessAllowed && isAuthorizationEnabled)?c},
-          "isViewOrganizationsEnabled": ${isViewOrganizationsEnabled?c},
-          "deleteAccountAllowed": ${deleteAccountAllowed?c},
-          "updateEmailFeatureEnabled": ${updateEmailFeatureEnabled?c},
-          "updateEmailActionEnabled": ${updateEmailActionEnabled?c},
-          "isViewGroupsEnabled": ${isViewGroupsEnabled?c},
-          "isOid4VciEnabled": ${isOid4VciEnabled?c}
-        }
+          "isViewOrganizationsEnabled": ${(isViewOrganizationsEnabled!false)?c},
+          "deleteAccountAllowed": ${(deleteAccountAllowed!false)?c},
+          "updateEmailFeatureEnabled": ${(updateEmailFeatureEnabled!false)?c},
+          "updateEmailActionEnabled": ${(updateEmailActionEnabled!false)?c},
+          "isViewApplicationsEnabled": ${(isViewApplicationsEnabled!true)?c},
+          "isViewGroupsEnabled": ${(isViewGroupsEnabled!false)?c},
+          "isOid4VciEnabled": ${(isOid4VciEnabled!false)?c}
+        },
+        "scope": "${scope!""}"
       }
     </script>
   </body>

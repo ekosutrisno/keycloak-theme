@@ -1,5 +1,114 @@
 # Changelog
 
+## Unreleased — account console rebuild, no PatternFly
+
+The account console is rebuilt as a React + Tailwind CSS + [shadcn/ui](https://ui.shadcn.com)
+app, and PatternFly is gone from both the login and the account theme.
+
+### Account console
+
+- **Source in `account-ui/`, built into `secura/account/resources/`** with
+  `vp build account-ui`. Keycloak finds the bundle through
+  `.vite/manifest.json`, as it does for its own console.
+- **Same structure as Keycloak 26.8.2's console (`keycloak.v3`):**
+  - The navigation comes from `content.json` with the same paths.
+  - The same environment and feature flags hide pages a realm doesn't enable.
+  - Pages: personal info, signing in, device activity, linked accounts,
+    applications, verifiable credentials, groups, organizations and resources
+    (with sharing, permission requests and editing shares).
+  - The same Account REST API calls, keycloak-js sign-in (PKCE) and message
+    bundles. Strings come from Keycloak's account messages, so every language
+    Keycloak ships is translated.
+- **Components:** shadcn/ui (Radix) components in `account-ui/src/components/ui`,
+  `lucide-react` icons and `sonner` toasts. No PatternFly CSS, fonts or icons, and
+  no vendored React import map.
+- **Layout:** a header with the realm name, a back link to the referring app, a
+  light/dark toggle and a user menu; a sidebar on wide screens and a slide-out
+  menu on narrow ones.
+- **User profile form:** renders every attribute type Keycloak's console supports
+  (text, textarea, select, multiselect, radio, checkbox, multi-value) in its
+  attribute groups. Server validation errors show under the field they belong to.
+- **Light/dark:** follows the OS until the user picks a mode, and shares the
+  `theme` choice in `localStorage` with the login pages.
+- **RTL:** `dir` follows the language, and the layout uses logical properties.
+- **`index.ftl`:** passes the same environment as `keycloak.v3`. Variables added
+  after 26.3 have fallbacks, so it also runs on older 26.x.
+- **New message keys** (`securaDarkMode`, `securaLoading`, `securaNavigation`,
+  `securaOpenNavigation`, `securaPreviousPage`, `securaNextPage`,
+  `securaClearSearch`, `securaRemove`, `securaNoResources`), translated in all 30
+  account languages. Keycloak 26.8.2 ships no strings for the verifiable
+  credentials page, so English ones were added to `messages_en`.
+- **Removed:** the prebuilt PatternFly bundle, its fonts and `css/account.css`.
+
+### Cleanup
+
+- Every remaining `.ftl` file is one Keycloak renders or one a template imports
+  (checked against the 26.8.2 theme JAR), so none was removed.
+- Removed files nothing references:
+  - `login/resources/img/background_white.png` (the old polygon background; the
+    welcome theme keeps its own copy) and `login/resources/img/hero-pattern.svg`.
+  - `common/resources/README.md`, a one-line placeholder.
+
+### Shared design tokens
+
+- The colour, radius and font tokens moved from `tailwind.css` to
+  `secura/common/resources/css/theme.css`. Both the login CSS and the account
+  console import it, so the two themes can't drift apart.
+- Added shadcn's variable names (`--primary`, `--primary-foreground`,
+  `--secondary`, `--popover`, …) on top of the existing tokens. `--primary` is
+  Secura's brand blue.
+
+### Login theme
+
+- **No PatternFly left:**
+  - The password show/hide button uses Secura's own `passwordVisibility.js` and
+    two Lucide icons, instead of Keycloak's script and PatternFly icon classes.
+    Its label says what the next click does ("Show password" / "Hide password").
+  - The required-field markers in `login-config-totp.ftl` use theme classes.
+
+### Build and tests
+
+- `npm run build` builds both the login CSS and the account console;
+  `npm run dev:account` watches the console. `npm run verify` and
+  `npm run package` include it.
+- New tests:
+  - Account console helpers and the user-profile form fields.
+  - The bundle's manifest entry, the `content.json` navigation and the
+    `index.ftl` environment and fallbacks.
+  - No PatternFly in the login or account theme.
+  - The Secura message keys in every account language.
+
+### Verified
+
+- **Keycloak 26.8.2** (Docker), with groups, an organization and user-managed
+  access turned on:
+  - Every page in light and dark, at 1280px and 360px, in en, de and ar (RTL).
+  - Saving the profile, a server validation error on a field, expanding an
+    application, sharing and un-sharing a resource, signing out of all devices
+    (confirmation), the user menu and the light/dark toggle.
+  - No console errors, no failed requests and no untranslated keys.
+- **Keycloak 26.2.5** (Docker): every page loads, which checks the `index.ftl`
+  fallbacks for older 26.x.
+- **Login password toggle:** input type, label and icon switch on click and on
+  Enter.
+
+### Not verified / known limits
+
+- **Your own Keycloak 26.3.2:** not tested against it; 26.2.5 and 26.8.2 were.
+- **Accessibility:** no contrast or keyboard audit of the new console yet. The
+  components are Radix-based (keyboard and ARIA built in), but this wasn't checked
+  page by page.
+- **Custom `content.json` modules:** Keycloak's console can load a page from a
+  custom JS module through the vendored React import map. Secura bundles React
+  and has no import map, so a custom module only works if it brings its own
+  React.
+- **Verifiable credentials strings:** English only, because Keycloak doesn't ship
+  them.
+- **Welcome theme:** `welcome/index.ftl` still uses PatternFly classes. It's
+  outside this scope.
+- **Real devices:** screen readers and real phones weren't tested; mobile was
+  checked at a 360px viewport.
+
 ## Unreleased — visual refresh
 
 A layout and styling refresh of the Secura login and account themes in a shadcn/ui
@@ -35,8 +144,7 @@ Before/after screenshots are kept locally in `docs/screenshots/` (git-ignored).
   - Single centred card with the realm name and logo above it.
   - The language picker sits next to the realm name, with a light/dark toggle
     beside it.
-  - Plain canvas background; the polygon image is no longer used, but the file is
-    kept.
+  - Plain canvas background instead of the polygon image.
 - **Components:**
   - shadcn-sized inputs (36px, 1px border, 3px focus ring).
   - Buttons: one primary per screen; primary actions fill their row.
@@ -84,14 +192,8 @@ Before/after screenshots are kept locally in `docs/screenshots/` (git-ignored).
 
 ### Account console
 
-- New `secura/account/resources/css/account.css`, loaded after the prebuilt bundle
-  through `styles=css/account.css`. It re-points the bundle's colours, type,
-  radius, inputs and buttons at the same tokens, for both light and the bundle's
-  own `pf-v5-theme-dark` mode.
-- **Visual changes:**
-  - The home banner is a calm card instead of a full-bleed blue block.
-  - Sidebar hover is neutral; the accent marks only the active page.
-- `index.ftl` sets `dir`, so RTL locales mirror the console.
+- Restyled the prebuilt PatternFly bundle with `css/account.css`. Replaced by the
+  React + shadcn/ui console above.
 
 ### Keycloak 26+ compatibility
 
@@ -135,13 +237,6 @@ Sources:
   an existing OTP device or passkey, WebAuthn errors, recovery-code entry, IdP
   linking, terms and the OAuth grant screen were styled but not reached in a live
   flow.
-- **Account console strings:** the prebuilt bundle (`account/resources/assets`) has
-  English strings compiled in ("Home", "Welcome back", "Personal",
-  "Account Security", "Light"/"Dark", the footer). A CSS-only change can't
-  translate them; that needs the bundle's source.
-- **Account console sign-in:** the bundle only checks for an existing session and
-  doesn't redirect a signed-out visitor to the login page. This behaviour was
-  already there and is unchanged.
 - **Welcome theme:** `welcome/index.ftl` has hardcoded strings. It's outside this
   scope and unchanged.
 - **Real devices:** screen readers and real mobile devices weren't tested; mobile

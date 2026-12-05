@@ -56,7 +56,7 @@
             <div id="inp-device-name">
                 <div class="mb-2">
                     <label for="form-vertical-name">
-                        <span class="text-gray-700 text-sm">${msg("loginTotpDeviceName")}</span><#if totp.otpCredentials?size gte 1>&nbsp;<span class="pf-v5-c-form__label-required" aria-hidden="true">&#42;</span></#if>
+                        <span class="text-gray-700 text-sm">${msg("loginTotpDeviceName")}</span><#if totp.otpCredentials?size gte 1>&nbsp;<span class="text-destructive" aria-hidden="true">*</span></#if>
                     </label>
                 </div>
                 <input type="text" id="userLabel" name="userLabel" autocomplete="off"
@@ -76,7 +76,7 @@
             <div id="inp-otp-code" class="mt-3">
                 <div class="mb-2">
                     <label for="form-vertical-name">
-                        <span class="text-gray-700 text-sm">${msg("authenticatorCode")}</span>&nbsp;<span class="pf-v5-c-form__label-required" aria-hidden="true">&#42;</span>
+                        <span class="text-gray-700 text-sm">${msg("authenticatorCode")}</span>&nbsp;<span class="text-destructive" aria-hidden="true">*</span>
                     </label>
                 </div>
                 <div class="<#if messagesPerField.existsError('totp')>text-red-600</#if>">

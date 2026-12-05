@@ -1,0 +1,1 @@
+var e=e=>typeof e==`string`&&e.includes("${"),t=e=>e.substring(2,e.length-1);function n(n,r,i,a){let o=r||i,s=e(o)?t(o):o;return n((a?`${a}.${s}`:s)||``,{defaultValue:s??``})}export{n,t as r,e as t};

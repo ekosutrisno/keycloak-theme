@@ -1,0 +1,107 @@
+import { CheckIcon } from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { getGroups } from "@/api/methods";
+import type { Group } from "@/api/representations";
+import { Page } from "@/components/page/Page";
+import { EmptyRow, Section } from "@/components/page/Section";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { useEnvironment } from "@/root/KeycloakContext";
+import { usePromise } from "@/utils/usePromise";
+
+/** Adds the parent groups of each group (inherited membership), as Keycloak's console does. */
+export function withParents(groups: Group[]): Group[] {
+  const result = [...groups];
+  const paths = new Set(groups.map(({ path }) => path));
+  const addParents = (group: Group) => {
+    const parentPath = group.path.slice(0, group.path.lastIndexOf("/"));
+    if (parentPath && !paths.has(parentPath)) {
+      const parent = { name: parentPath.slice(parentPath.lastIndexOf("/") + 1), path: parentPath };
+      result.push(parent);
+      paths.add(parentPath);
+      addParents(parent);
+    }
+  };
+  groups.forEach(addParents);
+  return result;
+}
+
+export default function Groups() {
+  const { t } = useTranslation();
+  const context = useEnvironment();
+  const [groups, setGroups] = useState<Group[]>([]);
+  const [directMembership, setDirectMembership] = useState(false);
+
+  usePromise(
+    (signal) => getGroups({ signal, context }),
+    (result) => setGroups(directMembership ? result : withParents(result)),
+    [directMembership],
+  );
+
+  return (
+    <Page title={t("groups")} description={t("groupDescriptionLabel")}>
+      <Section
+        id="groups-list"
+        title={t("groups")}
+        actions={
+          <div className="flex items-center gap-2">
+            <Checkbox
+              id="directMembership-checkbox"
+              data-testid="directMembership-checkbox"
+              checked={directMembership}
+              onCheckedChange={(checked) => setDirectMembership(checked === true)}
+            />
+            <Label htmlFor="directMembership-checkbox" className="font-normal">
+              {t("directMembership")}
+            </Label>
+          </div>
+        }
+      >
+        {groups.length === 0 ? (
+          <EmptyRow message={t("noGroupsText")} />
+        ) : (
+          <Table aria-label={t("groups")}>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="ps-5">{t("name")}</TableHead>
+                <TableHead>{t("path")}</TableHead>
+                <TableHead className="pe-5">{t("directMembership")}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {groups.map((group, index) => (
+                <TableRow key={group.path}>
+                  <TableCell className="ps-5 font-medium" data-testid={`group[${index}].name`}>
+                    {group.name}
+                  </TableCell>
+                  <TableCell className="text-muted-foreground" id={`${index}-group-path`}>
+                    {group.path}
+                  </TableCell>
+                  <TableCell className="pe-5" id={`${index}-group-directMembership`}>
+                    {group.id != null ? (
+                      <CheckIcon
+                        className="size-4 text-success"
+                        aria-label={t("directMembership")}
+                      />
+                    ) : (
+                      <span className="sr-only">—</span>
+                    )}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        )}
+      </Section>
+    </Page>
+  );
+}

@@ -77,28 +77,42 @@ bin/kc.sh start-dev --features=preview
 npm run dev
 ```
 
+- Rebuild the account console whenever its source in `account-ui/` changes (watch mode, in a second terminal)
+
+```sh
+npm run dev:account
+```
+
+The account console is a React + Tailwind + [shadcn/ui](https://ui.shadcn.com) app with the same pages,
+routes and environment as Keycloak's own console (`keycloak.v3`), and no PatternFly. Keycloak loads it
+through the Vite manifest in `secura/account/resources/.vite/manifest.json`.
+
 ### Project layout
 
 | Path                                       | What it is                                                                           |
 | ------------------------------------------ | ------------------------------------------------------------------------------------ |
 | `secura/`                                  | The theme Keycloak loads (`login`, `account`, `admin`, `email`, `welcome`, `common`) |
-| `secura/common/resources/css/tailwind.css` | Tailwind source: brand colours (`@theme`), alert styles, safelist                    |
+| `secura/common/resources/css/theme.css`    | Design tokens (shadcn variable names, light and dark), shared by login and account   |
+| `secura/common/resources/css/tailwind.css` | Tailwind source for the login pages: alert styles, components, safelist              |
 | `secura/common/resources/css/styles.css`   | Built CSS, written by `vp build` — don't edit by hand                                |
 | `secura/login/resources/js/`               | Theme scripts used by the login pages                                                |
+| `account-ui/`                              | Account console source (React, shadcn/ui components in `src/components/ui`)          |
+| `secura/account/resources/`                | Built account console, written by `vp build account-ui` — don't edit by hand         |
 | `tests/`                                   | Vitest tests (jsdom) for the scripts and the theme structure                         |
 | `vite.config.ts`                           | Vite+ config: build, test, lint and format settings                                  |
 
 ### Scripts
 
-| Command              | What it does                                                            |
-| -------------------- | ----------------------------------------------------------------------- |
-| `npm run dev`        | `vp build --watch` — rebuild `styles.css` on every template/CSS change  |
-| `npm run build`      | `vp build` — clean, minified `styles.css`                               |
-| `npm test`           | `vp test` — run all tests once                                          |
-| `npm run test:watch` | `vp test watch` — re-run tests on change                                |
-| `npm run check`      | `vp check` — format, lint and type check (`vp check --fix` to auto-fix) |
-| `npm run verify`     | check + test + build, run this before committing                        |
-| `npm run package`    | build the CSS and the theme JAR with Maven                              |
+| Command               | What it does                                                            |
+| --------------------- | ----------------------------------------------------------------------- |
+| `npm run dev`         | `vp build --watch` — rebuild `styles.css` on every template/CSS change  |
+| `npm run dev:account` | `vp build account-ui --watch` — rebuild the account console on change   |
+| `npm run build`       | build `styles.css` and the account console                              |
+| `npm test`            | `vp test` — run all tests once                                          |
+| `npm run test:watch`  | `vp test watch` — re-run tests on change                                |
+| `npm run check`       | `vp check` — format, lint and type check (`vp check --fix` to auto-fix) |
+| `npm run verify`      | check + test + build, run this before committing                        |
+| `npm run package`     | build the CSS, the account console and the theme JAR with Maven         |
 
 > In watch mode Tailwind only ever adds classes, so a class you delete stays in `styles.css` until the next `npm run build`.
 
@@ -110,8 +124,10 @@ npm run dev
 - `kcMultivalued.js`: adding, removing and renumbering multi-value fields
 - `authChecker.js`: session polling, redirects and reloads (with fake timers and cookies)
 - `userProfile.js`: annotated inputs that exist on load or are added later, and their cleanup
+- Account console: helpers and the user-profile form fields (`account-ui/src/__tests__`)
 - Theme structure: the theme descriptor, `theme.properties` imports, `<#import>` targets, scripts the templates load,
-  the alert safelist, the built CSS and that no old branding is left
+  the alert safelist, the built CSS, the account console bundle and navigation, that no PatternFly is left in the
+  login or account theme, and that no old branding is left
 
 ## Build JAR
 

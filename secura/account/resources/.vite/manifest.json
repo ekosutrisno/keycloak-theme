@@ -1,98 +1,473 @@
 {
-  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplay-Bold.woff2": {
-    "file": "assets/RedHatDisplay-Bold-4NfIjmgI.woff2",
-    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplay-Bold.woff2"
+  "../node_modules/keycloak-js/lib/keycloak-dpop.js": {
+    "file": "assets/keycloak-dpop-Cwc5jXhp.js",
+    "name": "keycloak-dpop",
+    "src": "../node_modules/keycloak-js/lib/keycloak-dpop.js",
+    "isDynamicEntry": true
   },
-  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplay-BoldItalic.woff2": {
-    "file": "assets/RedHatDisplay-BoldItalic-pTGisv8w.woff2",
-    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplay-BoldItalic.woff2"
+  "_Combination-B7bri7q8.js": {
+    "file": "assets/Combination-B7bri7q8.js",
+    "name": "Combination",
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js",
+      "_react-dom-DPFOS_-n.js",
+      "_dist-D9IYGS5W.js"
+    ]
   },
-  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplay-Medium.woff2": {
-    "file": "assets/RedHatDisplay-Medium-C1BzJLzv.woff2",
-    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplay-Medium.woff2"
+  "_ConfirmDialog-D2xUQrgq.js": {
+    "file": "assets/ConfirmDialog-D2xUQrgq.js",
+    "name": "ConfirmDialog",
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js",
+      "_alert-dialog-BBlYi_re.js"
+    ]
   },
-  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplay-MediumItalic.woff2": {
-    "file": "assets/RedHatDisplay-MediumItalic-ZwmBpJRm.woff2",
-    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplay-MediumItalic.woff2"
+  "_ListToolbar-6BzhHo5w.js": {
+    "file": "assets/ListToolbar-6BzhHo5w.js",
+    "name": "ListToolbar",
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js",
+      "_chevron-right-9lX8fYk8.js",
+      "_x-Ct8Qvii_.js",
+      "_input-A3ozpTuT.js"
+    ]
   },
-  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplayVF-Italic.woff2": {
-    "file": "assets/RedHatDisplayVF-Italic-CRpusWc8.woff2",
-    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplayVF-Italic.woff2"
+  "_Section-C9oLtrSP.js": {
+    "file": "assets/Section-C9oLtrSP.js",
+    "name": "Section",
+    "imports": [
+      "_usePromise-B2wr8xoo.js"
+    ]
   },
-  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplayVF.woff2": {
-    "file": "assets/RedHatDisplayVF-CYDHf1NI.woff2",
-    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatDisplay/RedHatDisplayVF.woff2"
+  "_Trans-Dh7Xxbmq.js": {
+    "file": "assets/Trans-Dh7Xxbmq.js",
+    "name": "Trans",
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js"
+    ]
   },
-  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatMono/RedHatMono-Italic.woff2": {
-    "file": "assets/RedHatMono-Italic-CV5TsSDj.woff2",
-    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatMono/RedHatMono-Italic.woff2"
+  "_alert-dialog-BBlYi_re.js": {
+    "file": "assets/alert-dialog-BBlYi_re.js",
+    "name": "alert-dialog",
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js",
+      "_dist-D9IYGS5W.js",
+      "_dist-vdq4CHLP.js"
+    ]
   },
-  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatMono/RedHatMono-Regular.woff2": {
-    "file": "assets/RedHatMono-Regular-e08YtVYm.woff2",
-    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatMono/RedHatMono-Regular.woff2"
+  "_badge-BEXGLtzE.js": {
+    "file": "assets/badge-BEXGLtzE.js",
+    "name": "badge",
+    "imports": [
+      "_usePromise-B2wr8xoo.js"
+    ]
   },
-  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatMono/RedHatMonoVF-Italic.woff2": {
-    "file": "assets/RedHatMonoVF-Italic-DGQo2ogW.woff2",
-    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatMono/RedHatMonoVF-Italic.woff2"
+  "_check-CuwMGTBp.js": {
+    "file": "assets/check-CuwMGTBp.js",
+    "name": "check",
+    "imports": [
+      "_usePromise-B2wr8xoo.js"
+    ]
   },
-  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatMono/RedHatMonoVF.woff2": {
-    "file": "assets/RedHatMonoVF-C4fMH6Vz.woff2",
-    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatMono/RedHatMonoVF.woff2"
+  "_checkbox-DpZMJ9su.js": {
+    "file": "assets/checkbox-DpZMJ9su.js",
+    "name": "checkbox",
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_check-CuwMGTBp.js",
+      "_usePromise-B2wr8xoo.js",
+      "_dist-D9IYGS5W.js",
+      "_dist-CjsQXOuG.js"
+    ]
   },
-  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatText-Italic.woff2": {
-    "file": "assets/RedHatText-Italic-BLl-MYdo.woff2",
-    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatText-Italic.woff2"
+  "_chevron-right-9lX8fYk8.js": {
+    "file": "assets/chevron-right-9lX8fYk8.js",
+    "name": "chevron-right",
+    "imports": [
+      "_usePromise-B2wr8xoo.js"
+    ]
   },
-  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatText-Medium.woff2": {
-    "file": "assets/RedHatText-Medium-CFPgPIaW.woff2",
-    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatText-Medium.woff2"
+  "_collapsible-Bd1feoVZ.js": {
+    "file": "assets/collapsible-Bd1feoVZ.js",
+    "name": "collapsible",
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js",
+      "_dist-D9IYGS5W.js",
+      "_Combination-B7bri7q8.js"
+    ]
   },
-  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatText-MediumItalic.woff2": {
-    "file": "assets/RedHatText-MediumItalic-B14GYUh6.woff2",
-    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatText-MediumItalic.woff2"
+  "_dialog-mwLZ9jQW.js": {
+    "file": "assets/dialog-mwLZ9jQW.js",
+    "name": "dialog",
+    "imports": [
+      "_x-Ct8Qvii_.js",
+      "_dist-vdq4CHLP.js",
+      "_usePromise-B2wr8xoo.js"
+    ]
   },
-  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatText-Regular.woff2": {
-    "file": "assets/RedHatText-Regular-BDARZx4I.woff2",
-    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatText-Regular.woff2"
+  "_dist-CjsQXOuG.js": {
+    "file": "assets/dist-CjsQXOuG.js",
+    "name": "dist",
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js",
+      "_dist-D9IYGS5W.js"
+    ]
   },
-  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatTextVF-Italic.woff2": {
-    "file": "assets/RedHatTextVF-Italic-Dkj_WqbA.woff2",
-    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatTextVF-Italic.woff2"
+  "_dist-D9IYGS5W.js": {
+    "file": "assets/dist-D9IYGS5W.js",
+    "name": "dist",
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js",
+      "_react-dom-DPFOS_-n.js"
+    ]
   },
-  "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatTextVF.woff2": {
-    "file": "assets/RedHatTextVF-wYvZ7prR.woff2",
-    "src": "node_modules/@patternfly/react-core/dist/styles/assets/fonts/RedHatText/RedHatTextVF.woff2"
+  "_dist-E96aU4Zx.js": {
+    "file": "assets/dist-E96aU4Zx.js",
+    "name": "dist",
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js",
+      "_react-dom-DPFOS_-n.js"
+    ]
   },
-  "node_modules/@patternfly/react-core/dist/styles/assets/pficon/pf-v5-pficon.woff2": {
-    "file": "assets/pf-v5-pficon-CBHTduMv.woff2",
-    "src": "node_modules/@patternfly/react-core/dist/styles/assets/pficon/pf-v5-pficon.woff2"
+  "_dist-vdq4CHLP.js": {
+    "file": "assets/dist-vdq4CHLP.js",
+    "name": "dist",
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js",
+      "_dist-D9IYGS5W.js",
+      "_Combination-B7bri7q8.js"
+    ]
+  },
+  "_dropdown-menu-Dt8bpZLB.js": {
+    "file": "assets/dropdown-menu-Dt8bpZLB.js",
+    "name": "dropdown-menu",
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js",
+      "_react-dom-DPFOS_-n.js",
+      "_check-CuwMGTBp.js",
+      "_dist-D9IYGS5W.js",
+      "_Combination-B7bri7q8.js",
+      "_dist-CjsQXOuG.js"
+    ]
+  },
+  "_external-link-_Vm9_xnv.js": {
+    "file": "assets/external-link-_Vm9_xnv.js",
+    "name": "external-link",
+    "imports": [
+      "_usePromise-B2wr8xoo.js"
+    ]
+  },
+  "_fetchContent-CbmMl3VN.js": {
+    "file": "assets/fetchContent-CbmMl3VN.js",
+    "name": "fetchContent",
+    "imports": [
+      "_usePromise-B2wr8xoo.js"
+    ]
+  },
+  "_formatDate-DqhYqEzB.js": {
+    "file": "assets/formatDate-DqhYqEzB.js",
+    "name": "formatDate"
+  },
+  "_info-D621axbd.js": {
+    "file": "assets/info-D621axbd.js",
+    "name": "info",
+    "imports": [
+      "_usePromise-B2wr8xoo.js"
+    ]
+  },
+  "_input-A3ozpTuT.js": {
+    "file": "assets/input-A3ozpTuT.js",
+    "name": "input",
+    "imports": [
+      "_usePromise-B2wr8xoo.js"
+    ]
+  },
+  "_label-QeYLPRdD.js": {
+    "file": "assets/label-QeYLPRdD.js",
+    "name": "label",
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js",
+      "_dist-D9IYGS5W.js"
+    ]
+  },
+  "_label-wUj6p5wm.js": {
+    "file": "assets/label-wUj6p5wm.js",
+    "name": "label"
+  },
+  "_react-dom-DPFOS_-n.js": {
+    "file": "assets/react-dom-DPFOS_-n.js",
+    "name": "react-dom",
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js"
+    ]
+  },
+  "_rolldown-runtime-Dl_DZoUm.js": {
+    "file": "assets/rolldown-runtime-Dl_DZoUm.js",
+    "name": "rolldown-runtime"
+  },
+  "_table-BpCvCMrP.js": {
+    "file": "assets/table-BpCvCMrP.js",
+    "name": "table",
+    "imports": [
+      "_usePromise-B2wr8xoo.js"
+    ]
+  },
+  "_theme-BPtBfGxd.js": {
+    "file": "assets/theme-BPtBfGxd.js",
+    "name": "theme",
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js"
+    ]
+  },
+  "_useAccountAlerts-BOcJTZk6.js": {
+    "file": "assets/useAccountAlerts-BOcJTZk6.js",
+    "name": "useAccountAlerts",
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js",
+      "_dist-E96aU4Zx.js"
+    ]
+  },
+  "_usePromise-B2wr8xoo.js": {
+    "file": "assets/usePromise-B2wr8xoo.js",
+    "name": "usePromise",
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js"
+    ],
+    "dynamicImports": [
+      "../node_modules/keycloak-js/lib/keycloak-dpop.js"
+    ]
+  },
+  "_x-Ct8Qvii_.js": {
+    "file": "assets/x-Ct8Qvii_.js",
+    "name": "x",
+    "imports": [
+      "_usePromise-B2wr8xoo.js"
+    ]
+  },
+  "src/account-security/DeviceActivity.tsx": {
+    "file": "assets/DeviceActivity-CRysHo1F.js",
+    "name": "DeviceActivity",
+    "src": "src/account-security/DeviceActivity.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js",
+      "_Section-C9oLtrSP.js",
+      "_ConfirmDialog-D2xUQrgq.js",
+      "_badge-BEXGLtzE.js",
+      "_formatDate-DqhYqEzB.js",
+      "_label-wUj6p5wm.js",
+      "_useAccountAlerts-BOcJTZk6.js"
+    ]
+  },
+  "src/account-security/LinkedAccounts.tsx": {
+    "file": "assets/LinkedAccounts-DNEX3fqg.js",
+    "name": "LinkedAccounts",
+    "src": "src/account-security/LinkedAccounts.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js",
+      "_Section-C9oLtrSP.js",
+      "_ListToolbar-6BzhHo5w.js",
+      "_badge-BEXGLtzE.js",
+      "_label-wUj6p5wm.js",
+      "_useAccountAlerts-BOcJTZk6.js"
+    ]
+  },
+  "src/account-security/SigningIn.tsx": {
+    "file": "assets/SigningIn-B6jLAXA8.js",
+    "name": "SigningIn",
+    "src": "src/account-security/SigningIn.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_info-D621axbd.js",
+      "_usePromise-B2wr8xoo.js",
+      "_Trans-Dh7Xxbmq.js",
+      "_Section-C9oLtrSP.js",
+      "_theme-BPtBfGxd.js",
+      "_formatDate-DqhYqEzB.js"
+    ]
+  },
+  "src/applications/Applications.tsx": {
+    "file": "assets/Applications-BbMIkigt.js",
+    "name": "Applications",
+    "src": "src/applications/Applications.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_check-CuwMGTBp.js",
+      "_chevron-right-9lX8fYk8.js",
+      "_external-link-_Vm9_xnv.js",
+      "_info-D621axbd.js",
+      "_usePromise-B2wr8xoo.js",
+      "_Section-C9oLtrSP.js",
+      "_ConfirmDialog-D2xUQrgq.js",
+      "_badge-BEXGLtzE.js",
+      "_collapsible-Bd1feoVZ.js",
+      "_formatDate-DqhYqEzB.js",
+      "_label-wUj6p5wm.js",
+      "_useAccountAlerts-BOcJTZk6.js"
+    ]
+  },
+  "src/content/ContentComponent.tsx": {
+    "file": "assets/ContentComponent-BjCQlNFt.js",
+    "name": "ContentComponent",
+    "src": "src/content/ContentComponent.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js",
+      "_fetchContent-CbmMl3VN.js"
+    ]
+  },
+  "src/groups/Groups.tsx": {
+    "file": "assets/Groups-B9w7hKWw.js",
+    "name": "Groups",
+    "src": "src/groups/Groups.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_check-CuwMGTBp.js",
+      "_usePromise-B2wr8xoo.js",
+      "_Section-C9oLtrSP.js",
+      "_checkbox-DpZMJ9su.js",
+      "_label-QeYLPRdD.js",
+      "_table-BpCvCMrP.js"
+    ]
   },
   "src/main.tsx": {
-    "file": "assets/main-Dtivu8l2.js",
+    "file": "assets/main-BVYgwi5h.js",
     "name": "main",
     "src": "src/main.tsx",
     "isEntry": true,
-    "css": [
-      "assets/main-BsPdCloB.css"
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js",
+      "_react-dom-DPFOS_-n.js",
+      "_dist-E96aU4Zx.js",
+      "_x-Ct8Qvii_.js",
+      "_dist-vdq4CHLP.js",
+      "_theme-BPtBfGxd.js",
+      "_fetchContent-CbmMl3VN.js",
+      "_external-link-_Vm9_xnv.js",
+      "_dist-D9IYGS5W.js",
+      "_Combination-B7bri7q8.js",
+      "_dropdown-menu-Dt8bpZLB.js",
+      "_label-wUj6p5wm.js",
+      "_collapsible-Bd1feoVZ.js"
     ],
-    "assets": [
-      "assets/RedHatDisplay-Medium-C1BzJLzv.woff2",
-      "assets/RedHatDisplay-MediumItalic-ZwmBpJRm.woff2",
-      "assets/RedHatDisplay-Bold-4NfIjmgI.woff2",
-      "assets/RedHatDisplay-BoldItalic-pTGisv8w.woff2",
-      "assets/RedHatText-Regular-BDARZx4I.woff2",
-      "assets/RedHatText-Italic-BLl-MYdo.woff2",
-      "assets/RedHatText-Medium-CFPgPIaW.woff2",
-      "assets/RedHatText-MediumItalic-B14GYUh6.woff2",
-      "assets/RedHatMono-Regular-e08YtVYm.woff2",
-      "assets/RedHatMono-Italic-CV5TsSDj.woff2",
-      "assets/RedHatDisplayVF-CYDHf1NI.woff2",
-      "assets/RedHatDisplayVF-Italic-CRpusWc8.woff2",
-      "assets/RedHatTextVF-wYvZ7prR.woff2",
-      "assets/RedHatTextVF-Italic-Dkj_WqbA.woff2",
-      "assets/RedHatMonoVF-C4fMH6Vz.woff2",
-      "assets/RedHatMonoVF-Italic-DGQo2ogW.woff2",
-      "assets/pf-v5-pficon-CBHTduMv.woff2"
+    "dynamicImports": [
+      "src/personal-info/PersonalInfo.tsx",
+      "src/account-security/SigningIn.tsx",
+      "src/account-security/DeviceActivity.tsx",
+      "src/account-security/LinkedAccounts.tsx",
+      "src/applications/Applications.tsx",
+      "src/verifiable-credentials/VerifiableCredentials.tsx",
+      "src/groups/Groups.tsx",
+      "src/organizations/Organizations.tsx",
+      "src/resources/Resources.tsx",
+      "src/content/ContentComponent.tsx"
+    ],
+    "css": [
+      "assets/main-BSj_9Fgm.css"
+    ]
+  },
+  "src/organizations/Organizations.tsx": {
+    "file": "assets/Organizations-C3FIMeII.js",
+    "name": "Organizations",
+    "src": "src/organizations/Organizations.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js",
+      "_Section-C9oLtrSP.js",
+      "_badge-BEXGLtzE.js",
+      "_table-BpCvCMrP.js"
+    ]
+  },
+  "src/personal-info/PersonalInfo.tsx": {
+    "file": "assets/PersonalInfo-sY-a38Un.js",
+    "name": "PersonalInfo",
+    "src": "src/personal-info/PersonalInfo.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_external-link-_Vm9_xnv.js",
+      "_usePromise-B2wr8xoo.js",
+      "_Section-C9oLtrSP.js",
+      "_label-wUj6p5wm.js",
+      "_dropdown-menu-Dt8bpZLB.js",
+      "_badge-BEXGLtzE.js",
+      "_checkbox-DpZMJ9su.js",
+      "_input-A3ozpTuT.js",
+      "_label-QeYLPRdD.js",
+      "_dist-D9IYGS5W.js",
+      "_dist-CjsQXOuG.js",
+      "_check-CuwMGTBp.js",
+      "_react-dom-DPFOS_-n.js",
+      "_Combination-B7bri7q8.js",
+      "_useAccountAlerts-BOcJTZk6.js"
+    ]
+  },
+  "src/resources/Resources.tsx": {
+    "file": "assets/Resources-B8mq-4uy.js",
+    "name": "Resources",
+    "src": "src/resources/Resources.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_usePromise-B2wr8xoo.js",
+      "_Section-C9oLtrSP.js",
+      "_dist-D9IYGS5W.js",
+      "_dropdown-menu-Dt8bpZLB.js",
+      "_Combination-B7bri7q8.js",
+      "_chevron-right-9lX8fYk8.js",
+      "_external-link-_Vm9_xnv.js",
+      "_ListToolbar-6BzhHo5w.js",
+      "_alert-dialog-BBlYi_re.js",
+      "_badge-BEXGLtzE.js",
+      "_table-BpCvCMrP.js",
+      "_useAccountAlerts-BOcJTZk6.js",
+      "_dialog-mwLZ9jQW.js",
+      "_input-A3ozpTuT.js",
+      "_label-QeYLPRdD.js",
+      "_x-Ct8Qvii_.js",
+      "_Trans-Dh7Xxbmq.js"
+    ]
+  },
+  "src/verifiable-credentials/VerifiableCredentials.tsx": {
+    "file": "assets/VerifiableCredentials-CW5wVDet.js",
+    "name": "VerifiableCredentials",
+    "src": "src/verifiable-credentials/VerifiableCredentials.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-Dl_DZoUm.js",
+      "_external-link-_Vm9_xnv.js",
+      "_usePromise-B2wr8xoo.js",
+      "_Section-C9oLtrSP.js",
+      "_ConfirmDialog-D2xUQrgq.js",
+      "_table-BpCvCMrP.js",
+      "_formatDate-DqhYqEzB.js",
+      "_useAccountAlerts-BOcJTZk6.js",
+      "_dialog-mwLZ9jQW.js",
+      "_label-wUj6p5wm.js"
     ]
   }
 }

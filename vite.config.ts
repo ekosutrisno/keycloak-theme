@@ -8,6 +8,8 @@ const CSS_DIR = "secura/common/resources/css";
 
 export default defineConfig({
   plugins: [tailwindcss()],
+  // For the account console's unit tests (account-ui has its own build config).
+  resolve: { alias: { "@": `${import.meta.dirname}/account-ui/src` } },
 
   build: {
     outDir: CSS_DIR,
@@ -28,7 +30,7 @@ export default defineConfig({
 
   test: {
     environment: "jsdom",
-    include: ["tests/**/*.test.js"],
+    include: ["tests/**/*.test.js", "account-ui/src/**/*.test.{ts,tsx}"],
     restoreMocks: true,
   },
 
