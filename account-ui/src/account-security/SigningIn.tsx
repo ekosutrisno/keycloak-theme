@@ -1,4 +1,11 @@
-import { InfoIcon, TriangleAlertIcon } from "lucide-react";
+import {
+  InfoIcon,
+  KeyRoundIcon,
+  type LucideIcon,
+  ShieldCheckIcon,
+  SmartphoneIcon,
+  TriangleAlertIcon,
+} from "lucide-react";
 import { Fragment, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { getCredentials } from "@/api/methods";
@@ -8,10 +15,9 @@ import type {
   CredentialMetadataRepresentationMessage,
 } from "@/api/representations";
 import { Page } from "@/components/page/Page";
-import { EmptyRow, Section, SectionRow } from "@/components/page/Section";
+import { EmptyRow, RowIcon, Section, SectionGroup, SectionRow } from "@/components/page/Section";
 import { Button } from "@/components/ui/button";
 import { useEnvironment } from "@/root/KeycloakContext";
-import { Spinner } from "@/root/LoadingScreen";
 import { useTheme } from "@/root/theme";
 import { formatDate } from "@/utils/formatDate";
 import { joinPath } from "@/utils/joinPath";
@@ -19,6 +25,13 @@ import { usePromise } from "@/utils/usePromise";
 
 const params = (message: CredentialMetadataRepresentationMessage) =>
   Object.fromEntries((message.parameters ?? []).map((value, index) => [index, value]));
+
+/** The row icon for a credential type without its own artwork. */
+export function credentialIcon(type: string): LucideIcon {
+  if (type === "password") return KeyRoundIcon;
+  if (type === "otp") return SmartphoneIcon;
+  return ShieldCheckIcon;
+}
 
 function CredentialRow({
   meta,
@@ -46,9 +59,9 @@ function CredentialRow({
 
   return (
     <SectionRow id={`cred-${credential.id}`} className="items-start">
-      {showIcon && <img src={icon} alt="" width={40} height={40} className="size-10 shrink-0" />}
-      <div className="flex min-w-48 flex-1 flex-col gap-1" data-testrole="label">
-        <span className="font-medium">{t(credential.userLabel) || t(credential.type)}</span>
+      <RowIcon {...(showIcon ? { src: icon } : { icon: credentialIcon(credential.type) })} />
+      <div className="flex min-w-48 flex-1 flex-col gap-0.5" data-testrole="label">
+        <span className="text-sm font-medium">{t(credential.userLabel) || t(credential.type)}</span>
         {provider && <span className="text-sm text-muted-foreground">{provider}</span>}
         {credential.createdDate && (
           <span className="text-sm text-muted-foreground" data-testrole="created-at">
@@ -102,7 +115,6 @@ function CredentialRow({
           <Button
             variant="outline"
             size="sm"
-            className="text-destructive hover:text-destructive"
             data-testrole="remove"
             // Keycloak asks for confirmation on its own delete-credential page.
             onClick={() => void keycloak.login({ action: `delete_credential:${credential.id}` })}
@@ -121,17 +133,16 @@ export default function SigningIn() {
   const [credentials, setCredentials] = useState<CredentialContainer[]>();
   usePromise((signal) => getCredentials({ signal, context }), setCredentials);
 
-  if (!credentials) return <Spinner />;
+  if (!credentials) {
+    return <Page title={t("signingIn")} description={t("signingInDescription")} loading />;
+  }
 
   const categories = [...new Set(credentials.map((c) => c.category))];
 
   return (
     <Page title={t("signingIn")} description={t("signingInDescription")}>
       {categories.map((category) => (
-        <div key={category} className="flex flex-col gap-4">
-          <h2 className="text-lg font-semibold" id={`${category}-categ-title`}>
-            {t(category)}
-          </h2>
+        <SectionGroup key={category} id={`${category}-categ-title`} title={t(category)}>
           {credentials
             .filter((container) => container.category === category)
             .map((container) => (
@@ -164,6 +175,7 @@ export default function SigningIn() {
                 {container.userCredentialMetadatas.length === 0 ? (
                   <EmptyRow
                     message={t("notSetUp", { name: t(container.displayName) })}
+                    className="py-4"
                     data-testid={`${container.type}/not-set-up`}
                   />
                 ) : (
@@ -178,7 +190,7 @@ export default function SigningIn() {
                 )}
               </Section>
             ))}
-        </div>
+        </SectionGroup>
       ))}
     </Page>
   );

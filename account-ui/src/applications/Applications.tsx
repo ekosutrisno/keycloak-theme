@@ -1,16 +1,15 @@
-import { CheckIcon, ChevronRightIcon, ExternalLinkIcon, InfoIcon } from "lucide-react";
+import { CheckIcon, ChevronDownIcon, ExternalLinkIcon, InfoIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { deleteApplicationSessions, deleteConsent, getApplications } from "@/api/methods";
 import type { ClientRepresentation } from "@/api/representations";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Page } from "@/components/page/Page";
-import { Section } from "@/components/page/Section";
+import { RowIcon, RowText, Section, SectionRow } from "@/components/page/Section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useEnvironment } from "@/root/KeycloakContext";
-import { Spinner } from "@/root/LoadingScreen";
 import { formatDate } from "@/utils/formatDate";
 import { label } from "@/utils/label";
 import { useAccountAlerts } from "@/utils/useAccountAlerts";
@@ -18,7 +17,7 @@ import { usePromise } from "@/utils/usePromise";
 
 function Detail({ term, children }: { term: string; children: ReactNode }) {
   return (
-    <div className="grid gap-1 sm:grid-cols-[12rem_1fr] sm:gap-4">
+    <div className="grid gap-1 md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] md:gap-8">
       <dt className="text-muted-foreground">{term}</dt>
       <dd className="min-w-0 break-words">{children}</dd>
     </div>
@@ -61,7 +60,47 @@ function ApplicationRow({
 
   return (
     <Collapsible className="border-b last:border-b-0" data-testid="applications-list-item">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">
+      <SectionRow className="border-b-0">
+        <RowIcon src={application.logoUri} letter={name} />
+        <RowText
+          title={
+            application.effectiveUrl ? (
+              <a
+                href={application.effectiveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 hover:underline"
+              >
+                {name}
+                <ExternalLinkIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
+              </a>
+            ) : (
+              name
+            )
+          }
+          meta={
+            <>
+              {application.userConsentRequired ? t("thirdPartyApp") : t("internalApp")}
+              {application.offlineAccess ? `, ${t("offlineAccess")}` : ""}
+            </>
+          }
+        />
+        <Badge variant={inUse ? "success" : "secondary"}>
+          {inUse ? t("inUse") : t("notInUse")}
+        </Badge>
+        {inUse && application.clientId !== environment.clientId && (
+          <ConfirmDialog
+            title={t("endApplicationSession")}
+            onContinue={endSession}
+            trigger={
+              <Button variant="outline" size="sm">
+                {t("endApplicationSession")}
+              </Button>
+            }
+          >
+            {t("endApplicationSessionMessage", { name })}
+          </ConfirmDialog>
+        )}
         <CollapsibleTrigger asChild>
           <Button
             variant="ghost"
@@ -69,57 +108,18 @@ function ApplicationRow({
             id={`toggle-${application.clientId}`}
             aria-controls={`content-${application.clientId}`}
             aria-label={t("applicationDetails", { clientId: application.clientId })}
-            className="group -ms-2"
+            className="group -me-1.5"
           >
-            <ChevronRightIcon
+            <ChevronDownIcon
               aria-hidden="true"
-              className="transition-transform group-data-[state=open]:rotate-90 rtl:rotate-180 rtl:group-data-[state=open]:rotate-90"
+              className="transition-transform group-data-[state=open]:rotate-180"
             />
           </Button>
         </CollapsibleTrigger>
-        <div className="min-w-40 flex-[2] font-medium">
-          {application.effectiveUrl ? (
-            <a
-              href={application.effectiveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 text-link hover:underline"
-            >
-              {name}
-              <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
-            </a>
-          ) : (
-            name
-          )}
-        </div>
-        <div className="min-w-32 flex-[2] text-sm text-muted-foreground">
-          {application.userConsentRequired ? t("thirdPartyApp") : t("internalApp")}
-          {application.offlineAccess ? `, ${t("offlineAccess")}` : ""}
-        </div>
-        <div className="min-w-24 flex-1">
-          <Badge variant={inUse ? "success" : "secondary"}>
-            {inUse ? t("inUse") : t("notInUse")}
-          </Badge>
-        </div>
-        <div className="flex min-w-40 flex-[2] justify-end">
-          {inUse && application.clientId !== environment.clientId && (
-            <ConfirmDialog
-              title={t("endApplicationSession")}
-              onContinue={endSession}
-              trigger={
-                <Button variant="outline" size="sm">
-                  {t("endApplicationSession")}
-                </Button>
-              }
-            >
-              {t("endApplicationSessionMessage", { name })}
-            </ConfirmDialog>
-          )}
-        </div>
-      </div>
+      </SectionRow>
       <CollapsibleContent
         id={`content-${application.clientId}`}
-        className="border-t bg-muted/40 px-5 py-4 text-sm"
+        className="border-t bg-muted/40 px-4 py-4 text-sm"
       >
         <dl className="grid gap-3">
           <Detail term={t("client")}>{application.clientId}</Detail>
@@ -204,21 +204,13 @@ export default function Applications() {
     [key],
   );
 
-  if (!applications) return <Spinner />;
+  const header = { title: t("applications"), description: t("applicationsIntroMessage") };
+  if (!applications) return <Page {...header} loading />;
 
   return (
-    <Page title={t("application")} description={t("applicationsIntroMessage")}>
-      <Section id="applications-list" aria-label={t("application")}>
-        <div
-          aria-hidden="true"
-          className="hidden gap-x-4 border-b px-5 py-2.5 text-sm font-medium text-muted-foreground md:flex"
-        >
-          <span className="w-6 shrink-0" />
-          <span className="min-w-40 flex-[2]">{t("name")}</span>
-          <span className="min-w-32 flex-[2]">{t("applicationType")}</span>
-          <span className="min-w-24 flex-1">{t("status")}</span>
-          <span className="min-w-40 flex-[2]" />
-        </div>
+    <Page {...header}>
+      <Section id="applications-list" aria-label={t("applications")}>
+        {/* Never empty: the account console itself is always listed. */}
         {applications.map((application) => (
           <ApplicationRow key={application.clientId} application={application} refresh={refresh} />
         ))}

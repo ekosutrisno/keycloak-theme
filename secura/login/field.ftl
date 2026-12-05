@@ -43,12 +43,13 @@
 <#macro password name label value="" required=false forgotPassword=false fieldName=name autocomplete="off" autofocus=false>
   <#assign error=kcSanitize(messagesPerField.get(fieldName))?no_esc>
   <@group name=name label=label error=error required=required>
-    <div class="flex items-center gap-2 w-full">
+    <#-- The show/hide toggle sits inside the field, at its end. -->
+    <div class="kc-password">
       <div class="w-full">
           <input id="${name}" name="${name}" value="${value}" type="password" autocomplete="${autocomplete}" <#if autofocus>autofocus</#if> aria-invalid="<#if error?has_content>true<#else>false</#if>"<#if error?has_content> aria-describedby="input-error-${name}"</#if>/>
       </div>
       <div>
-        <button class="btn btn-outline btn-icon" type="button" aria-label="${msg('showPassword')}"
+        <button class="btn btn-ghost btn-icon kc-password-toggle" type="button" aria-label="${msg('showPassword')}"
                 aria-controls="${name}" data-password-toggle
                 data-label-show="${msg('showPassword')}" data-label-hide="${msg('hidePassword')}">
             <#-- Lucide "eye" / "eye-off"; js/passwordVisibility.js swaps them. -->
@@ -59,7 +60,7 @@
     </div>
   </@group>
   <#if forgotPassword>
-    <div class="-mt-2 mb-4 flex items-center justify-end text-sm">
+    <div class="-mt-2 mb-4 flex items-center justify-end text-sm kc-forgot">
         <a href="${url.loginResetCredentialsUrl}">${msg("doForgotPassword")}</a>
     </div>
   </#if>

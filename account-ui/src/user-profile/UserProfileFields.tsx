@@ -94,11 +94,9 @@ export function UserProfileFields({ userProfileMetadata, t, ...rest }: UserProfi
               group.displayDescription ? label(t, group.displayDescription, "") : undefined
             }
           >
-            <div className="grid gap-5 px-5 py-5 sm:max-w-xl">
-              {attributes.map((attribute) => (
-                <FormField key={attribute.name} t={t} attribute={attribute} {...rest} />
-              ))}
-            </div>
+            {attributes.map((attribute) => (
+              <FormField key={attribute.name} t={t} attribute={attribute} {...rest} />
+            ))}
           </Section>
         );
       })}

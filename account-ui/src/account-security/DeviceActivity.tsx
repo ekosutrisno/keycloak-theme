@@ -9,11 +9,10 @@ import type {
 } from "@/api/representations";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Page } from "@/components/page/Page";
-import { Section, SectionRow } from "@/components/page/Section";
+import { RowIcon, Section, SectionRow } from "@/components/page/Section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useEnvironment } from "@/root/KeycloakContext";
-import { Spinner } from "@/root/LoadingScreen";
 import { formatDate } from "@/utils/formatDate";
 import { label } from "@/utils/label";
 import { useAccountAlerts } from "@/utils/useAccountAlerts";
@@ -66,7 +65,11 @@ export default function DeviceActivity() {
   const clientNames = (clients: ClientRepresentation[]) =>
     clients.map((c) => (c.clientName ? label(t, c.clientName) : c.clientId)).join(", ");
 
-  if (!devices) return <Spinner />;
+  if (!devices) {
+    return (
+      <Page title={t("deviceActivity")} description={t("signedInDevicesExplanation")} loading />
+    );
+  }
 
   const date = (seconds: number) => formatDate(new Date(seconds * 1000), environment.locale);
   const several = devices.length > 1 || (devices[0]?.sessions.length ?? 0) > 1;
@@ -110,18 +113,16 @@ export default function DeviceActivity() {
               : ` ${device.osVersion}`;
             return (
               <SectionRow key={session.id} data-testid={`row-${index}`} className="items-start">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-                  <Icon className="size-5" aria-hidden="true" />
-                </div>
-                <div className="flex min-w-0 flex-1 flex-col gap-3">
+                <RowIcon icon={Icon} />
+                <div className="flex min-w-0 flex-1 flex-col gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-medium">
+                    <span className="text-sm font-medium">
                       {os}
                       {version} / {session.browser}
                     </span>
                     {session.current && <Badge variant="success">{t("currentSession")}</Badge>}
                   </div>
-                  <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+                  <dl className="grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                     {[
                       [t("ipAddress"), session.ipAddress],
                       [t("lastAccessedOn"), date(session.lastAccess)],

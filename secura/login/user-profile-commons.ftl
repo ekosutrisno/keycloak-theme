@@ -148,6 +148,7 @@
 		name="${attribute.name}"
 		aria-invalid="<#if messagesPerField.existsError('${attribute.name}')>true</#if>"<#if messagesPerField.existsError('${attribute.name}')> aria-describedby="input-error-${attribute.name}"</#if>
 		<#if attribute.readOnly>disabled</#if>
+		data-placeholder="${msg("securaSelectOne")}"
 		<#if attribute.annotations.inputType=='multiselect'>multiple</#if>
 		<#if attribute.annotations.inputTypeSize??>size="${attribute.annotations.inputTypeSize}"</#if>
 	>

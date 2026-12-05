@@ -5,10 +5,10 @@ import { useTranslation } from "react-i18next";
 import { getPersonalInfo, getSupportedLocales, savePersonalInfo } from "@/api/methods";
 import type { UserProfileMetadata } from "@/api/representations";
 import { Page } from "@/components/page/Page";
-import { Section } from "@/components/page/Section";
+import { SaveBar } from "@/components/page/SaveBar";
+import { Section, SectionRow } from "@/components/page/Section";
 import { Button } from "@/components/ui/button";
 import { useEnvironment } from "@/root/KeycloakContext";
-import { Spinner } from "@/root/LoadingScreen";
 import { UserProfileFields } from "@/user-profile/UserProfileFields";
 import {
   beerify,
@@ -18,6 +18,7 @@ import {
 } from "@/user-profile/utils";
 import { useAccountAlerts } from "@/utils/useAccountAlerts";
 import { usePromise } from "@/utils/usePromise";
+import { useUnsavedChanges } from "@/utils/useUnsavedChanges";
 
 export default function PersonalInfo() {
   const { t } = useTranslation();
@@ -64,7 +65,11 @@ export default function PersonalInfo() {
     }
   };
 
-  if (!metadata) return <Spinner />;
+  useUnsavedChanges(formState.isDirty);
+
+  if (!metadata) {
+    return <Page title={t("personalInfo")} description={t("personalInfoDescription")} loading />;
+  }
 
   const allReadOnly = metadata.attributes.every((attribute) => attribute.readOnly);
   const {
@@ -77,7 +82,7 @@ export default function PersonalInfo() {
 
   return (
     <Page title={t("personalInfo")} description={t("personalInfoDescription")}>
-      <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
+      <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
         <UserProfileFields
           t={t}
           form={form}
@@ -102,19 +107,11 @@ export default function PersonalInfo() {
           }
         />
         {!allReadOnly && (
-          <div className="flex flex-wrap gap-2">
-            <Button
-              data-testid="save"
-              id="save-btn"
-              type="submit"
-              disabled={formState.isSubmitting}
-            >
-              {t("save")}
-            </Button>
-            <Button data-testid="cancel" id="cancel-btn" variant="outline" onClick={() => reset()}>
-              {t("cancel")}
-            </Button>
-          </div>
+          <SaveBar
+            dirty={formState.isDirty}
+            submitting={formState.isSubmitting}
+            onReset={() => reset()}
+          />
         )}
       </form>
 
@@ -123,9 +120,9 @@ export default function PersonalInfo() {
           id="delete-account"
           data-testid="delete-account"
           title={t("deleteAccount")}
-          className="border-[color-mix(in_oklab,var(--destructive)_35%,var(--border))]"
+          tone="destructive"
         >
-          <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
+          <SectionRow className="justify-between">
             <p className="flex max-w-prose items-start gap-2 text-sm text-muted-foreground">
               <TriangleAlertIcon
                 className="mt-0.5 size-4 shrink-0 text-destructive"
@@ -141,7 +138,7 @@ export default function PersonalInfo() {
             >
               {t("delete")}
             </Button>
-          </div>
+          </SectionRow>
         </Section>
       )}
     </Page>

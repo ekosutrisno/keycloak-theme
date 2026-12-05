@@ -144,13 +144,11 @@ export function ResourcesTab({ isShared = false }: { isShared?: boolean }) {
         <Table aria-label={t("resources")}>
           <TableHeader>
             <TableRow>
-              {!isShared && <TableHead className="w-10 ps-5" aria-hidden="true" />}
-              <TableHead className={isShared ? "ps-5" : undefined}>{t("resourceName")}</TableHead>
+              {!isShared && <TableHead className="w-10" aria-hidden="true" />}
+              <TableHead>{t("resourceName")}</TableHead>
               <TableHead>{t("application")}</TableHead>
-              <TableHead className="pe-5">
-                {isShared ? t("permissions") : t("permissionRequests")}
-              </TableHead>
-              {!isShared && <TableHead className="pe-5" aria-hidden="true" />}
+              <TableHead>{isShared ? t("permissions") : t("permissionRequests")}</TableHead>
+              {!isShared && <TableHead aria-hidden="true" />}
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -158,7 +156,7 @@ export function ResourcesTab({ isShared = false }: { isShared?: boolean }) {
               <Fragment key={resource._id}>
                 <TableRow>
                   {!isShared && (
-                    <TableCell className="ps-5">
+                    <TableCell>
                       <Button
                         variant="ghost"
                         size="icon-sm"
@@ -175,10 +173,7 @@ export function ResourcesTab({ isShared = false }: { isShared?: boolean }) {
                       </Button>
                     </TableCell>
                   )}
-                  <TableCell
-                    className={isShared ? "ps-5 font-medium" : "font-medium"}
-                    data-testid={`row[${index}].name`}
-                  >
+                  <TableCell className="font-medium" data-testid={`row[${index}].name`}>
                     {resource.name}
                   </TableCell>
                   <TableCell>
@@ -190,7 +185,7 @@ export function ResourcesTab({ isShared = false }: { isShared?: boolean }) {
                       <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
                     </a>
                   </TableCell>
-                  <TableCell className="pe-5">
+                  <TableCell>
                     {isShared ? (
                       <div className="flex flex-wrap gap-1">
                         {resource.scopes.map((scope) => (
@@ -207,7 +202,7 @@ export function ResourcesTab({ isShared = false }: { isShared?: boolean }) {
                     )}
                   </TableCell>
                   {!isShared && (
-                    <TableCell className="pe-5">
+                    <TableCell>
                       <div className="flex justify-end gap-1">
                         <Button
                           variant="ghost"

@@ -1,8 +1,24 @@
+<#--
+  Page footer: copyright, then optional links set in theme.properties, e.g.
+    footerLinks=securaPrivacy|https://example.com/privacy,securaTerms|https://example.com/terms
+  Each label is a message key (or plain text) and its URL, separated by "|".
+-->
 <#macro content>
-<footer class="text-center text-xs text-muted-foreground">
-    <p>© <span id="footer-year"></span> ${realm.displayName!realm.name}</p>
+<footer class="kc-footer">
+    <div class="kc-footer-inner">
+        <p class="kc-footer-copy">&copy; ${.now?string("yyyy")} ${realm.displayName!realm.name}</p>
+        <#if properties.footerLinks?has_content>
+            <nav aria-label="${msg("securaFooterNavigation")}">
+                <ul class="kc-footer-links">
+                    <#list properties.footerLinks?split(",") as link>
+                        <#assign parts = link?split("|")>
+                        <#if parts?size == 2 && parts[1]?trim?has_content>
+                            <li><a href="${parts[1]?trim}" rel="noopener">${msg(parts[0]?trim)}</a></li>
+                        </#if>
+                    </#list>
+                </ul>
+            </nav>
+        </#if>
+    </div>
 </footer>
-<script>
-    document.getElementById("footer-year").textContent = new Date().getFullYear();
-</script>
 </#macro>

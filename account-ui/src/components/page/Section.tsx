@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import type * as React from "react";
 import type { PropsWithChildren, ReactNode } from "react";
 import { cn } from "@/lib/utils";
@@ -7,17 +8,26 @@ type SectionProps = Omit<React.ComponentProps<"section">, "title"> &
     title?: ReactNode;
     description?: ReactNode;
     actions?: ReactNode;
+    /** A strip under the card: a hint on the left, actions on the right. */
+    footer?: ReactNode;
+    /** "destructive" tints the shell red, for a danger zone. */
+    tone?: "default" | "destructive";
     id?: string;
     className?: string;
     /** Heading level for the title; pages use <h2>, nested blocks <h3>. */
     level?: 2 | 3;
   }>;
 
-/** A bordered card that groups related rows, in place of PatternFly's DataList. */
+/**
+ * Every page is built from these: a soft outer shell carrying the heading and actions,
+ * around a white inner card whose rows are split by borders (Archscape / Cloudflare style).
+ */
 export function Section({
   title,
   description,
   actions,
+  footer,
+  tone = "default",
   id,
   className,
   level = 2,
@@ -25,30 +35,70 @@ export function Section({
   ...props
 }: SectionProps) {
   const Heading = level === 2 ? "h2" : "h3";
+  const destructive = tone === "destructive";
   return (
     <section
       aria-labelledby={title && id ? `${id}-title` : undefined}
-      className={cn("rounded-xl border bg-card text-card-foreground shadow-xs", className)}
+      data-slot="section"
+      data-tone={tone}
+      className={cn(
+        "rounded-2xl border bg-muted/70 p-1 text-card-foreground",
+        destructive &&
+          "border-[color-mix(in_oklab,var(--destructive)_30%,var(--border))] bg-destructive/5",
+        className,
+      )}
       {...props}
     >
       {(title || actions) && (
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b px-5 py-4">
-          <div className="flex min-w-0 flex-col gap-1">
+        <div className="flex min-h-10 flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-1.5">
+          <div className="flex min-w-0 flex-col">
             {title && (
               <Heading
                 id={id ? `${id}-title` : undefined}
-                className={cn("font-semibold", level === 2 ? "text-base" : "text-sm")}
+                className={cn(
+                  "text-sm font-medium",
+                  destructive ? "text-destructive" : "text-foreground",
+                )}
               >
                 {title}
               </Heading>
             )}
-            {description && <p className="text-sm text-muted-foreground">{description}</p>}
+            {description && <p className="text-xs text-muted-foreground">{description}</p>}
           </div>
           {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
         </div>
       )}
-      {children}
+      <div
+        data-slot="section-body"
+        className="overflow-hidden rounded-xl border bg-card shadow-card"
+      >
+        {children}
+      </div>
+      {footer && (
+        <div
+          data-slot="section-footer"
+          className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-3 pt-2 pb-1.5 text-xs text-muted-foreground"
+        >
+          {footer}
+        </div>
+      )}
     </section>
+  );
+}
+
+/** Groups related Sections under one heading (Signing in's categories). */
+export function SectionGroup({
+  id,
+  title,
+  children,
+}: PropsWithChildren<{ id: string; title: ReactNode }>) {
+  return (
+    <div className="flex flex-col gap-3" role="group" aria-labelledby={id}>
+      <h2 id={id} className="text-base font-semibold tracking-tight">
+        {title}
+      </h2>
+      {children}
+    </div>
   );
 }
 
@@ -57,7 +107,7 @@ export function SectionRow({ className, children, ...props }: React.ComponentPro
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center gap-x-4 gap-y-2 border-b px-5 py-4 last:border-b-0",
+        "flex flex-wrap items-center gap-x-3 gap-y-2 border-b px-4 py-3 last:border-b-0",
         className,
       )}
       {...props}
@@ -67,11 +117,87 @@ export function SectionRow({ className, children, ...props }: React.ComponentPro
   );
 }
 
-/** The "nothing here" row. */
-export function EmptyRow({ message, ...props }: { message: string } & React.ComponentProps<"div">) {
+/** The leading tile of a row: an icon, an image or a letter, always the same size. */
+export function RowIcon({
+  icon: Icon,
+  src,
+  letter,
+  className,
+}: {
+  icon?: LucideIcon;
+  src?: string;
+  letter?: string;
+  className?: string;
+}) {
   return (
-    <div className="px-5 py-8 text-center text-sm text-muted-foreground" {...props}>
-      {message}
+    <div
+      aria-hidden="true"
+      data-slot="row-icon"
+      className={cn(
+        "flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-muted text-sm font-semibold text-muted-foreground uppercase",
+        className,
+      )}
+    >
+      {src ? (
+        <img src={src} alt="" className="size-6 object-contain" />
+      ) : Icon ? (
+        <Icon className="size-4" />
+      ) : (
+        letter?.slice(0, 1)
+      )}
+    </div>
+  );
+}
+
+/** A row's title with an optional line of muted detail under it. */
+export function RowText({
+  title,
+  meta,
+  className,
+  titleId,
+}: {
+  title: ReactNode;
+  meta?: ReactNode;
+  className?: string;
+  titleId?: string;
+}) {
+  return (
+    <div className={cn("flex min-w-0 flex-1 flex-col", className)}>
+      <span id={titleId} className="truncate text-sm font-medium">
+        {title}
+      </span>
+      {meta && <span className="truncate text-sm text-muted-foreground">{meta}</span>}
+    </div>
+  );
+}
+
+/** The "nothing here" state of a Section: an optional icon, a message and a hint. */
+export function EmptyRow({
+  message,
+  description,
+  icon: Icon,
+  className,
+  ...props
+}: {
+  message: string;
+  description?: ReactNode;
+  icon?: LucideIcon;
+} & React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="empty"
+      className={cn("flex flex-col items-center gap-1 px-4 py-8 text-center", className)}
+      {...props}
+    >
+      {Icon && (
+        <div className="mb-2 flex size-9 items-center justify-center rounded-lg border bg-muted text-muted-foreground">
+          <Icon className="size-4" aria-hidden="true" />
+        </div>
+      )}
+      <p className={cn("text-sm", description ? "font-medium" : "text-muted-foreground")}>
+        {message}
+      </p>
+      {description && <p className="max-w-sm text-sm text-muted-foreground">{description}</p>}
     </div>
   );
 }

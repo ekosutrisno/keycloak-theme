@@ -1,9 +1,10 @@
+import { Building2Icon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getUserOrganizations } from "@/api/methods";
 import type { OrganizationRepresentation } from "@/api/representations";
 import { Page } from "@/components/page/Page";
-import { Section } from "@/components/page/Section";
+import { EmptyRow, Section } from "@/components/page/Section";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -14,7 +15,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useEnvironment } from "@/root/KeycloakContext";
-import { Spinner } from "@/root/LoadingScreen";
 import { usePromise } from "@/utils/usePromise";
 
 export default function Organizations() {
@@ -23,31 +23,31 @@ export default function Organizations() {
   const [organizations, setOrganizations] = useState<OrganizationRepresentation[]>();
   usePromise((signal) => getUserOrganizations({ signal, context }), setOrganizations);
 
-  if (!organizations) return <Spinner />;
+  const header = { title: t("organizations"), description: t("organizationDescription") };
+  if (!organizations) return <Page {...header} loading />;
 
   return (
-    <Page title={t("organizations")} description={t("organizationDescription")}>
-      <Section id="organizations">
+    <Page {...header}>
+      <Section id="organizations" aria-label={t("organizations")}>
         {organizations.length === 0 ? (
-          <div className="px-5 py-10 text-center">
-            <p className="font-medium">{t("emptyUserOrganizations")}</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {t("emptyUserOrganizationsInstructions")}
-            </p>
-          </div>
+          <EmptyRow
+            icon={Building2Icon}
+            message={t("emptyUserOrganizations")}
+            description={t("emptyUserOrganizationsInstructions")}
+          />
         ) : (
           <Table aria-label={t("organizations")}>
             <TableHeader>
               <TableRow>
-                <TableHead className="ps-5">{t("name")}</TableHead>
+                <TableHead>{t("name")}</TableHead>
                 <TableHead>{t("domains")}</TableHead>
-                <TableHead className="pe-5">{t("description")}</TableHead>
+                <TableHead>{t("description")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {organizations.map((org) => (
                 <TableRow key={org.id ?? org.name}>
-                  <TableCell className="ps-5 font-medium">{org.name}</TableCell>
+                  <TableCell className="font-medium">{org.name}</TableCell>
                   <TableCell>
                     <div className="flex flex-wrap gap-1">
                       {org.domains?.map((domain) => {
@@ -60,7 +60,7 @@ export default function Organizations() {
                       })}
                     </div>
                   </TableCell>
-                  <TableCell className="pe-5 whitespace-normal text-muted-foreground">
+                  <TableCell className="whitespace-normal text-muted-foreground">
                     {org.description}
                   </TableCell>
                 </TableRow>

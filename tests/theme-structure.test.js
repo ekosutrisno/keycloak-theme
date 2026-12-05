@@ -93,6 +93,37 @@ describe("styles", () => {
   const built = join(THEME, "common/resources/css/styles.css");
   const alertTypes = ["success", "warning", "error", "info", "general"];
 
+  it("draws alerts like Archscape: card, outline icon per type, red callout for errors", () => {
+    const alert = read(join(THEME, "login/alert.ftl"));
+    for (const type of ["success", "warning", "error"]) {
+      expect(alert, type).toContain(`<#case "${type}">`);
+    }
+    expect(alert).toContain("<#default>");
+    expect(alert).toContain('class="kc-alert-icon"');
+    expect(alert).toMatch(
+      /role="\$\{\(type == 'error' \|\| type == 'warning'\)\?then\('alert', 'status'\)\}"/,
+    );
+    // No more filled, 20px status glyphs.
+    expect(alert).not.toContain('fill="currentColor"');
+    expect(source).toMatch(/@utility alert-base {[^}]*background-color: var\(--card\);/s);
+    expect(source).toMatch(/@utility alert-error {[^}]*var\(--destructive\) 5%/s);
+    for (const rule of [".kc-alert-icon {", ".kc-alert-title {", "@keyframes kc-alert-in"]) {
+      expect(source, rule).toContain(rule);
+    }
+  });
+
+  it("uses the alert macro instead of hand-built alerts", () => {
+    for (const name of [
+      "error.ftl",
+      "login-recovery-authn-code-config.ftl",
+      "delete-account-confirm.ftl",
+    ]) {
+      const file = read(join(THEME, "login", name));
+      expect(file, name).toContain("<@loginAlert.alert");
+      expect(file, name).not.toMatch(/class="[^"]*alert-(error|warning)/);
+    }
+  });
+
   it("safelists every alert type, because alert.ftl builds the class name at runtime", () => {
     expect(read(join(THEME, "login/alert.ftl"))).toContain('class="alert-${message.type}"');
     for (const type of alertTypes) {
@@ -118,6 +149,49 @@ describe("styles", () => {
     }
     expect(css).toContain(".dark{");
     expect(css).toMatch(/--brand:#2270ee/i);
+  });
+
+  it("uses Archscape's neutral primary, radius and button variants", () => {
+    // Near-black primary in light mode, near-white in dark mode; Secura's blue stays as --brand.
+    expect(tokens).toMatch(/:root\s*{[^}]*--primary: oklch\(0\.205 0 0\)/s);
+    expect(tokens).toMatch(/\.dark\s*{[^}]*--primary: oklch\(0\.922 0 0\)/s);
+    expect(tokens).toContain("--radius: 0.75rem;");
+    expect(tokens).toContain("--radius-md: calc(var(--radius) - 2px);");
+    for (const rule of [
+      ".btn-primary {",
+      ".btn-outline {",
+      ".btn-ghost {",
+      ".btn-destructive {",
+      ".btn-sm {",
+    ]) {
+      expect(source, rule).toContain(rule);
+    }
+    // Tinted destructive, a press, and the soft focus ring.
+    expect(source).toMatch(
+      /\.btn-destructive {[^}]*color-mix\(in oklab, var\(--destructive\) 10%/s,
+    );
+    expect(source).toContain("transform: translateY(1px);");
+    // The larger radius scale must not turn checkboxes into circles.
+    expect(source).toMatch(/\.kc-card input\[type="checkbox"\] {\s*border-radius: 4px;/);
+    expect(source).toMatch(/\.btn:focus-visible {[^}]*var\(--ring\) 50%/s);
+  });
+
+  it("styles login fields like Archscape's Input", () => {
+    // Light outline (same grey as borders), soft focus ring, red ring when invalid.
+    expect(tokens).toMatch(/:root\s*{[^}]*--input: oklch\(0\.922 0 0\)/s);
+    expect(tokens).toMatch(/\.dark\s*{[^}]*--input: oklch\(1 0 0 \/ 15%\)/s);
+    expect(source).toMatch(
+      /min-height: 2\.25rem;\s*padding: 0\.25rem 0\.625rem;\s*font-size: 1rem;/,
+    );
+    expect(source).toMatch(/@media \(min-width: 768px\)[^@]*font-size: 0\.875rem;/s);
+    expect(source).toMatch(/\[aria-invalid="true"\] {[^}]*var\(--destructive\) 20%/s);
+    expect(source).toMatch(/:disabled {\s*opacity: 0\.5;/);
+  });
+
+  it("uses only the shared button classes in the login templates' tool buttons", () => {
+    const recovery = read(join(THEME, "login/login-recovery-authn-code-config.ftl"));
+    expect(recovery.match(/class="btn btn-outline btn-sm"/g)).toHaveLength(3);
+    expect(recovery).not.toContain("ring-brand-600");
   });
 
   it("shares one token file (shadcn variable names) between login and account", () => {
@@ -192,7 +266,22 @@ describe("account console", () => {
 
   it("translates Secura's own console strings in every account language", () => {
     const dir = join(THEME, "account/messages");
-    const keys = ["securaDarkMode", "securaNavigation", "securaPreviousPage", "securaNextPage"];
+    const keys = [
+      "securaDarkMode",
+      "securaNavigation",
+      "securaPreviousPage",
+      "securaNextPage",
+      "securaManage",
+      "securaQuickSearch",
+      "securaQuickSearchPlaceholder",
+      "securaPages",
+      "securaRecent",
+      "securaNoResults",
+      "securaCollapseSidebar",
+      "securaExpandSidebar",
+      "securaBreadcrumb",
+      "securaAccountMenu",
+    ];
     for (const file of readdirSync(dir)) {
       for (const key of keys) {
         expect(read(join(dir, file)), `${file} ${key}`).toMatch(new RegExp(`^${key}=\\S`, "m"));
@@ -231,6 +320,96 @@ describe("layout template", () => {
     for (const file of readdirSync(dir)) {
       expect(read(join(dir, file)), file).toMatch(/^securaDarkMode=\S/m);
     }
+  });
+
+  it("translates the layout's own strings in every login language", () => {
+    const dir = join(THEME, "login/messages");
+    const keys = ["securaChangeAccount", "securaSkipToContent", "securaFooterNavigation"];
+    for (const file of readdirSync(dir)) {
+      for (const key of keys) {
+        expect(read(join(dir, file)), `${file} ${key}`).toMatch(new RegExp(`^${key}=\\S`, "m"));
+      }
+    }
+    for (const key of keys) {
+      const used = template + read(join(THEME, "login/footer.ftl"));
+      expect(used).toContain(`msg("${key}")`);
+    }
+  });
+
+  it("draws every login dropdown with the tested select.js (shadcn Select)", () => {
+    expect(template).toContain('<script defer src="${url.resourcesPath}/js/select.js"></script>');
+    expect(existsSync(join(THEME, "login/resources/js/select.js"))).toBe(true);
+    // Profile selects carry the placeholder the custom trigger shows.
+    const commons = read(join(THEME, "login/user-profile-commons.ftl"));
+    expect(commons).toContain('data-placeholder="${msg("securaSelectOne")}"');
+    const dir = join(THEME, "login/messages");
+    for (const file of readdirSync(dir)) {
+      expect(read(join(dir, file)), file).toMatch(/^securaSelectOne=\S/m);
+    }
+    // The popover and trigger styles exist, and the native select is only hidden, not removed.
+    const css = read(join(THEME, "common/resources/css/tailwind.css"));
+    for (const rule of [
+      ".kc-dd-trigger {",
+      ".kc-dd-list {",
+      ".kc-dd-option {",
+      "select.kc-dd-native",
+    ]) {
+      expect(css).toContain(rule);
+    }
+  });
+
+  it("applies light/dark mode with the tested theme.js, blocking in <head>", () => {
+    expect(template).toContain('<script src="${url.resourcesPath}/js/theme.js"></script>');
+    const head = template.slice(0, template.indexOf("</head>"));
+    expect(head).toContain("js/theme.js");
+    // The old inline copy is gone, so there is one implementation to test.
+    expect(template).not.toContain("localStorage.getItem(KEY)");
+  });
+
+  it("has the framed, compact shell: top bar, skip link, nested card with its heading, footer", () => {
+    for (const hook of [
+      'class="kc-topbar"',
+      'class="kc-skip-link"',
+      'href="#kc-card"',
+      'id="kc-card" class="kc-card"',
+      'class="kc-title" id="kc-page-title-custom"',
+      'class="kc-card-shell"',
+      'class="kc-frame"',
+      "<@loginFooter.content/>",
+    ]) {
+      expect(template, hook).toContain(hook);
+    }
+    const css = read(join(THEME, "common/resources/css/tailwind.css"));
+    for (const rule of [
+      ".kc-topbar",
+      ".kc-stage",
+      ".kc-frame",
+      ".kc-card-shell",
+      ".kc-title",
+      ".kc-identity",
+      ".kc-password",
+      ".kc-footer",
+    ]) {
+      expect(css, rule).toContain(`${rule} {`);
+    }
+  });
+
+  it("keeps the heading and the secondary links inside the card", () => {
+    const card = template.slice(
+      template.indexOf('id="kc-card"'),
+      template.indexOf("</main>", template.indexOf('id="kc-card"')),
+    );
+    expect(card).toContain('id="kc-page-title-custom"');
+    expect(card).toContain('<#nested "info">');
+    expect(card).toContain('<#nested "socialProviders">');
+  });
+
+  it("renders the copyright year on the server, with optional footer links", () => {
+    const footer = read(join(THEME, "login/footer.ftl"));
+    expect(footer).toContain('.now?string("yyyy")');
+    expect(footer).not.toContain("<script");
+    expect(footer).toContain("properties.footerLinks");
+    expect(footer).not.toContain("kc-hatch");
   });
 
   it("has no hardcoded heading text", () => {

@@ -1,4 +1,4 @@
-import { CheckIcon } from "lucide-react";
+import { CheckIcon, UsersIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getGroups } from "@/api/methods";
@@ -38,7 +38,7 @@ export function withParents(groups: Group[]): Group[] {
 export default function Groups() {
   const { t } = useTranslation();
   const context = useEnvironment();
-  const [groups, setGroups] = useState<Group[]>([]);
+  const [groups, setGroups] = useState<Group[]>();
   const [directMembership, setDirectMembership] = useState(false);
 
   usePromise(
@@ -47,11 +47,14 @@ export default function Groups() {
     [directMembership],
   );
 
+  const header = { title: t("groups"), description: t("groupDescriptionLabel") };
+  if (!groups) return <Page {...header} loading />;
+
   return (
-    <Page title={t("groups")} description={t("groupDescriptionLabel")}>
+    <Page {...header}>
       <Section
         id="groups-list"
-        title={t("groups")}
+        aria-label={t("groups")}
         actions={
           <div className="flex items-center gap-2">
             <Checkbox
@@ -67,26 +70,26 @@ export default function Groups() {
         }
       >
         {groups.length === 0 ? (
-          <EmptyRow message={t("noGroupsText")} />
+          <EmptyRow icon={UsersIcon} message={t("noGroupsText")} />
         ) : (
           <Table aria-label={t("groups")}>
             <TableHeader>
               <TableRow>
-                <TableHead className="ps-5">{t("name")}</TableHead>
+                <TableHead>{t("name")}</TableHead>
                 <TableHead>{t("path")}</TableHead>
-                <TableHead className="pe-5">{t("directMembership")}</TableHead>
+                <TableHead>{t("directMembership")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {groups.map((group, index) => (
                 <TableRow key={group.path}>
-                  <TableCell className="ps-5 font-medium" data-testid={`group[${index}].name`}>
+                  <TableCell className="font-medium" data-testid={`group[${index}].name`}>
                     {group.name}
                   </TableCell>
                   <TableCell className="text-muted-foreground" id={`${index}-group-path`}>
                     {group.path}
                   </TableCell>
-                  <TableCell className="pe-5" id={`${index}-group-directMembership`}>
+                  <TableCell id={`${index}-group-directMembership`}>
                     {group.id != null ? (
                       <CheckIcon
                         className="size-4 text-success"

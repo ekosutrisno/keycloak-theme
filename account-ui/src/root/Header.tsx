@@ -1,6 +1,13 @@
-import { ExternalLinkIcon, LogOutIcon, MenuIcon, MoonIcon, SunIcon } from "lucide-react";
+import {
+  ChevronRightIcon,
+  ExternalLinkIcon,
+  LogOutIcon,
+  MenuIcon,
+  MoonIcon,
+  SearchIcon,
+  SunIcon,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,10 +18,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { joinPath } from "@/utils/joinPath";
 import { label } from "@/utils/label";
+import { displayName, initials, type TokenProfile } from "@/utils/profile";
 import { useEnvironment } from "./KeycloakContext";
-import { basePath } from "./paths";
 import { useTheme } from "./theme";
 
 function ReferrerLink() {
@@ -22,7 +28,13 @@ function ReferrerLink() {
   const { t } = useTranslation();
   if (!environment.referrerUrl) return null;
   return (
-    <Button variant="link" asChild className="hidden sm:inline-flex" data-testid="referrer-link">
+    <Button
+      variant="ghost"
+      size="sm"
+      asChild
+      className="hidden text-muted-foreground sm:inline-flex"
+      data-testid="referrer-link"
+    >
       <a href={environment.referrerUrl.replace("_hash_", "#")}>
         {t("backTo", {
           app: label(t, environment.referrerName, environment.referrerUrl),
@@ -40,7 +52,8 @@ function ThemeToggle() {
   return (
     <Button
       variant="ghost"
-      size="icon"
+      size="icon-sm"
+      className="text-muted-foreground"
       aria-label={t("securaDarkMode")}
       aria-pressed={dark}
       title={t("securaDarkMode")}
@@ -52,51 +65,46 @@ function ThemeToggle() {
   );
 }
 
-type TokenProfile = {
-  given_name?: string;
-  family_name?: string;
-  name?: string;
-  preferred_username?: string;
-  email?: string;
-  picture?: string;
-};
-
 function UserMenu() {
   const { keycloak, environment } = useEnvironment();
   const { t } = useTranslation();
   const profile = (keycloak.idTokenParsed ?? keycloak.tokenParsed ?? {}) as TokenProfile;
-  const fullName =
-    [profile.given_name, profile.family_name].filter(Boolean).join(" ") ||
-    profile.name ||
-    profile.preferred_username ||
-    "";
-  const initials =
-    fullName
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0]?.toUpperCase())
-      .join("") || "?";
+  const fullName = displayName(profile);
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="h-9 gap-2 px-2" data-testid="options-toggle">
-          <Avatar className="size-7">
+        <Button
+          variant="ghost"
+          className="h-8 gap-2 rounded-full ps-1 pe-1 md:pe-2.5"
+          aria-label={t("securaAccountMenu")}
+          data-testid="options-toggle"
+        >
+          <Avatar className="size-6">
             {profile.picture && <AvatarImage src={profile.picture} alt="" />}
-            <AvatarFallback>{initials}</AvatarFallback>
+            <AvatarFallback className="border bg-muted text-[0.625rem] font-semibold text-foreground">
+              {initials(fullName)}
+            </AvatarFallback>
           </Avatar>
-          <span className="hidden max-w-40 truncate md:inline">{fullName}</span>
+          <span className="hidden max-w-40 truncate text-sm md:inline">{fullName}</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuLabel className="flex flex-col gap-0.5">
-          <span className="truncate">{fullName}</span>
-          {profile.email && (
-            <span className="truncate text-xs font-normal text-muted-foreground">
-              {profile.email}
-            </span>
-          )}
+      <DropdownMenuContent align="end" className="w-60">
+        <DropdownMenuLabel className="flex items-center gap-2.5 py-2">
+          <Avatar className="size-8">
+            {profile.picture && <AvatarImage src={profile.picture} alt="" />}
+            <AvatarFallback className="border bg-muted text-xs font-semibold text-foreground">
+              {initials(fullName)}
+            </AvatarFallback>
+          </Avatar>
+          <span className="flex min-w-0 flex-col gap-0.5">
+            <span className="truncate">{fullName}</span>
+            {profile.email && (
+              <span className="truncate text-xs font-normal text-muted-foreground">
+                {profile.email}
+              </span>
+            )}
+          </span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -111,56 +119,75 @@ function UserMenu() {
   );
 }
 
-type HeaderProps = { onOpenNav: () => void };
+type HeaderProps = {
+  onOpenNav: () => void;
+  onOpenSearch: () => void;
+  /** Message keys of the current page's trail, e.g. ["accountSecurity", "signingIn"]. */
+  trail: string[];
+};
 
-export function Header({ onOpenNav }: HeaderProps) {
+/** The top bar: page trail on the start side, account actions on the end side. */
+export function Header({ onOpenNav, onOpenSearch, trail }: HeaderProps) {
   const { environment } = useEnvironment();
   const { t } = useTranslation();
-  const logo = joinPath(environment.resourceUrl, environment.logo || "favicon.svg");
-  const logoUrl = environment.logoUrl || "/";
-  // As in Keycloak's console, a logoUrl starting with "/" stays inside the console.
-  const internal = logoUrl.startsWith("/");
-  const brand = (
-    <>
-      <img src={logo} alt="" className="size-6 shrink-0" />
-      <span className="truncate font-semibold">{environment.realmDisplayName}</span>
-    </>
-  );
 
   return (
     <header
       data-testid="page-header"
-      className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b bg-card/95 px-3 backdrop-blur supports-[backdrop-filter]:bg-card/80 sm:px-4"
+      className="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-2 border-b border-sidebar-border bg-sidebar/85 px-3 backdrop-blur supports-[backdrop-filter]:bg-sidebar/70 sm:px-4"
     >
       <Button
         variant="ghost"
-        size="icon"
+        size="icon-sm"
         className="lg:hidden"
         aria-label={t("securaOpenNavigation")}
         onClick={onOpenNav}
       >
         <MenuIcon aria-hidden="true" />
       </Button>
-      {internal ? (
-        <Link
-          to={joinPath(basePath(environment), logoUrl)}
-          className="flex min-w-0 items-center gap-2 rounded-md"
-          aria-label={t("logo")}
-        >
-          {brand}
-        </Link>
-      ) : (
-        <a
-          href={logoUrl}
-          className="flex min-w-0 items-center gap-2 rounded-md"
-          aria-label={t("logo")}
-        >
-          {brand}
-        </a>
+
+      {trail.length > 0 && (
+        <nav aria-label={t("securaBreadcrumb")} className="min-w-0">
+          <ol className="flex min-w-0 items-center gap-1.5 text-sm">
+            {trail.map((key, index) => {
+              const last = index === trail.length - 1;
+              return (
+                <li
+                  key={key}
+                  className={
+                    last
+                      ? "flex min-w-0 items-center gap-1.5 font-medium text-foreground"
+                      : "hidden min-w-0 items-center gap-1.5 text-muted-foreground sm:flex"
+                  }
+                  aria-current={last ? "page" : undefined}
+                >
+                  {index > 0 && (
+                    <ChevronRightIcon
+                      className="hidden size-3.5 shrink-0 text-muted-foreground/70 sm:block rtl:rotate-180"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="truncate">{t(key)}</span>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
       )}
+
       <div className="ms-auto flex items-center gap-1">
         <ReferrerLink />
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          className="text-muted-foreground lg:hidden"
+          aria-label={t("securaQuickSearch")}
+          onClick={onOpenSearch}
+        >
+          <SearchIcon aria-hidden="true" />
+        </Button>
         {environment.darkMode && <ThemeToggle />}
+        <span className="mx-1 hidden h-5 w-px bg-border sm:block" aria-hidden="true" />
         <UserMenu />
       </div>
     </header>

@@ -1,4 +1,4 @@
-import { ExternalLinkIcon } from "lucide-react";
+import { ExternalLinkIcon, IdCardIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { deleteVerifiableCredential, getVerifiableCredentials } from "@/api/methods";
@@ -28,7 +28,7 @@ export default function VerifiableCredentials() {
   const context = useEnvironment();
   const { environment, keycloak } = context;
   const { addAlert, addError } = useAccountAlerts();
-  const [credentials, setCredentials] = useState<UserVerifiableCredentialRepresentation[]>([]);
+  const [credentials, setCredentials] = useState<UserVerifiableCredentialRepresentation[]>();
   const [viewing, setViewing] = useState<string>();
   const [key, setKey] = useState(0);
   const refresh = () => setKey((k) => k + 1);
@@ -66,19 +66,25 @@ export default function VerifiableCredentials() {
     void keycloak.login({ action: `verifiable_credential_offer:${config}` });
   };
 
+  const header = {
+    title: t("verifiableCredentials"),
+    description: t("verifiableCredentialsDescription"),
+  };
+  if (!credentials) return <Page {...header} loading />;
+
   return (
-    <Page title={t("verifiableCredentials")} description={t("verifiableCredentialsDescription")}>
+    <Page {...header}>
       <Section id="verifiable-credentials" title={t("myVerifiableCredentials")}>
         {credentials.length === 0 ? (
-          <EmptyRow message={t("noVerifiableCredentials")} />
+          <EmptyRow icon={IdCardIcon} message={t("noVerifiableCredentials")} />
         ) : (
           <Table aria-label={t("verifiableCredentials")}>
             <TableHeader>
               <TableRow>
-                <TableHead className="ps-5">{t("credentialScopeName")}</TableHead>
+                <TableHead>{t("credentialScopeName")}</TableHead>
                 <TableHead>{t("credentialCreatedDate")}</TableHead>
                 <TableHead>{t("credentialUpdatedDate")}</TableHead>
-                <TableHead className="pe-5" aria-hidden="true" />
+                <TableHead aria-hidden="true" />
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -86,10 +92,10 @@ export default function VerifiableCredentials() {
                 const scope = credential.credentialScopeName ?? "";
                 return (
                   <TableRow key={scope} id={`credential-${scope}`}>
-                    <TableCell className="ps-5 font-medium">{scope}</TableCell>
+                    <TableCell className="font-medium">{scope}</TableCell>
                     <TableCell>{date(credential.createdDate)}</TableCell>
                     <TableCell>{date(credential.updatedDate)}</TableCell>
-                    <TableCell className="pe-5">
+                    <TableCell>
                       <div className="flex flex-wrap justify-end gap-1">
                         <Button
                           variant="ghost"

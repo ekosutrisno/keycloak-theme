@@ -2,7 +2,7 @@ import type { TFunction } from "i18next";
 import type { PropsWithChildren, ReactNode } from "react";
 import { get, type UseFormReturn } from "react-hook-form";
 import type { UserProfileAttributeMetadata } from "@/api/representations";
-import { Label } from "@/components/ui/label";
+import { FieldRow } from "@/components/page/FieldRow";
 import { label } from "@/utils/label";
 import { fieldName, labelAttribute, type UserFormFields } from "./utils";
 
@@ -18,7 +18,7 @@ export type UserProfileGroupProps = {
 export const helpTextId = (name: string) => `${name}-help`;
 export const errorId = (name: string) => `${name}-helper`;
 
-/** Label, help text, the control, and its error: shadcn's form field layout. */
+/** One profile attribute as a settings row: label and help, the control, and its error. */
 export function UserProfileGroup({
   t,
   form,
@@ -40,15 +40,27 @@ export function UserProfileGroup({
     </span>
   );
 
-  const body = (
-    <>
-      {before && (
-        <p id={helpTextId(attribute.name)} className="text-sm text-muted-foreground">
-          {before}
-        </p>
-      )}
+  const hint = before && (
+    <p id={helpTextId(attribute.name)} className="text-sm text-muted-foreground">
+      {before}
+    </p>
+  );
+
+  return (
+    <FieldRow
+      label={
+        <>
+          {text}
+          {required}
+        </>
+      }
+      htmlFor={asFieldset ? undefined : attribute.name}
+      hint={hint}
+      asFieldset={asFieldset}
+      data-testid={`${attribute.name}-group`}
+    >
       {extra ? (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 [&>*:first-child]:min-w-0 [&>*:first-child]:flex-1">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-2 [&>*:first-child]:min-w-0 [&>*:first-child]:flex-1">
           {children}
           {extra}
         </div>
@@ -65,29 +77,7 @@ export function UserProfileGroup({
           {error.message}
         </p>
       )}
-    </>
-  );
-
-  if (asFieldset) {
-    return (
-      <fieldset className="grid gap-2" data-testid={`${attribute.name}-group`}>
-        <legend className="mb-2 flex items-center gap-1 text-sm font-medium">
-          {text}
-          {required}
-        </legend>
-        {body}
-      </fieldset>
-    );
-  }
-
-  return (
-    <div className="grid gap-2" data-testid={`${attribute.name}-group`}>
-      <Label htmlFor={attribute.name} className="gap-1">
-        {text}
-        {required}
-      </Label>
-      {body}
-    </div>
+    </FieldRow>
   );
 }
 

@@ -2,22 +2,18 @@
 <#import "footer.ftl" as loginFooter>
 <#import "alert.ftl" as loginAlert>
 <#macro username>
-  <#assign label>
-    <#if !realm.loginWithEmailAllowed>${msg("username")}<#elseif !realm.registrationEmailAsUsername>${msg("usernameOrEmail")}<#else>${msg("email")}</#if>
-  </#assign>
-  <@field.group name="username" label=label>
-    <div class="flex items-center gap-2">
-      <div class="w-full">
-          <input id="kc-attempted-username" value="${auth.attemptedUsername}" readonly>
-      </div>
-      <div>
-        <button id="reset-login" class="btn btn-outline" type="button"
-              aria-label="${msg('restartLoginTooltip')}" onclick="location.href='${url.loginRestartFlowUrl}'">
-            <span class="kc-tooltip-text">${msg("restartLoginTooltip")}</span>
-        </button>
-      </div>
-    </div>
-    </@field.group>
+  <#-- The account being signed in to, as a chip with a "change account" action (restarts the flow). -->
+  <#assign attempted = (auth.attemptedUsername!'')?trim>
+  <div id="kc-username" class="kc-identity">
+    <span class="kc-identity-avatar" aria-hidden="true">${attempted?has_content?then(attempted[0]?upper_case, '?')}</span>
+    <input id="kc-attempted-username" class="kc-identity-name" value="${auth.attemptedUsername}" readonly
+           aria-label="<#if !realm.loginWithEmailAllowed>${msg("username")}<#elseif !realm.registrationEmailAsUsername>${msg("usernameOrEmail")}<#else>${msg("email")}</#if>">
+    <a id="reset-login" class="kc-identity-action" href="${url.loginRestartFlowUrl}"
+       aria-label="${msg('restartLoginTooltip')}" title="${msg('restartLoginTooltip')}">
+      <svg class="size-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      <span class="sr-only sm:not-sr-only">${msg("securaChangeAccount")}</span>
+    </a>
+  </div>
 </#macro>
 
 <#macro registrationLayout bodyClass="" displayInfo=false displayMessage=true displayRequiredFields=false>
@@ -31,35 +27,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light${(darkMode!true)?then(' dark', '')}">
     <#if darkMode!true>
-    <script>
-      // Follows the OS until the user picks a mode with #kc-theme-toggle. The choice is
-      // stored under the same "theme" key the Secura account console uses.
-      (function () {
-        var KEY = "theme";
-        var root = document.documentElement;
-        var query = window.matchMedia("(prefers-color-scheme: dark)");
-        function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-        function apply() {
-          var choice = stored();
-          var dark = choice ? choice === "dark" : query.matches;
-          root.classList.toggle("dark", dark);
-          var toggle = document.getElementById("kc-theme-toggle");
-          if (toggle) toggle.setAttribute("aria-pressed", String(dark));
-        }
-        apply();
-        query.addEventListener("change", apply);
-        document.addEventListener("DOMContentLoaded", function () {
-          var toggle = document.getElementById("kc-theme-toggle");
-          if (!toggle) return;
-          apply();
-          toggle.addEventListener("click", function () {
-            var dark = !root.classList.contains("dark");
-            try { localStorage.setItem(KEY, dark ? "dark" : "light"); } catch (e) {}
-            apply();
-          });
-        });
-      })();
-    </script>
+    <#-- Classic, blocking script: applies the stored/OS light or dark mode before first paint. -->
+    <script src="${url.resourcesPath}/js/theme.js"></script>
     </#if>
     
     <#if properties.meta?has_content>
@@ -96,6 +65,8 @@
             <script src="${script}" type="text/javascript"></script>
         </#list>
     </#if>
+    <#-- Draws shadcn-style dropdowns over the native selects (they still submit). -->
+    <script defer src="${url.resourcesPath}/js/select.js"></script>
     <script type="module" src="${url.resourcesPath}/js/passwordVisibility.js"></script>
     <script type="module">
       import { startSessionPolling } from "${url.resourcesPath}/js/authChecker.js";
@@ -116,99 +87,114 @@
     </#if>
 </head>
 
-<body id="keycloak-bg-custom">
-  <div class="min-h-svh flex flex-col items-center justify-center gap-6 p-4 sm:p-6 md:p-10">
-    <div class="w-full max-w-sm flex flex-col gap-6">
-      <header id="kc-header-custom" class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2 min-w-0 font-semibold text-base text-foreground">
-          <img src="${url.resourcesPath}/img/favicon.svg" alt="" class="size-6 shrink-0" />
-          <span class="truncate">${kcSanitize(msg("loginTitleHtml",(realm.displayNameHtml!'')))?no_esc}</span>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
+<body id="keycloak-bg-custom" class="kc-body${bodyClass?has_content?then(' ' + bodyClass, '')}">
+  <a href="#kc-card" class="kc-skip-link">${msg("securaSkipToContent")}</a>
+  <div class="kc-shell">
+    <#-- Top bar: brand on the start side, display controls on the end side (Cloudflare dashboard style). -->
+    <header id="kc-header-custom" class="kc-topbar">
+      <div class="kc-brand">
+        <img src="${url.resourcesPath}/img/favicon.svg" alt="" class="size-5 shrink-0" />
+        <span class="truncate">${kcSanitize(msg("loginTitleHtml",(realm.displayNameHtml!'')))?no_esc}</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <#if realm.internationalizationEnabled  && locale.supported?size gt 1>
+          <label for="login-select-toggle" class="sr-only">${msg("languages")}</label>
+          <div class="kc-locale">
+            <svg class="kc-locale-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            <select
+              class="kc-select kc-select-compact"
+              id="login-select-toggle"
+              onchange="if (this.value) window.location.href=this.value"
+            >
+              <#list locale.supported?sort_by("label") as l>
+                <option
+                  value="${l.url}"
+                  ${(l.languageTag == locale.currentLanguageTag)?then('selected','')}
+                >
+                  ${l.label}
+                </option>
+              </#list>
+            </select>
+          </div>
+        </#if>
         <#if darkMode!true>
-          <button type="button" id="kc-theme-toggle" class="btn btn-outline btn-icon min-h-8! size-8 p-0!"
+          <button type="button" id="kc-theme-toggle" class="btn btn-ghost btn-icon kc-icon-button"
                   aria-pressed="false" aria-label="${msg("securaDarkMode")}" title="${msg("securaDarkMode")}">
             <svg class="size-4 dark:hidden" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
             <svg class="size-4 hidden dark:block" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           </button>
         </#if>
-        <#if realm.internationalizationEnabled  && locale.supported?size gt 1>
-          <select
-            class="kc-select w-auto! max-w-32 sm:max-w-none min-h-8! py-1! text-sm"
-            aria-label="${msg("languages")}"
-            id="login-select-toggle"
-            onchange="if (this.value) window.location.href=this.value"
-          >
-            <#list locale.supported?sort_by("label") as l>
-              <option
-                value="${l.url}"
-                ${(l.languageTag == locale.currentLanguageTag)?then('selected','')}
-              >
-                ${l.label}
-              </option>
-            </#list>
-          </select>
-        </#if>
-        </div>
-      </header>
-    <main id="kc-card" class="kc-card">
-      <div class="mb-6 text-center">
-        <h1 class="text-xl font-semibold tracking-tight text-card-foreground" id="kc-page-title-custom"><#nested "header"></h1>
       </div>
-      <div id="main-body">
-        <#if !(auth?has_content && auth.showUsername() && !auth.showResetCredentials())>
-            <#if displayRequiredFields>
-                <p class="mb-4 text-sm text-muted-foreground">
-                    <span class="text-red-600" aria-hidden="true">*</span> ${msg("requiredFields")}
-                </p>
-            </#if>
-        <#else>
-            <#if displayRequiredFields>
+    </header>
+
+    <div class="kc-stage">
+      <#-- Dashed guide lines frame the card, with a small node at each corner. -->
+      <div class="kc-frame">
+        <span class="kc-frame-node kc-frame-node-ts" aria-hidden="true"></span>
+        <span class="kc-frame-node kc-frame-node-te" aria-hidden="true"></span>
+        <span class="kc-frame-node kc-frame-node-bs" aria-hidden="true"></span>
+        <span class="kc-frame-node kc-frame-node-be" aria-hidden="true"></span>
+
+        <div class="kc-card-shell">
+        <main id="kc-card" class="kc-card" tabindex="-1">
+          <div class="kc-heading">
+            <img src="${url.resourcesPath}/img/favicon.svg" alt="" class="kc-logo" />
+            <h1 class="kc-title" id="kc-page-title-custom"><#nested "header"></h1>
+          </div>
+
+          <div id="main-body">
+            <#if !(auth?has_content && auth.showUsername() && !auth.showResetCredentials())>
+                <#if displayRequiredFields>
                     <p class="mb-4 text-sm text-muted-foreground">
                         <span class="text-red-600" aria-hidden="true">*</span> ${msg("requiredFields")}
                     </p>
-                    <div>
-                        <#nested "show-username">
-                        <@username />
-                    </div>
+                </#if>
             <#else>
-                <div>
+                <#if displayRequiredFields>
+                    <p class="mb-4 text-sm text-muted-foreground">
+                        <span class="text-red-600" aria-hidden="true">*</span> ${msg("requiredFields")}
+                    </p>
+                </#if>
+                <div class="mb-5">
                   <#nested "show-username">
                   <@username />
                 </div>
             </#if>
-        </#if>
 
-        <#-- App-initiated actions should not see warning messages about the need to complete the action -->
-        <#-- during login.                                                                               -->
-        <#if displayMessage && message?has_content && (message.type != 'warning' || !isAppInitiatedAction??)>
-            <@loginAlert.alert message=message />
-        </#if>
-        
-        <div><#nested "form"></div>
+            <#-- App-initiated actions should not see warning messages about the need to complete the action -->
+            <#-- during login.                                                                               -->
+            <#if displayMessage && message?has_content && (message.type != 'warning' || !isAppInitiatedAction??)>
+                <@loginAlert.alert message=message />
+            </#if>
 
-        <#if auth?has_content && auth.showTryAnotherWayLink()>
-          <form id="kc-select-try-another-way-form" class="mt-4 text-center text-sm" action="${url.loginAction}" method="post" novalidate="novalidate">
-              <input type="hidden" name="tryAnotherWay" value="on"/>
-              <a id="try-another-way" href="javascript:document.forms['kc-select-try-another-way-form'].submit()">
-                ${kcSanitize(msg("doTryAnotherWay"))?no_esc}
-              </a>
-          </form>
-        </#if>
-        <#if displayInfo>
-          <div id="kc-info" class="mt-6 text-center text-sm text-muted-foreground">
-              <div id="kc-info-wrapper">
-                  <#nested "info">
-              </div>
+            <div><#nested "form"></div>
+
+            <#if auth?has_content && auth.showTryAnotherWayLink()>
+              <form id="kc-select-try-another-way-form" class="mt-4 text-center text-sm" action="${url.loginAction}" method="post" novalidate="novalidate">
+                  <input type="hidden" name="tryAnotherWay" value="on"/>
+                  <a id="try-another-way" href="javascript:document.forms['kc-select-try-another-way-form'].submit()">
+                    ${kcSanitize(msg("doTryAnotherWay"))?no_esc}
+                  </a>
+              </form>
+            </#if>
           </div>
-        </#if>
+          <div>
+            <#nested "socialProviders">
+          </div>
+
+          <#if displayInfo>
+            <div id="kc-info" class="kc-info">
+                <div id="kc-info-wrapper">
+                    <#nested "info">
+                </div>
+            </div>
+          </#if>
+        </main>
+        </div>
       </div>
-      <div>
-        <#nested "socialProviders">
-      </div>
-    </main>
-    <@loginFooter.content/>
     </div>
+
+    <@loginFooter.content/>
   </div>
 </body>
 </html>

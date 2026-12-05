@@ -124,10 +124,37 @@ through the Vite manifest in `secura/account/resources/.vite/manifest.json`.
 - `kcMultivalued.js`: adding, removing and renumbering multi-value fields
 - `authChecker.js`: session polling, redirects and reloads (with fake timers and cookies)
 - `userProfile.js`: annotated inputs that exist on load or are added later, and their cleanup
-- Account console: helpers and the user-profile form fields (`account-ui/src/__tests__`)
+- `theme.js`: the login pages' light/dark mode (stored choice, OS preference, toggle, other tabs)
+- Account console (`account-ui/src/__tests__`): helpers, the user-profile form fields, the sidebar
+  model and quick search ranking (`navigation.ts`), stored preferences and shortcuts
+  (`preferences.ts`), profile initials, and the sidebar, ⌘K quick search and top bar components
 - Theme structure: the theme descriptor, `theme.properties` imports, `<#import>` targets, scripts the templates load,
   the alert safelist, the built CSS, the account console bundle and navigation, that no PatternFly is left in the
   login or account theme, and that no old branding is left
+
+### Layout
+
+Both the login pages and the account console follow the layout of Cloudflare's current dashboard,
+with Secura's own branding: a flat neutral canvas, a slim top bar, hairline-bordered cards and 8px radii.
+
+- Login: brand and display controls in the top bar, a large heading above a compact card, secondary
+  links under the card, and a footer row. Every `<select>` is drawn as a shadcn-style Select by
+  `login/resources/js/select.js` (the hidden native select still submits; add `data-native` to opt out). Optional footer links go in `login/theme.properties`:
+  `footerLinks=securaPrivacy|https://example.com/privacy,securaTerms|https://example.com/terms`.
+- Account console: a sidebar with icon links grouped under section headings (collapsible to icons,
+  remembered per browser), a quick search (`⌘K` / `Ctrl+K` / `/`) that lists recent pages first, and
+  a top bar with the page's breadcrumb, theme toggle and account menu. The shell is centred and
+  capped at 76rem.
+- Account pages share one structure (`account-ui/src/components/page/`):
+  - `Page`: the heading and description. While data loads, a skeleton takes the content's place.
+  - `Section`: the nested card, with an optional title, actions, footer and a destructive tone.
+    `SectionGroup` puts related sections under one heading.
+  - Rows: `SectionRow`, `RowIcon` (the same tile on every list) and `RowText`. `EmptyRow` is the
+    empty state, with an optional icon and hint.
+  - `FieldRow`: a settings row, with the label on the left and the control on the right; stacked on
+    narrow screens.
+  - `SaveBar`: Save and Cancel, sticky at the bottom of the form and enabled only when something has
+    changed. While there are unsaved edits, `useUnsavedChanges` asks before the page is left.
 
 ## Build JAR
 

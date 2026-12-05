@@ -99,9 +99,9 @@
 
     <#elseif section = "info">
         <#if realm.registrationAllowed && !registrationDisabled??>
-            <div id="kc-registration-container" class="text-gray-600 text-center mt-4">
+            <div id="kc-registration-container">
                 <div id="kc-registration">
-                    <span>${msg("noAccount")} <a href="${url.registrationUrl}" class="text-brand-600">${msg("doRegister")}</a></span>
+                    <span>${msg("noAccount")} <a href="${url.registrationUrl}">${msg("doRegister")}</a></span>
                 </div>
             </div>
         </#if>

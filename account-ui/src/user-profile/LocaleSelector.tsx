@@ -1,7 +1,7 @@
 import type { TFunction } from "i18next";
 import { useMemo } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
-import { Label } from "@/components/ui/label";
+import { FieldRow } from "@/components/page/FieldRow";
 import {
   Select,
   SelectContent,
@@ -40,8 +40,7 @@ export function LocaleSelector({ t, form, supportedLocales, currentLocale }: Loc
   if (!locales.length) return null;
 
   return (
-    <div className="grid gap-2" data-testid="locale-group">
-      <Label htmlFor="locale">{t("selectALocale")}</Label>
+    <FieldRow label={t("selectALocale")} htmlFor="locale" data-testid="locale-group">
       <Controller
         name="attributes.locale"
         control={form.control}
@@ -68,6 +67,6 @@ export function LocaleSelector({ t, form, supportedLocales, currentLocale }: Loc
           );
         }}
       />
-    </div>
+    </FieldRow>
   );
 }

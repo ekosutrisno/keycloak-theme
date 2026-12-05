@@ -8,15 +8,17 @@
     (https://ui.shadcn.com/docs/theming).
   - The page canvas and status colours follow Cloudflare's Kumo tokens
     (https://kumo-ui.com/colors).
-  - The accent stays Secura's own blue (the existing brand-600 / brand-400).
-  - Deliberate deviation: --input is darker than shadcn's, so field outlines
-    reach the 3:1 non-text contrast WCAG 1.4.11 asks for.
+  - Buttons, radii and the neutral near-black primary follow Archscape's theme
+    (shadcn "neutral", --radius 0.75rem). Secura's blue stays available as --brand.
+  - Field outlines (--input) are Archscape's light grey, the same as --border.
+  - Layout language (flat neutral canvas, hairline borders, an app sidebar with grouped
+    sections, compact 8px radii) follows Cloudflare's current dashboard.
 */
 :root {
   color-scheme: light;
-  --radius: 0.625rem;
+  --radius: 0.75rem;
 
-  --background: oklch(0.9875 0 0);
+  --background: oklch(0.985 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -28,18 +30,25 @@
   --muted-foreground: oklch(0.556 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.64 0 0);
+  --border: oklch(0.928 0 0);
+  --input: oklch(0.922 0 0);
+
+  /* App chrome (account sidebar/top bar, login top bar): sits on the canvas, not on a card. */
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.205 0 0);
+  --sidebar-accent: oklch(0.945 0 0);
+  --sidebar-border: oklch(0.928 0 0);
+  --card-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
 
   --brand: #2270ee;
   --brand-foreground: #ffffff;
   --brand-hover: #1a5adb;
-  --link: #1a5adb;
-  --ring: #2270ee;
-  /* shadcn's primary is the Secura accent. */
-  --primary: var(--brand);
-  --primary-foreground: var(--brand-foreground);
-  --primary-hover: var(--brand-hover);
+  /* Archscape: neutral primary, links in the text colour (underlined), a soft grey focus ring. */
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --primary-hover: color-mix(in oklab, var(--primary) 80%, transparent);
+  --link: var(--foreground);
+  --ring: oklch(0.708 0 0);
 
   --destructive: oklch(0.577 0.245 27.325);
   /* Fill for destructive buttons: white text stays above 4.5:1 in both modes. */
@@ -91,14 +100,22 @@
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --border: oklch(1 0 0 / 10%);
-  --input: oklch(0.52 0 0);
+  --input: oklch(1 0 0 / 15%);
+
+  --sidebar: oklch(0.165 0 0);
+  --sidebar-foreground: oklch(0.922 0 0);
+  --sidebar-accent: oklch(0.24 0 0);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --card-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.3);
 
   --brand: #2270ee;
   --brand-foreground: #ffffff;
   --brand-hover: #388ef9;
-  --link: #5eb0fc;
-  --ring: #5eb0fc;
-  --primary-hover: var(--brand-hover);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --primary-hover: color-mix(in oklab, var(--primary) 80%, transparent);
+  --link: var(--foreground);
+  --ring: oklch(0.556 0 0);
 
   --destructive: oklch(0.704 0.191 22.216);
   --success: oklch(0.792 0.209 151.711);
@@ -135,13 +152,13 @@
 /* Expose the tokens to Tailwind, and point the palette the templates already use at them. */
 @theme inline {
   --font-sans:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans",
-    Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
 
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-xl: calc(var(--radius) + 4px);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -159,6 +176,11 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+  --shadow-card: var(--card-shadow);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-link: var(--link);
