@@ -88,7 +88,7 @@ function ApplicationRow({
           }
         />
         <RowActions>
-          <Badge variant={inUse ? "success" : "secondary"}>
+          <Badge variant={inUse ? "success" : "secondary"} dot>
             {inUse ? t("inUse") : t("notInUse")}
           </Badge>
           {inUse && application.clientId !== environment.clientId && (

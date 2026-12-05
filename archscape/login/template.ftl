@@ -136,10 +136,20 @@
         <span class="kc-frame-node kc-frame-node-bs" aria-hidden="true"></span>
         <span class="kc-frame-node kc-frame-node-be" aria-hidden="true"></span>
 
-        <div class="kc-card-shell">
+        <#-- Signing in to the admin console: marked, so it is not mistaken for an app's sign-in. -->
+        <#assign adminConsole = (client.clientId)! == "security-admin-console">
+        <div class="kc-card-shell"<#if adminConsole> data-admin</#if>>
         <main id="kc-card" class="kc-card" tabindex="-1">
           <div class="kc-heading">
-            <img src="${url.resourcesPath}/img/mark.svg" alt="" class="kc-mark kc-logo" />
+            <div class="kc-heading-top">
+              <img src="${url.resourcesPath}/img/mark.svg" alt="" class="kc-mark kc-logo" />
+              <#if adminConsole>
+                <span id="kc-admin-badge" class="kc-badge kc-badge-warning">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                  ${msg("archscapeAdminConsole")}
+                </span>
+              </#if>
+            </div>
             <h1 class="kc-title" id="kc-page-title-custom"><#nested "header"></h1>
           </div>
 

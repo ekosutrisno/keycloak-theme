@@ -116,7 +116,7 @@ export function ShareTheResource({ resource, permissions, open, onClose }: Share
               <div className="flex flex-wrap items-center gap-1" aria-label={t("shareWith")}>
                 <span className="me-1 text-sm text-muted-foreground">{t("shareWith")}</span>
                 {users.map((user, index) => (
-                  <Badge key={`${user}-${index}`} variant="secondary" className="gap-1 pe-1">
+                  <Badge key={`${user}-${index}`} variant="secondary" size="sm" className="pe-1">
                     {user}
                     <button
                       type="button"

@@ -127,7 +127,11 @@ export default function DeviceActivity() {
                     {os}
                     {version} / {session.browser}
                   </span>
-                  {session.current && <Badge variant="success">{t("currentSession")}</Badge>}
+                  {session.current && (
+                    <Badge variant="success" live>
+                      {t("currentSession")}
+                    </Badge>
+                  )}
                 </div>
                 {!session.current && (
                   // On a phone it follows the details (RowActions puts it last): at the end,

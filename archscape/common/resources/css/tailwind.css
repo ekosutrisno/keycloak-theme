@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 /* Design tokens, shared with the account console (account-ui/src/index.css). */
 @import "./theme.css";
+@import "./badge.css" layer(components);
 
 /* Scan only the archscape theme (same as the old v3 `content` setting). */
 @source '../../..';
@@ -352,6 +353,21 @@
   align-items: flex-start;
   gap: 1.25rem;
   margin-bottom: 1.5rem;
+}
+
+/* The logo's row: the logo, and on the far side the admin console's badge when there is one. */
+.kc-heading-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* Signing in to the admin console: the card's outer ring takes the badge's amber. */
+.kc-card-shell[data-admin] {
+  background-color: color-mix(in oklab, var(--color-amber-400) 10%, transparent);
+  border-color: color-mix(in oklab, var(--color-amber-400) 35%, transparent);
 }
 
 .kc-logo {

@@ -66,7 +66,7 @@ export function PermissionRequest({
           aria-label={t("permissionRequest", { name: resource.name })}
         >
           <UserCheckIcon aria-hidden="true" />
-          <Badge>{requests.length}</Badge>
+          <Badge size="sm">{requests.length}</Badge>
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-3xl" aria-describedby={undefined}>

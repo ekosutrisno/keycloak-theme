@@ -33,7 +33,7 @@ export function ScopeSelect({ id, scopes, value, onChange, ...aria }: ScopeSelec
           <span className="flex flex-wrap gap-1">
             {value.length === 0 && <span className="text-muted-foreground">{t("selectOne")}</span>}
             {value.map((name) => (
-              <Badge key={name} variant="secondary">
+              <Badge key={name} variant="secondary" size="sm">
                 {scopeLabel(scopes.find((s) => s.name === name) ?? name)}
               </Badge>
             ))}

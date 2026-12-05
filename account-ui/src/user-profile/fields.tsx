@@ -143,7 +143,7 @@ export function SelectComponent(props: UserProfileFieldProps) {
                         <span className="text-muted-foreground">{t("selectOne")}</span>
                       )}
                       {selected.map((value) => (
-                        <Badge key={value} variant="secondary">
+                        <Badge key={value} variant="secondary" size="sm">
                           {options.find((o) => o.value === value)?.label ?? value}
                         </Badge>
                       ))}

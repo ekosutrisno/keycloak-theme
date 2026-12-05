@@ -1,0 +1,188 @@
+/*
+  Badges, shared by the login pages (tailwind.css) and the account console (index.css, where
+  the Badge component uses these classes). A small tinted label with a "node" (the dot with a
+  halo, like the nodes on the login page's guide lines) or an icon in front. One class per meaning, each a Tailwind colour
+  pair picked to read well in both modes: -50 / -200 / -800 tints in light, and in dark
+  the -400 colour at low opacity with -300 text.
+
+    <span class="kc-badge kc-badge-success"><span class="kc-badge-node"></span>Verified</span>
+    <span class="kc-badge kc-badge-warning"><svg>…</svg>Administration Console</span>
+
+  kc-badge-live makes the node pulse (respecting reduced motion).
+*/
+.kc-badge {
+  --badge-fg: var(--color-zinc-700);
+  --badge-bg: var(--color-zinc-50);
+  --badge-border: var(--color-zinc-200);
+  --badge-accent: var(--color-zinc-400);
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4375rem;
+  height: 1.625rem;
+  padding-inline: 0.5rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  color: var(--badge-fg);
+  background-color: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  border-radius: 0.5rem;
+  /* A hairline of light along the top edge: the badge reads as raised, not printed. */
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+.dark .kc-badge {
+  --badge-fg: var(--color-zinc-300);
+  --badge-bg: color-mix(in oklab, var(--color-zinc-400) 10%, transparent);
+  --badge-border: color-mix(in oklab, var(--color-zinc-400) 22%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+.kc-badge svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+  color: var(--badge-accent);
+}
+
+.kc-badge-node {
+  position: relative;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  flex-shrink: 0;
+  background-color: var(--badge-accent);
+  border-radius: 9999px;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--badge-accent) 22%, transparent);
+}
+
+.kc-badge-live .kc-badge-node::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--badge-accent);
+  animation: kc-badge-pulse 1.8s ease-out infinite;
+}
+
+@keyframes kc-badge-pulse {
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-badge-live .kc-badge-node::after {
+    animation: none;
+  }
+}
+
+.kc-badge-brand {
+  --badge-fg: var(--color-brand-800);
+  --badge-bg: var(--color-brand-50);
+  --badge-border: var(--color-brand-200);
+  --badge-accent: var(--color-brand-500);
+}
+
+.kc-badge-info {
+  --badge-fg: var(--color-sky-800);
+  --badge-bg: var(--color-sky-50);
+  --badge-border: var(--color-sky-200);
+  --badge-accent: var(--color-sky-500);
+}
+
+.kc-badge-success {
+  --badge-fg: var(--color-emerald-800);
+  --badge-bg: var(--color-emerald-50);
+  --badge-border: var(--color-emerald-200);
+  --badge-accent: var(--color-emerald-500);
+}
+
+.kc-badge-warning {
+  --badge-fg: var(--color-amber-800);
+  --badge-bg: var(--color-amber-50);
+  --badge-border: var(--color-amber-200);
+  --badge-accent: var(--color-amber-500);
+}
+
+.kc-badge-danger {
+  --badge-fg: var(--color-rose-800);
+  --badge-bg: var(--color-rose-50);
+  --badge-border: var(--color-rose-200);
+  --badge-accent: var(--color-rose-500);
+}
+
+.kc-badge-violet {
+  --badge-fg: var(--color-violet-800);
+  --badge-bg: var(--color-violet-50);
+  --badge-border: var(--color-violet-200);
+  --badge-accent: var(--color-violet-500);
+}
+
+/* The theme's dark brand shades are mixed into the card (too dim here): Tailwind's blue instead. */
+.dark .kc-badge-brand {
+  --badge-fg: var(--color-blue-300);
+  --badge-bg: color-mix(in oklab, var(--color-blue-400) 10%, transparent);
+  --badge-border: color-mix(in oklab, var(--color-blue-400) 25%, transparent);
+  --badge-accent: var(--color-blue-400);
+}
+
+.dark .kc-badge-info {
+  --badge-fg: var(--color-sky-300);
+  --badge-bg: color-mix(in oklab, var(--color-sky-400) 10%, transparent);
+  --badge-border: color-mix(in oklab, var(--color-sky-400) 25%, transparent);
+  --badge-accent: var(--color-sky-400);
+}
+
+.dark .kc-badge-success {
+  --badge-fg: var(--color-emerald-300);
+  --badge-bg: color-mix(in oklab, var(--color-emerald-400) 10%, transparent);
+  --badge-border: color-mix(in oklab, var(--color-emerald-400) 25%, transparent);
+  --badge-accent: var(--color-emerald-400);
+}
+
+.dark .kc-badge-warning {
+  --badge-fg: var(--color-amber-300);
+  --badge-bg: color-mix(in oklab, var(--color-amber-400) 10%, transparent);
+  --badge-border: color-mix(in oklab, var(--color-amber-400) 25%, transparent);
+  --badge-accent: var(--color-amber-400);
+}
+
+.dark .kc-badge-danger {
+  --badge-fg: var(--color-rose-300);
+  --badge-bg: color-mix(in oklab, var(--color-rose-400) 10%, transparent);
+  --badge-border: color-mix(in oklab, var(--color-rose-400) 25%, transparent);
+  --badge-accent: var(--color-rose-400);
+}
+
+.dark .kc-badge-violet {
+  --badge-fg: var(--color-violet-300);
+  --badge-bg: color-mix(in oklab, var(--color-violet-400) 10%, transparent);
+  --badge-border: color-mix(in oklab, var(--color-violet-400) 25%, transparent);
+  --badge-accent: var(--color-violet-400);
+}
+
+/* Small: for tags packed inside a field or a table cell. */
+.kc-badge-sm {
+  gap: 0.3125rem;
+  height: 1.25rem;
+  padding-inline: 0.375rem;
+  font-size: 0.6875rem;
+  border-radius: 0.375rem;
+}
+
+.kc-badge-sm svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.kc-badge-sm .kc-badge-node {
+  width: 0.375rem;
+  height: 0.375rem;
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--badge-accent) 22%, transparent);
+}

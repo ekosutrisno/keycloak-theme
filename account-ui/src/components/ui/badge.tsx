@@ -2,32 +2,59 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
-const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap [&>svg]:pointer-events-none [&>svg]:size-3",
-  {
-    variants: {
-      variant: {
-        default: "border-transparent bg-primary text-primary-foreground",
-        secondary: "border-transparent bg-secondary text-secondary-foreground",
-        outline: "text-foreground",
-        success:
-          "border-transparent bg-[color-mix(in_oklab,var(--success)_14%,transparent)] text-success",
-        info: "border-transparent bg-[color-mix(in_oklab,var(--info)_14%,transparent)] text-info",
-        destructive:
-          "border-transparent bg-[color-mix(in_oklab,var(--destructive)_14%,transparent)] text-destructive",
-      },
+/**
+ * Archscape's badge: the `kc-badge` classes shared with the login pages
+ * (archscape/common/resources/css/badge.css), one Tailwind colour per meaning, tuned for light
+ * and dark. shadcn's variant names still work: default is brand, secondary and outline are
+ * neutral, destructive is danger.
+ */
+const badgeVariants = cva("kc-badge w-fit [&>svg]:pointer-events-none", {
+  variants: {
+    variant: {
+      neutral: "",
+      secondary: "",
+      outline: "",
+      brand: "kc-badge-brand",
+      default: "kc-badge-brand",
+      info: "kc-badge-info",
+      success: "kc-badge-success",
+      warning: "kc-badge-warning",
+      danger: "kc-badge-danger",
+      destructive: "kc-badge-danger",
+      violet: "kc-badge-violet",
     },
-    defaultVariants: { variant: "default" },
+    size: {
+      default: "",
+      sm: "kc-badge-sm",
+    },
   },
-);
+  defaultVariants: { variant: "default", size: "default" },
+});
 
 function Badge({
   className,
   variant,
+  size,
+  dot,
+  live,
+  children,
   ...props
-}: ComponentProps<"span"> & VariantProps<typeof badgeVariants>) {
+}: ComponentProps<"span"> &
+  VariantProps<typeof badgeVariants> & {
+    /** A status, not a tag: the node (a dot with a halo) in front of the text. */
+    dot?: boolean;
+    /** The node pulses, for something happening now. */
+    live?: boolean;
+  }) {
   return (
-    <span data-slot="badge" className={cn(badgeVariants({ variant }), className)} {...props} />
+    <span
+      data-slot="badge"
+      className={cn(badgeVariants({ variant, size }), live && "kc-badge-live", className)}
+      {...props}
+    >
+      {(dot || live) && <span className="kc-badge-node" aria-hidden="true" />}
+      {children}
+    </span>
   );
 }
 
