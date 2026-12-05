@@ -1303,3 +1303,212 @@ select.kc-dd-native,
 .kc-frame:has(.kc-profile-fields[data-columns="2"]) {
   max-width: 44rem;
 }
+
+/*
+  Welcome page (welcome/index.ftl): the login pages' card in its frame, and beside it a
+  blueprint of a hexagon with a keyhole. On a phone the blueprint sits small above the card.
+*/
+.kc-welcome {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 64rem;
+}
+
+@media (min-width: 64rem) {
+  .kc-welcome {
+    grid-template-columns: 26rem minmax(0, 1fr);
+    gap: 6rem;
+  }
+}
+
+.kc-blueprint {
+  order: -1;
+  width: 100%;
+  max-width: 14rem;
+  color: color-mix(in oklab, var(--foreground) 28%, transparent);
+}
+
+@media (min-width: 64rem) {
+  .kc-blueprint {
+    order: 0;
+    max-width: 30rem;
+  }
+}
+
+.kc-blueprint .bp-guide {
+  color: color-mix(in oklab, var(--foreground) 16%, transparent);
+}
+
+.kc-blueprint .bp-dim {
+  stroke-width: 1;
+}
+
+.kc-blueprint .bp-accent {
+  color: var(--color-brand-500);
+}
+
+.kc-blueprint .bp-node {
+  fill: var(--background);
+}
+
+.kc-blueprint text {
+  fill: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+/* On a phone the measurements would be unreadably small. */
+@media (max-width: 63.99rem) {
+  .kc-blueprint text,
+  .kc-blueprint .bp-dim {
+    display: none;
+  }
+}
+
+/* The hexagon and the keyhole draw themselves in once, the keyhole last. */
+.kc-blueprint .bp-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: kc-bp-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards;
+}
+
+.kc-blueprint .bp-draw-late {
+  animation-delay: 0.9s;
+}
+
+@keyframes kc-bp-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-blueprint .bp-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+.kc-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.kc-code {
+  padding: 0.0625rem 0.3125rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--foreground);
+  background-color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+
+/* The welcome's links: rows like the account console's, each an icon, a title and a line. */
+.kc-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.kc-card a.kc-link-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  color: var(--foreground);
+  font-weight: 400;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition:
+    background-color 150ms,
+    border-color 150ms;
+}
+
+.kc-card a.kc-link-row:hover {
+  background-color: var(--muted);
+  border-color: color-mix(in oklab, var(--foreground) 20%, transparent);
+}
+
+.kc-card a.kc-link-row:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.kc-link-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--muted-foreground);
+  background-color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.kc-link-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.kc-link-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.kc-link-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.kc-link-desc {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.kc-link-arrow {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted-foreground);
+  transition: transform 150ms;
+}
+
+.kc-link-row:hover .kc-link-arrow {
+  transform: translateX(2px);
+}
+
+[dir="rtl"] .kc-link-arrow {
+  transform: scaleX(-1);
+}
+
+.kc-powered {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.kc-powered svg {
+  width: 1rem;
+  height: 1rem;
+}
