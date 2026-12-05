@@ -9,7 +9,7 @@
   <@field.group name="username" label=label>
     <div class="flex item-center mt-2">
       <div class="w-full">
-          <input class="px-4 py-2.5 bg-white text-gray-800 rounded-lg outline-none border-brand-300 border-dashed ring-1 ring-offset-2 ring-brand-500 w-full focus:outline-none focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500" id="kc-attempted-username" value="${auth.attemptedUsername}" readonly>
+          <input class="px-4 py-2.5 bg-white text-gray-800 rounded-lg outline-hidden border-brand-300 border-dashed ring-1 ring-offset-2 ring-brand-500 w-full focus:outline-hidden focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500" id="kc-attempted-username" value="${auth.attemptedUsername}" readonly>
       </div>
       <div class="ml-4">
         <button id="reset-login" class="py-2.5 px-4 rounded-lg border-2 border-brand-400 text-center text-brand-600 w-max" type="button" 
@@ -85,7 +85,7 @@
     </#if>
 </head>
 
-<body id="keycloak-bg-custom" class="max-w-screen-2xl mx-auto min-h-screen h-full bg-cover bg-[url(../img/background_white.png)] bg-fixed">
+<body id="keycloak-bg-custom" class="max-w-(--breakpoint-2xl) mx-auto min-h-screen h-full bg-cover bg-[url(../img/background_white.png)] bg-fixed">
   <div class="p-6 w-full mx-auto flex flex-col justify-center min-h-screen">
     <main class="max-w-sm w-full mx-auto">
       <header id="kc-header-custom" class="mb-5 font-semibold text-3xl">
@@ -97,7 +97,7 @@
         <#if realm.internationalizationEnabled  && locale.supported?size gt 1>
             <div class="w-full flex justify-end mt-4">
               <select
-                class="px-2 py-1 text-sm bg-white text-gray-800 rounded-md border border-gray-300 focus:outline-none focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500 w-max"
+                class="px-2 py-1 text-sm bg-white text-gray-800 rounded-md border border-gray-300 focus:outline-hidden focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500 w-max"
                 aria-label="${msg("languages")}"
                 id="login-select-toggle"
                 onchange="if (this.value) window.location.href=this.value"

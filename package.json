@@ -1,9 +1,12 @@
 {
+  "private": true,
   "scripts": {
-    "dev": "npx tailwindcss -i ./eraid.v1/common/resources/css/tailwind.css -o ./eraid.v1/common/resources/css/styles.css --watch"
+    "dev": "tailwindcss -i ./eraid.v1/common/resources/css/tailwind.css -o ./eraid.v1/common/resources/css/styles.css --watch",
+    "build": "tailwindcss -i ./eraid.v1/common/resources/css/tailwind.css -o ./eraid.v1/common/resources/css/styles.css --minify"
   },
   "devDependencies": {
-    "@tailwindcss/forms": "^0.5.9",
-    "tailwindcss": "^3.4.14"
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/forms": "^0.5.11",
+    "tailwindcss": "^4.3.5"
   }
 }

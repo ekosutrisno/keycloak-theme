@@ -3,7 +3,6 @@
 <#import "user-profile-commons.ftl" as userProfileCommons>
 <#import "register-commons.ftl" as registerCommons>
 <#import "buttons.ftl" as buttons>
-<#import "alert.ftl" as loginAlert>
 <@layout.registrationLayout displayMessage=messagesPerField.exists('global') displayRequiredFields=true; section>
 <!-- template: register.ftl -->
     <#if section = "header">
@@ -35,9 +34,6 @@
                 </div>
             </#if>
 
-            <div id="quoat_alert" class="hidden">
-                <@loginAlert.alert message={"type": "warning", "summary": "User quota exceeded for current realm"} />
-            </div>
             <div id="kc-form-buttons" class="flex item-center space-x-4 justify-end mt-3">
                 <@buttons.buttonLink href=url.loginUrl label="backToLogin" class=[]/>
                 <@buttons.button label="doRegister" name="doRegister" id="doRegister" class=[]/>
@@ -80,43 +76,6 @@
                 });
                 document.getElementById("input-error-client-password").appendChild(template);
             });
-
-             async function getUser() {
-                try {
-                    // Regex method
-                    const currentUrl = window.location.href;
-                    const match = currentUrl.match(/\/realms\/([^/]+)/);
-                    const realmName = match ? match[1] : null;
-
-                    // const url = "https://sso-dev.azec.co.id/exchange/api/v1/keycloak/user/"+ realmName +"/validate";
-                    const url = "http://localhost:4443/api/v1/keycloak/user/"+ realmName +"/validate";
-                    const res = await fetch(url, {
-                        method: "GET",
-                        headers: { "X-Api-Key": "JXRGQpemYzV5wCD1sXH6hT7pYUedyc" },
-                    });
-
-                    if (!res.ok) throw new Error("HTTP error! status: " + res.status);
-
-                    const data = await res.json();
-
-                
-                    if (data.allow === false) {
-                        const target = document.getElementById("quoat_alert");
-                        if (target) {
-                            target.classList.remove("hidden");
-                        }
-
-                        const btn = document.getElementById("doRegister");
-                        if (btn) {
-                            btn.disabled = true;
-                            btn.classList.add("hidden");
-                        }
-                    }
-                } catch (err) {
-                    console.error("Error:", err);
-                }
-            }
-            document.addEventListener("DOMContentLoaded", getUser);
         </script>
     </#if>
 </@layout.registrationLayout>

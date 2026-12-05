@@ -1,7 +1,7 @@
 const DATA_KC_MULTIVALUED = 'data-kcMultivalued';
 const KC_ADD_ACTION_PREFIX = "kc-add-";
 const KC_REMOVE_ACTION_PREFIX = "kc-remove-";
-const KC_ACTION_CLASS = "float-right my-2 ml-2 border text-xs py-0.5 px-2 rounded hover:bg-gray-50 hover:border-gray-300 transition";
+const KC_ACTION_CLASS = "float-right my-2 ml-2 border text-xs py-0.5 px-2 rounded-sm hover:bg-gray-50 hover:border-gray-300 transition";
 
 function createAddAction(element) {
     const action = createAction("Add value",

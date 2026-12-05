@@ -31,7 +31,7 @@ Enable some Authentcation feature (optional)
 
 This theme focuses on customizing the Standard Login Theme page with full `responsive` support.
 
-CSS Framework: **TailwindCSS**
+CSS Framework: **TailwindCSS v4** (config lives in `eraid.v1/common/resources/css/tailwind.css` via `@theme`; there is no `tailwind.config.js`)
 
 Customized Pages:
 
@@ -65,13 +65,17 @@ git clone https://gitlab.com/erajayaswasembada/systemarchitect/eraid/eraid-keycl
 * Go to `themes` directory and install all TailwindCSS dependency
 
 ```sh
-npm run install
+npm install
 ```
 
 * Run and Generate (Watch Mode)
 
 ```sh
 npm run dev
+```
+* Production build (minified, run before packaging)
+```sh
+npm run build
 ```
 
 ## Build JAR

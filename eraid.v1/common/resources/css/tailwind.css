@@ -1,43 +1,85 @@
-@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap')
+layer(base);
+@import 'tailwindcss' source(none);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Scan only the eraid.v1 theme (same as the old v3 `content` setting). */
+@source '../../..';
+/* alert.ftl builds `alert-${message.type}` at runtime, so safelist every variant. */
+@source inline('alert-{success,warning,error,info,general}');
 
-* {
-  font-family: "Quicksand", serif;
+@plugin '@tailwindcss/forms';
+
+@theme {
+  --color-brand-50: #eff7ff;
+  --color-brand-100: #daecff;
+  --color-brand-200: #abd6ff;
+  --color-brand-300: #91ccff;
+  --color-brand-400: #5eb0fc;
+  --color-brand-500: #388ef9;
+  --color-brand-600: #2270ee;
+  --color-brand-700: #1a5adb;
+  --color-brand-800: #1c49b1;
+  --color-brand-900: #1c418c;
+  --color-brand-950: #162855;
 }
 
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-input:-webkit-autofill:active,
-textarea:-webkit-autofill,
-textarea:-webkit-autofill:hover,
-textarea:-webkit-autofill:focus,
-textarea:-webkit-autofill:active {
-  -webkit-transition-delay: 9999s !important;
-  transition-delay: 9999s !important;
-  background-color: white !important;
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility alert-success {
+  @apply p-4 my-4 rounded-lg flex items-start shadow-2xl shadow-green-600/20 gap-2 text-green-800 border border-green-300 bg-green-50;
+}
+
+@utility alert-warning {
+  @apply p-4 my-4 rounded-lg flex items-start shadow-2xl shadow-yellow-600/20 gap-2 text-yellow-800 border border-yellow-300 bg-yellow-50;
+}
+
+@utility alert-error {
+  @apply p-4 my-4 rounded-lg flex items-start shadow-2xl shadow-red-600/20 gap-2 text-red-800 border border-red-300 bg-red-50;
+}
+
+@utility alert-info {
+  @apply p-4 my-4 rounded-lg flex items-start shadow-2xl shadow-blue-600/20 gap-2 text-blue-800 border border-blue-300 bg-blue-50;
+}
+
+@utility alert-general {
+  @apply p-4 my-4 rounded-lg flex items-start shadow-2xl shadow-brand-600/20 gap-2 text-brand-800 border border-brand-300 bg-brand-50;
+}
+
+@utility otp-device {
+  @apply text-brand-600 border-brand-600;
 }
 
 @layer utilities {
-  .alert-success {
-    @apply p-4 my-4 rounded-lg flex items-start shadow-2xl shadow-green-600/20 gap-2 text-green-800 border border-green-300 bg-green-50;
+  * {
+    font-family: 'Quicksand', serif;
   }
-  .alert-warning {
-    @apply p-4 my-4 rounded-lg flex items-start shadow-2xl shadow-yellow-600/20 gap-2 text-yellow-800 border border-yellow-300 bg-yellow-50;
-  }
-  .alert-error {
-    @apply p-4 my-4 rounded-lg flex items-start shadow-2xl shadow-red-600/20 gap-2 text-red-800 border border-red-300 bg-red-50;
-  }
-  .alert-info {
-    @apply p-4 my-4 rounded-lg flex items-start shadow-2xl shadow-blue-600/20 gap-2 text-blue-800 border border-blue-300 bg-blue-50;
-  }
-  .alert-general {
-    @apply p-4 my-4 rounded-lg flex items-start shadow-2xl shadow-brand-600/20 gap-2 text-brand-800 border border-brand-300 bg-brand-50;
-  }
-  .otp-device{
-    @apply text-brand-600 border-brand-600;
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  textarea:-webkit-autofill:active {
+    -webkit-transition-delay: 9999s !important;
+    transition-delay: 9999s !important;
+    background-color: white !important;
   }
 }

@@ -10,7 +10,7 @@
 
             <#list configuredOtpCredentials.userOtpCredentials as otpCredential>
                 <div class="flex items-center gap-2">
-                    <input id="kc-otp-credential-${otpCredential?index}" class="text-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500" type="radio" name="selectedCredentialId" value="${otpCredential.id}" <#if otpCredential.id == configuredOtpCredentials.selectedCredentialId>checked="checked"</#if>>
+                    <input id="kc-otp-credential-${otpCredential?index}" class="text-brand-600 focus:outline-hidden focus:ring-2 focus:ring-brand-500" type="radio" name="selectedCredentialId" value="${otpCredential.id}" <#if otpCredential.id == configuredOtpCredentials.selectedCredentialId>checked="checked"</#if>>
                     <label for="kc-otp-credential-${otpCredential?index}" class="lg:cursor-pointer" tabindex="${otpCredential?index}">
                         <span> ${otpCredential.userLabel}</span>
                     </label>

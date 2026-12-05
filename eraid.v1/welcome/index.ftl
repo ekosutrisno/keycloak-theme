@@ -58,7 +58,7 @@
                       <labelfor="username">
                         <span>Username</span>&nbsp;<span class="text-red-600" aria-hidden="true">&#42;</span>
                       </label>
-                      <input class="px-4 py-2.5 bg-white text-gray-800 rounded-lg border border-gray-300 focus:outline-none focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500 w-full" id="username" type="text" name="username" autocomplete="username" required>
+                      <input class="px-4 py-2.5 bg-white text-gray-800 rounded-lg border border-gray-300 focus:outline-hidden focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500 w-full" id="username" type="text" name="username" autocomplete="username" required>
                     </div>
                   </div>
 
@@ -71,7 +71,7 @@
                     </div>
                     <div class="pf-v5-c-form__group-control">
                       <span class="pf-v5-c-form-control pf-m-required">
-                        <input class="px-4 py-2.5 bg-white text-gray-800 rounded-lg border border-gray-300 focus:outline-none focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500 w-full" id="password" type="password" name="password" autocomplete="new-password" required>
+                        <input class="px-4 py-2.5 bg-white text-gray-800 rounded-lg border border-gray-300 focus:outline-hidden focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500 w-full" id="password" type="password" name="password" autocomplete="new-password" required>
                       </span>
                     </div>
                   </div>
@@ -85,7 +85,7 @@
                     </div>
                     <div class="pf-v5-c-form__group-control">
                       <span class="pf-v5-c-form-control pf-m-required">
-                        <input class="px-4 py-2.5 bg-white text-gray-800 rounded-lg border border-gray-300 focus:outline-none focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500 w-full" id="password-confirmation" type="password" name="passwordConfirmation" autocomplete="new-password" required>
+                        <input class="px-4 py-2.5 bg-white text-gray-800 rounded-lg border border-gray-300 focus:outline-hidden focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500 w-full" id="password-confirmation" type="password" name="passwordConfirmation" autocomplete="new-password" required>
                       </span>
                     </div>
                   </div>
@@ -121,7 +121,7 @@
             </div>
           </div>
         </div>
-        <footer class="flex-shrink-0">
+        <footer class="shrink-0">
           <div class="text-gray-500 text-sm">
               <p class="text-center">Copyright © <span id="footer-year"></span> Secura</p>
           </div>

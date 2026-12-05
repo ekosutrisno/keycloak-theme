@@ -65,7 +65,7 @@
     <!-- confirmation checkbox -->
     <div>
         <input 
-            class="rounded mb-1 focus:outline-none outline-none border border-brand-400 text-brand-600 ring-1 ring-brand-300/25 focus:ring-brand-300"
+            class="rounded-sm mb-1 focus:outline-hidden outline-hidden border border-brand-400 text-brand-600 ring-1 ring-brand-300/25 focus:ring-brand-300"
             type="checkbox" id="kcRecoveryCodesConfirmationCheck" 
             name="kcRecoveryCodesConfirmationCheck"
             onchange="document.getElementById('saveRecoveryAuthnCodesBtn').disabled = !this.checked;"

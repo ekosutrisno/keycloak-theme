@@ -75,7 +75,7 @@
             <div id="kc-form-buttons" class="w-full flex items-center justify-end">
                 <button id="authenticateWebAuthnButton" type="button" autofocus="autofocus"
                         value="${kcSanitize(msg("webauthn-doAuthenticate"))}"
-                        class="px-8 py-2.5 focus:outline-none transition bg-brand-600 hover:bg-brand-500 text-white w-max float-right rounded-lg">
+                        class="px-8 py-2.5 focus:outline-hidden transition bg-brand-600 hover:bg-brand-500 text-white w-max float-right rounded-lg">
                         ${kcSanitize(msg("webauthn-doAuthenticate"))}
                 </button>
             </div>

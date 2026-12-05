@@ -62,7 +62,7 @@
                 <input type="text" id="userLabel" name="userLabel" autocomplete="off"
                         aria-invalid="<#if messagesPerField.existsError('userLabel')>true</#if>"
                         dir="ltr"
-                        class="px-4 py-2.5 bg-white text-gray-800 rounded-lg border border-gray-300 focus:outline-none focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500 w-full"
+                        class="px-4 py-2.5 bg-white text-gray-800 rounded-lg border border-gray-300 focus:outline-hidden focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500 w-full"
                 />
                 <#if messagesPerField.existsError('userLabel')>
                     <div class="inline-flex item-center space-x-2 mt-1 text-sm">
@@ -83,7 +83,7 @@
                     <input type="text" required id="totp" name="totp" autocomplete="off"
                            aria-invalid="<#if messagesPerField.existsError('totp')>true</#if>"
                            dir="ltr"
-                           class="px-4 py-2.5 bg-white text-gray-800 rounded-lg border border-gray-300 focus:outline-none focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500 w-full"
+                           class="px-4 py-2.5 bg-white text-gray-800 rounded-lg border border-gray-300 focus:outline-hidden focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500 w-full"
                     />
                 </div>
                 <#if messagesPerField.existsError('totp')>
