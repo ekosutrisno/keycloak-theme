@@ -37,6 +37,7 @@ import { usePromise } from "@/utils/usePromise";
 import { IssuedCredentialsDialog } from "./IssuedCredentialsDialog";
 import {
   CREDENTIAL_COLUMNS,
+  CREDENTIAL_STACK_BELOW,
   usePageHeader,
   VerifiableCredentialsLoading,
 } from "@/components/page/skeletons";
@@ -113,7 +114,11 @@ export default function VerifiableCredentials() {
         {credentials.length === 0 ? (
           <EmptyRow icon={IdCardIcon} message={t("noVerifiableCredentials")} />
         ) : (
-          <Table aria-label={t("verifiableCredentials")} className="table-fixed">
+          <Table
+            aria-label={t("verifiableCredentials")}
+            className="table-fixed"
+            stackBelow={CREDENTIAL_STACK_BELOW}
+          >
             <TableHeader>
               <TableRow>
                 <TableHead className={CREDENTIAL_COLUMNS[0]}>{t("credentialScopeName")}</TableHead>
@@ -200,7 +205,7 @@ export default function VerifiableCredentials() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>{t("revokeVerifiableCredentialTitle")}</AlertDialogTitle>
+            <AlertDialogTitle destructive>{t("revokeVerifiableCredentialTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
               {t("deleteCredentialConfirm", { credentialName: revoking })}
             </AlertDialogDescription>

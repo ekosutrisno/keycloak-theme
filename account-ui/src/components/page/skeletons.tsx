@@ -167,6 +167,7 @@ export function TableSkeleton({
   widths = [],
   fixed,
   line,
+  stackBelow,
 }: {
   /** Column names; "" for a column without a heading (an expand or actions column). */
   columns: string[];
@@ -175,11 +176,16 @@ export function TableSkeleton({
   widths?: string[];
   /** The page's own fixed column widths (a table-fixed table), so no column moves. */
   fixed?: readonly string[];
-  /** Each cell's line height: h-8 when the rows hold buttons, which set their height. */
+  /**
+   * The line height of the unnamed (actions) column's cells: h-8 when the rows hold
+   * buttons, which set the row's height. Named cells keep a line of text.
+   */
   line?: string;
+  /** The page table's own stackBelow, so the skeleton turns into cards at the same width. */
+  stackBelow?: number;
 }) {
   return (
-    <Table className={fixed && "table-fixed"}>
+    <Table className={fixed && "table-fixed"} stackBelow={stackBelow}>
       <TableHeader>
         <TableRow>
           {columns.map((name, index) => (
@@ -194,7 +200,11 @@ export function TableSkeleton({
           <TableRow key={row}>
             {columns.map((_, index) => (
               <TableCell key={index}>
-                <SkeletonText className={widths[index] ?? "w-24"} line={line} bar="h-3" />
+                <SkeletonText
+                  className={widths[index] ?? "w-24"}
+                  line={columns[index] ? undefined : line}
+                  bar="h-3"
+                />
               </TableCell>
             ))}
           </TableRow>
@@ -330,6 +340,9 @@ export function ApplicationsLoading() {
  */
 export const CREDENTIAL_COLUMNS = ["", "w-40", "w-40", "w-48"] as const;
 
+/** Below this width (px) those columns leave the name too little room: draw cards. */
+export const CREDENTIAL_STACK_BELOW = 720;
+
 export function VerifiableCredentialsLoading() {
   const { t } = useTranslation();
   return (
@@ -345,6 +358,7 @@ export function VerifiableCredentialsLoading() {
           ]}
           widths={["w-40", "w-28", "w-28", "w-36 ms-auto"]}
           fixed={CREDENTIAL_COLUMNS}
+          stackBelow={CREDENTIAL_STACK_BELOW}
           line="h-8"
         />
       </SectionSkeleton>

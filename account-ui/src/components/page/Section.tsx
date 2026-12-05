@@ -113,17 +113,22 @@ export function SectionRow({ className, children, ...props }: React.ComponentPro
   );
 }
 
-/** The leading tile of a row: an icon, an image or a letter, always the same size. */
+/**
+ * The leading tile of a row: an icon, an image, a letter or its own children (a brand
+ * logo), always the same size.
+ */
 export function RowIcon({
   icon: Icon,
   src,
   letter,
   className,
+  children,
 }: {
   icon?: LucideIcon;
   src?: string;
   letter?: string;
   className?: string;
+  children?: ReactNode;
 }) {
   return (
     <div
@@ -134,13 +139,36 @@ export function RowIcon({
         className,
       )}
     >
-      {src ? (
+      {children ? (
+        children
+      ) : src ? (
         <img src={src} alt="" className="size-6 object-contain" />
       ) : Icon ? (
         <Icon className="size-4" />
       ) : (
         letter?.slice(0, 1)
       )}
+    </div>
+  );
+}
+
+/**
+ * The end of a row: its badges and buttons. Beside the text on wider screens; on a phone
+ * on a line of their own, under the text, so the text keeps the row's full width
+ * (Tailwind's max-sm, below 40rem). Anything after it in the row (a disclosure chevron)
+ * stays on the first line.
+ */
+export function RowActions({ className, children, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="row-actions"
+      className={cn(
+        "flex shrink-0 flex-wrap items-center gap-2 max-sm:order-last max-sm:basis-full max-sm:ps-12",
+        className,
+      )}
+      {...props}
+    >
+      {children}
     </div>
   );
 }
@@ -158,7 +186,8 @@ export function RowText({
   titleId?: string;
 }) {
   return (
-    <div className={cn("flex min-w-0 flex-1 flex-col", className)}>
+    // A 10rem basis: when the row is too narrow, what follows wraps instead of squeezing it.
+    <div className={cn("flex min-w-0 flex-[1_1_10rem] flex-col", className)}>
       <span id={titleId} className="truncate text-sm font-medium">
         {title}
       </span>

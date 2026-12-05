@@ -38,6 +38,85 @@
   }
 }
 
+/*
+ * A table too narrow for its columns (Table's stackBelow) draws each row as a card: the
+ * title (after an expand toggle, if any) on the first line, a "heading  value" line per
+ * named column, then the actions, on the end side. Unlayered, so it wins over the cells' utilities.
+ */
+table[data-stacked] {
+  display: block;
+
+  & thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  & tbody {
+    display: block;
+  }
+
+  & tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem 0.75rem;
+    padding: 0.75rem 1rem;
+  }
+
+  & tbody td {
+    display: block;
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: 0;
+    white-space: normal;
+  }
+
+  & tbody td[data-primary] {
+    flex: 1 1 8rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  /* Label at the start, value at the end of the same line: the value gets all the room. */
+  & tbody td[data-label] {
+    display: flex;
+    flex: 1 1 100%;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    order: 1;
+    text-align: end;
+  }
+
+  & tbody td[data-label]::before {
+    content: attr(data-label);
+    flex: none;
+    text-align: start;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+    font-weight: 400;
+  }
+
+  & tbody td[data-trailing] {
+    flex: 1 1 100%;
+    order: 2;
+  }
+
+  /* A spacer cell (the expanded row's indent) has nothing to show. */
+  & tbody td:empty {
+    display: none;
+  }
+
+  & tbody td[colspan] {
+    flex: 1 1 100%;
+    order: 2;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

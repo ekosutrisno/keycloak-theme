@@ -1,3 +1,4 @@
+import { CircleHelpIcon, TriangleAlertIcon } from "lucide-react";
 import { AlertDialog as AlertDialogPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { buttonVariants } from "@/components/ui/button";
@@ -24,7 +25,9 @@ function AlertDialogContent({
       <AlertDialogPrimitive.Content
         data-slot="alert-dialog-content"
         className={cn(
-          "fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border bg-card p-6 shadow-lg sm:max-w-lg",
+          // Drawn like a Section: a soft shell with the title on top, a white card holding the
+          // message, and the buttons under it.
+          "fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] rounded-2xl border bg-muted p-1 text-card-foreground shadow-lg sm:max-w-md",
           className,
         )}
         {...props}
@@ -37,7 +40,8 @@ function AlertDialogHeader({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-dialog-header"
-      className={cn("flex flex-col gap-2 text-center sm:text-start", className)}
+      // Its title sits in the shell and its description in the card: no box of its own.
+      className={cn("contents", className)}
       {...props}
     />
   );
@@ -47,22 +51,45 @@ function AlertDialogFooter({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-dialog-footer"
-      className={cn("flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)}
+      className={cn(
+        "flex flex-col-reverse gap-2 px-1 pt-2 pb-0.5 sm:flex-row sm:justify-end",
+        className,
+      )}
       {...props}
     />
   );
 }
 
+/** The shell's header: a warning tile when the action is destructive, a question otherwise. */
 function AlertDialogTitle({
   className,
+  destructive,
+  children,
   ...props
-}: ComponentProps<typeof AlertDialogPrimitive.Title>) {
+}: ComponentProps<typeof AlertDialogPrimitive.Title> & { destructive?: boolean }) {
+  const Icon = destructive ? TriangleAlertIcon : CircleHelpIcon;
   return (
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
-      className={cn("text-lg font-semibold", className)}
+      className={cn(
+        "flex items-center gap-2.5 px-2 pt-1.5 pb-2.5 text-sm font-semibold text-foreground",
+        className,
+      )}
       {...props}
-    />
+    >
+      <span
+        aria-hidden="true"
+        className={cn(
+          "flex size-7 shrink-0 items-center justify-center rounded-md border",
+          destructive
+            ? "border-destructive/20 bg-destructive/10 text-destructive"
+            : "bg-card text-muted-foreground",
+        )}
+      >
+        <Icon className="size-4" />
+      </span>
+      {children}
+    </AlertDialogPrimitive.Title>
   );
 }
 
@@ -73,7 +100,10 @@ function AlertDialogDescription({
   return (
     <AlertDialogPrimitive.Description
       data-slot="alert-dialog-description"
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn(
+        "rounded-xl border bg-card px-4 py-4 text-sm text-foreground shadow-card",
+        className,
+      )}
       {...props}
     />
   );

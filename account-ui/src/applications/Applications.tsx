@@ -5,7 +5,7 @@ import { deleteApplicationSessions, deleteConsent, getApplications } from "@/api
 import type { ClientRepresentation } from "@/api/representations";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Page } from "@/components/page/Page";
-import { RowIcon, RowText, Section, SectionRow } from "@/components/page/Section";
+import { RowActions, RowIcon, RowText, Section, SectionRow } from "@/components/page/Section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -87,22 +87,24 @@ function ApplicationRow({
             </>
           }
         />
-        <Badge variant={inUse ? "success" : "secondary"}>
-          {inUse ? t("inUse") : t("notInUse")}
-        </Badge>
-        {inUse && application.clientId !== environment.clientId && (
-          <ConfirmDialog
-            title={t("endApplicationSession")}
-            onContinue={endSession}
-            trigger={
-              <Button variant="outline" size="sm">
-                {t("endApplicationSession")}
-              </Button>
-            }
-          >
-            {t("endApplicationSessionMessage", { name })}
-          </ConfirmDialog>
-        )}
+        <RowActions>
+          <Badge variant={inUse ? "success" : "secondary"}>
+            {inUse ? t("inUse") : t("notInUse")}
+          </Badge>
+          {inUse && application.clientId !== environment.clientId && (
+            <ConfirmDialog
+              title={t("endApplicationSession")}
+              onContinue={endSession}
+              trigger={
+                <Button variant="outline" size="sm">
+                  {t("endApplicationSession")}
+                </Button>
+              }
+            >
+              {t("endApplicationSessionMessage", { name })}
+            </ConfirmDialog>
+          )}
+        </RowActions>
         <CollapsibleTrigger asChild>
           <Button
             variant="ghost"

@@ -60,7 +60,8 @@ export function UserProfileGroup({
       data-testid={`${attribute.name}-group`}
     >
       {extra ? (
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-2 [&>*:first-child]:min-w-0 [&>*:first-child]:flex-1">
+        // The field keeps at least 14rem: on a phone the button wraps under it.
+        <div className="flex flex-wrap items-center gap-2 [&>*:first-child]:min-w-0 [&>*:first-child]:flex-[1_1_14rem]">
           {children}
           {extra}
         </div>

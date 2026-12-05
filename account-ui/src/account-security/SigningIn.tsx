@@ -17,7 +17,14 @@ import type {
   CredentialMetadataRepresentationMessage,
 } from "@/api/representations";
 import { Page } from "@/components/page/Page";
-import { EmptyRow, RowIcon, Section, SectionGroup, SectionRow } from "@/components/page/Section";
+import {
+  EmptyRow,
+  RowActions,
+  RowIcon,
+  Section,
+  SectionGroup,
+  SectionRow,
+} from "@/components/page/Section";
 import { Button } from "@/components/ui/button";
 import { useEnvironment } from "@/root/KeycloakContext";
 import { useTheme } from "@/root/theme";
@@ -67,7 +74,7 @@ function CredentialRow({
   return (
     <SectionRow id={`cred-${credential.id}`} className="items-start">
       <RowIcon {...(showIcon ? { src: icon } : { icon: credentialIcon(credential.type) })} />
-      <div className="flex min-w-48 flex-1 flex-col gap-0.5" data-testrole="label">
+      <div className="flex min-w-0 flex-[1_1_10rem] flex-col gap-0.5" data-testrole="label">
         <span className="text-sm font-medium">{t(credential.userLabel) || t(credential.type)}</span>
         {provider && <span className="text-sm text-muted-foreground">{provider}</span>}
         {credential.createdDate && (
@@ -107,7 +114,7 @@ function CredentialRow({
           </div>
         )}
       </div>
-      <div className="flex shrink-0 gap-2" id={`action-${credential.id}`}>
+      <RowActions id={`action-${credential.id}`}>
         {container.updateAction && (
           <Button
             variant="outline"
@@ -129,7 +136,7 @@ function CredentialRow({
             {t("delete")}
           </Button>
         )}
-      </div>
+      </RowActions>
     </SectionRow>
   );
 }

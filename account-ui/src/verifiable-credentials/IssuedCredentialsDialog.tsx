@@ -5,7 +5,13 @@ import { getIssuedVerifiableCredentials, revokeIssuedVerifiableCredential } from
 import type { IssuedUserVerifiableCredentialRepresentation } from "@/api/representations";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   Table,
   TableBody,
@@ -16,7 +22,7 @@ import {
 } from "@/components/ui/table";
 import { useEnvironment } from "@/root/KeycloakContext";
 import { Spinner } from "@/root/LoadingScreen";
-import { formatDate } from "@/utils/formatDate";
+import { formatDate, FORMAT_DATE_AND_TIME_SHORT } from "@/utils/formatDate";
 import { label } from "@/utils/label";
 import { useAccountAlerts } from "@/utils/useAccountAlerts";
 import { usePromise } from "@/utils/usePromise";
@@ -52,13 +58,16 @@ export function IssuedCredentialsDialog({ credentialScopeName, canManage, onClos
   };
 
   const date = (value?: number) =>
-    value ? formatDate(new Date(value), context.environment.locale) : "—";
+    value
+      ? formatDate(new Date(value), context.environment.locale, FORMAT_DATE_AND_TIME_SHORT)
+      : "—";
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-4xl" aria-describedby={undefined}>
+      <DialogContent className="sm:max-w-4xl">
         <DialogHeader>
-          <DialogTitle>{`${t("issuedCredentials")}: ${credentialScopeName}`}</DialogTitle>
+          <DialogTitle>{t("issuedCredentials")}</DialogTitle>
+          <DialogDescription className="break-all">{credentialScopeName}</DialogDescription>
         </DialogHeader>
         {!issued ? (
           <Spinner />
@@ -67,7 +76,12 @@ export function IssuedCredentialsDialog({ credentialScopeName, canManage, onClos
             {t("noIssuedCredentials")}
           </p>
         ) : (
-          <Table aria-label={t("issuedCredentials")}>
+          <Table
+            aria-label={t("issuedCredentials")}
+            stackBelow={560}
+            // As a card, the wallet names each row and the dates become its lines.
+            titleColumn={2}
+          >
             <TableHeader>
               <TableRow>
                 <TableHead>{t("issuedCredentialsIssuedAt")}</TableHead>

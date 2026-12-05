@@ -1,6 +1,6 @@
 import { TriangleExclamationPointIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Section, SectionRow } from "@/components/page/Section";
+import { RowActions, Section, SectionRow } from "@/components/page/Section";
 import { Button } from "@/components/ui/button";
 import { useEnvironment } from "@/root/KeycloakContext";
 
@@ -25,7 +25,7 @@ export function DeleteAccount() {
         >
           <TriangleExclamationPointIcon className="size-4" />
         </div>
-        <div className="flex min-w-48 flex-1 flex-col gap-0.5">
+        <div className="flex min-w-0 flex-[1_1_10rem] flex-col gap-0.5">
           <h2 id="delete-account-title" className="text-sm font-medium">
             {t("deleteAccount")}
           </h2>
@@ -34,14 +34,16 @@ export function DeleteAccount() {
           </p>
         </div>
         {/* Keycloak asks for confirmation on its own delete-account page. */}
-        <Button
-          id="delete-account-btn"
-          variant="destructive"
-          aria-describedby="delete-account-warning"
-          onClick={() => void keycloak.login({ action: "delete_account" })}
-        >
-          {t("delete")}
-        </Button>
+        <RowActions>
+          <Button
+            id="delete-account-btn"
+            variant="destructive"
+            aria-describedby="delete-account-warning"
+            onClick={() => void keycloak.login({ action: "delete_account" })}
+          >
+            {t("delete")}
+          </Button>
+        </RowActions>
       </SectionRow>
     </Section>
   );

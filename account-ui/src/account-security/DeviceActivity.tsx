@@ -1,4 +1,4 @@
-import { LaptopIcon, RefreshCwIcon, SmartphoneIcon } from "lucide-react";
+import { LaptopIcon, LogOutIcon, RefreshCwIcon, SmartphoneIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { deleteSession, getDevices } from "@/api/methods";
@@ -9,11 +9,12 @@ import type {
 } from "@/api/representations";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { Page } from "@/components/page/Page";
-import { RowIcon, Section, SectionRow } from "@/components/page/Section";
+import { RowActions, RowIcon, Section, SectionRow } from "@/components/page/Section";
+import { BrowserLogoIcon, browserLogo } from "./browserIcons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useEnvironment } from "@/root/KeycloakContext";
-import { formatDate } from "@/utils/formatDate";
+import { FORMAT_DATE_AND_TIME_SHORT, formatDate } from "@/utils/formatDate";
 import { label } from "@/utils/label";
 import { useAccountAlerts } from "@/utils/useAccountAlerts";
 import { usePromise } from "@/utils/usePromise";
@@ -70,7 +71,8 @@ export default function DeviceActivity() {
 
   if (!devices) return <DeviceActivityLoading />;
 
-  const date = (seconds: number) => formatDate(new Date(seconds * 1000), environment.locale);
+  const date = (seconds: number) =>
+    formatDate(new Date(seconds * 1000), environment.locale, FORMAT_DATE_AND_TIME_SHORT);
   const several = devices.length > 1 || (devices[0]?.sessions.length ?? 0) > 1;
 
   return (
@@ -104,6 +106,7 @@ export default function DeviceActivity() {
         {devices.flatMap((device) =>
           device.sessions.map((session, index) => {
             const Icon = device.mobile ? SmartphoneIcon : LaptopIcon;
+            const logo = browserLogo(session.browser);
             const os = device.os.toLowerCase().includes("unknown")
               ? t("unknownOperatingSystem")
               : device.os;
@@ -112,44 +115,61 @@ export default function DeviceActivity() {
               : ` ${device.osVersion}`;
             return (
               <SectionRow key={session.id} data-testid={`row-${index}`} className="items-start">
-                <RowIcon icon={Icon} />
-                <div className="flex min-w-0 flex-1 flex-col gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-medium">
-                      {os}
-                      {version} / {session.browser}
-                    </span>
-                    {session.current && <Badge variant="success">{t("currentSession")}</Badge>}
-                  </div>
-                  <dl className="grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
-                    {[
-                      [t("ipAddress"), session.ipAddress],
-                      [t("lastAccessedOn"), date(session.lastAccess)],
-                      [t("clients"), clientNames(session.clients)],
-                      [t("started"), date(session.started)],
-                      [t("expires"), date(session.expires)],
-                    ].map(([term, value]) => (
-                      <div key={term} className="flex min-w-0 flex-col gap-0.5">
-                        <dt className="text-muted-foreground">{term}</dt>
-                        <dd className="break-words">{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
+                <RowIcon>
+                  {logo ? (
+                    <BrowserLogoIcon logo={logo} className="size-5" />
+                  ) : (
+                    <Icon className="size-4" />
+                  )}
+                </RowIcon>
+                <div className="flex min-h-9 min-w-0 flex-[1_1_10rem] flex-wrap items-center gap-2">
+                  <span className="text-sm font-medium">
+                    {os}
+                    {version} / {session.browser}
+                  </span>
+                  {session.current && <Badge variant="success">{t("currentSession")}</Badge>}
                 </div>
                 {!session.current && (
-                  <ConfirmDialog
-                    title={t("signOut")}
-                    destructive
-                    onContinue={() => signOutSession(session, device)}
-                    trigger={
-                      <Button variant="outline" size="sm">
-                        {t("signOut")}
-                      </Button>
-                    }
-                  >
-                    {t("signOutWarning")}
-                  </ConfirmDialog>
+                  // On a phone it follows the details (RowActions puts it last): at the end,
+                  // like a table card's actions. Wider: on the first line, at the end.
+                  <RowActions className="max-sm:justify-end max-sm:ps-0 sm:min-h-9">
+                    <ConfirmDialog
+                      title={t("signOut")}
+                      destructive
+                      onContinue={() => signOutSession(session, device)}
+                      trigger={
+                        <Button variant="outline" size="xs">
+                          <LogOutIcon aria-hidden="true" />
+                          {t("signOut")}
+                        </Button>
+                      }
+                    >
+                      {t("signOutWarning")}
+                    </ConfirmDialog>
+                  </RowActions>
                 )}
+                {/*
+                  The details take the row's full width. On a phone: one "label … value"
+                  line each, like a table card; wider: label over value, in columns under
+                  the device name.
+                */}
+                <dl className="grid basis-full gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2 sm:ps-12 lg:grid-cols-3">
+                  {[
+                    [t("ipAddress"), session.ipAddress],
+                    [t("lastAccessedOn"), date(session.lastAccess)],
+                    [t("clients"), clientNames(session.clients)],
+                    [t("started"), date(session.started)],
+                    [t("expires"), date(session.expires)],
+                  ].map(([term, value]) => (
+                    <div
+                      key={term}
+                      className="flex min-w-0 items-baseline justify-between gap-4 sm:flex-col sm:justify-start sm:gap-0.5"
+                    >
+                      <dt className="shrink-0 text-muted-foreground">{term}</dt>
+                      <dd className="min-w-0 break-words max-sm:text-end">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
               </SectionRow>
             );
           }),

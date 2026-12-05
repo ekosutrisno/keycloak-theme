@@ -1,1 +1,0 @@
-var e={dateStyle:`long`},t={timeStyle:`short`},n={...e,...t};function r(e,t=`en`,r=n){try{return e.toLocaleString(t,r)}catch{return e.toLocaleString(`en`,r)}}export{r as n,e as t};

@@ -98,7 +98,7 @@ export default function Groups() {
                         aria-label={t("directMembership")}
                       />
                     ) : (
-                      <span className="sr-only">—</span>
+                      <span className="text-muted-foreground">—</span>
                     )}
                   </TableCell>
                 </TableRow>

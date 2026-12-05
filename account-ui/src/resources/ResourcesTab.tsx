@@ -297,7 +297,7 @@ export function ResourcesTab({ isShared = false }: { isShared?: boolean }) {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>{t("unShare")}</AlertDialogTitle>
+            <AlertDialogTitle destructive>{t("unShare")}</AlertDialogTitle>
             <AlertDialogDescription>{t("unShareAllConfirm")}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

@@ -1,0 +1,1 @@
+var e={dateStyle:`long`},t={timeStyle:`short`},n={...e,...t},r={dateStyle:`medium`,timeStyle:`short`};function i(e,t=`en`,r=n){try{return e.toLocaleString(t,r)}catch{return e.toLocaleString(`en`,r)}}export{e as n,i as r,r as t};

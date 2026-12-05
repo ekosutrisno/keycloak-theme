@@ -5,7 +5,14 @@ import { getLinkedAccounts, type LinkedAccountQueryParams, unLinkAccount } from 
 import type { LinkedAccountRepresentation } from "@/api/representations";
 import { ListToolbar } from "@/components/ListToolbar";
 import { Page } from "@/components/page/Page";
-import { EmptyRow, RowIcon, RowText, Section, SectionRow } from "@/components/page/Section";
+import {
+  EmptyRow,
+  RowActions,
+  RowIcon,
+  RowText,
+  Section,
+  SectionRow,
+} from "@/components/page/Section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useEnvironment } from "@/root/KeycloakContext";
@@ -56,37 +63,39 @@ function AccountRow({
           )
         }
       />
-      <Badge
-        id={`${account.providerAlias}-idp-label`}
-        variant={account.social ? "info" : "success"}
-      >
-        {t(account.social ? "socialLogin" : "systemDefined")}
-      </Badge>
-      {isLinked ? (
-        <Button
-          id={`${account.providerAlias}-idp-unlink`}
-          variant="outline"
-          size="sm"
-          onClick={unLink}
-          aria-describedby={`${account.providerAlias}-idp-name`}
+      <RowActions>
+        <Badge
+          id={`${account.providerAlias}-idp-label`}
+          variant={account.social ? "info" : "success"}
         >
-          <UnlinkIcon aria-hidden="true" />
-          {t("unLink")}
-        </Button>
-      ) : (
-        <Button
-          id={`${account.providerAlias}-idp-link`}
-          variant="outline"
-          size="sm"
-          aria-describedby={`${account.providerAlias}-idp-name`}
-          onClick={() =>
-            void context.keycloak.login({ action: `idp_link:${account.providerAlias}` })
-          }
-        >
-          <LinkIcon aria-hidden="true" />
-          {t("link")}
-        </Button>
-      )}
+          {t(account.social ? "socialLogin" : "systemDefined")}
+        </Badge>
+        {isLinked ? (
+          <Button
+            id={`${account.providerAlias}-idp-unlink`}
+            variant="outline"
+            size="sm"
+            onClick={unLink}
+            aria-describedby={`${account.providerAlias}-idp-name`}
+          >
+            <UnlinkIcon aria-hidden="true" />
+            {t("unLink")}
+          </Button>
+        ) : (
+          <Button
+            id={`${account.providerAlias}-idp-link`}
+            variant="outline"
+            size="sm"
+            aria-describedby={`${account.providerAlias}-idp-name`}
+            onClick={() =>
+              void context.keycloak.login({ action: `idp_link:${account.providerAlias}` })
+            }
+          >
+            <LinkIcon aria-hidden="true" />
+            {t("link")}
+          </Button>
+        )}
+      </RowActions>
     </SectionRow>
   );
 }

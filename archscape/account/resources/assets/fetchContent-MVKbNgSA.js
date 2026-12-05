@@ -1,0 +1,1 @@
+import{ut as e}from"./usePromise-Ba099IXb.js";async function t({signal:t,context:n}){return await(await fetch(e(n.environment.resourceUrl,`content.json`),{signal:t})).json()}var n=(e,t)=>!e.isVisible||t[e.isVisible];export{n,t};
