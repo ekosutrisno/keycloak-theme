@@ -1,13 +1,13 @@
-import { ExternalLinkIcon, TriangleExclamationPointIcon } from "lucide-react";
-import { useState } from "react";
+import { ExternalLinkIcon } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { getPersonalInfo, getSupportedLocales, savePersonalInfo } from "@/api/methods";
 import type { UserProfileMetadata } from "@/api/representations";
 import { Page } from "@/components/page/Page";
 import { SaveBar } from "@/components/page/SaveBar";
-import { Section, SectionRow } from "@/components/page/Section";
+import { PersonalInfoLoading, usePageHeader } from "@/components/page/skeletons";
 import { Button } from "@/components/ui/button";
+import { DeleteAccount } from "@/personal-info/DeleteAccount";
 import { useEnvironment } from "@/root/KeycloakContext";
 import { UserProfileFields } from "@/user-profile/UserProfileFields";
 import {
@@ -17,32 +17,37 @@ import {
   type UserFormFields,
 } from "@/user-profile/utils";
 import { useAccountAlerts } from "@/utils/useAccountAlerts";
+import { useCachedState } from "@/utils/useCachedState";
 import { usePromise } from "@/utils/usePromise";
 import { useUnsavedChanges } from "@/utils/useUnsavedChanges";
+
+type Loaded = { metadata?: UserProfileMetadata; locales: string[]; values: UserFormFields };
 
 export default function PersonalInfo() {
   const { t } = useTranslation();
   const context = useEnvironment();
   const { environment, keycloak } = context;
   const { addAlert } = useAccountAlerts();
-  const [metadata, setMetadata] = useState<UserProfileMetadata>();
-  const [supportedLocales, setSupportedLocales] = useState<string[]>([]);
-  const form = useForm<UserFormFields>({ mode: "onChange" });
+  const header = usePageHeader("personalInfo");
+  // The last loaded profile shows at once on a return visit, then the fresh one replaces it.
+  const [loaded, setLoaded] = useCachedState<Loaded>("personalInfo");
+  const form = useForm<UserFormFields>({ mode: "onChange", defaultValues: loaded?.values });
   const { handleSubmit, reset, setError, formState } = form;
 
   usePromise(
     (signal) =>
       Promise.all([getPersonalInfo({ signal, context }), getSupportedLocales({ signal, context })]),
     ([personalInfo, locales]) => {
-      setMetadata(personalInfo.userProfileMetadata);
-      setSupportedLocales(locales);
-      const { userProfileMetadata: _, attributes, ...user } = personalInfo;
-      reset({
+      const { userProfileMetadata, attributes, ...user } = personalInfo;
+      const values = {
         ...user,
         attributes: Object.fromEntries(
           Object.entries(attributes ?? {}).map(([key, value]) => [beerify(key), value]),
         ),
-      });
+      };
+      setLoaded({ metadata: userProfileMetadata, locales, values });
+      // Don't throw away what the user started typing over the cached values.
+      if (!form.formState.isDirty) reset(values);
     },
   );
 
@@ -52,6 +57,7 @@ export default function PersonalInfo() {
     );
     try {
       await savePersonalInfo(context, { ...user, attributes });
+      if (loaded) setLoaded({ ...loaded, values: user });
       const locale = attributes.locale?.toString();
       if (locale) {
         window.dispatchEvent(new CustomEvent("languageChanged", { detail: { language: locale } }));
@@ -67,9 +73,9 @@ export default function PersonalInfo() {
 
   useUnsavedChanges(formState.isDirty);
 
-  if (!metadata) {
-    return <Page title={t("personalInfo")} description={t("personalInfoDescription")} loading />;
-  }
+  const metadata = loaded?.metadata;
+  if (!metadata) return <PersonalInfoLoading />;
+  const supportedLocales = loaded.locales;
 
   const allReadOnly = metadata.attributes.every((attribute) => attribute.readOnly);
   const {
@@ -81,7 +87,7 @@ export default function PersonalInfo() {
   } = environment.features;
 
   return (
-    <Page title={t("personalInfo")} description={t("personalInfoDescription")}>
+    <Page {...header}>
       <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
         <UserProfileFields
           t={t}
@@ -115,40 +121,7 @@ export default function PersonalInfo() {
         )}
       </form>
 
-      {deleteAccountAllowed && (
-        <Section
-          id="delete-account"
-          data-testid="delete-account"
-          aria-labelledby="delete-account-title"
-          tone="destructive"
-        >
-          <SectionRow className="items-start sm:items-center">
-            <div
-              aria-hidden="true"
-              className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-destructive dark:bg-destructive/20"
-            >
-              <TriangleExclamationPointIcon className="size-4" />
-            </div>
-            <div className="flex min-w-48 flex-1 flex-col gap-0.5">
-              <h2 id="delete-account-title" className="text-sm font-medium">
-                {t("deleteAccount")}
-              </h2>
-              <p className="text-sm text-muted-foreground" id="delete-account-warning">
-                {t("deleteAccountWarning")}
-              </p>
-            </div>
-            {/* Keycloak asks for confirmation on its own delete-account page. */}
-            <Button
-              id="delete-account-btn"
-              variant="destructive"
-              aria-describedby="delete-account-warning"
-              onClick={() => void keycloak.login({ action: "delete_account" })}
-            >
-              {t("delete")}
-            </Button>
-          </SectionRow>
-        </Section>
-      )}
+      {deleteAccountAllowed && <DeleteAccount />}
     </Page>
   );
 }

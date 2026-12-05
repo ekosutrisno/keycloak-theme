@@ -1,5 +1,5 @@
 import { BuildingComplexIcon } from "lucide-react";
-import { useState } from "react";
+
 import { useTranslation } from "react-i18next";
 import { getUserOrganizations } from "@/api/methods";
 import type { OrganizationRepresentation } from "@/api/representations";
@@ -16,15 +16,18 @@ import {
 } from "@/components/ui/table";
 import { useEnvironment } from "@/root/KeycloakContext";
 import { usePromise } from "@/utils/usePromise";
+import { OrganizationsLoading, usePageHeader } from "@/components/page/skeletons";
+import { useCachedState } from "@/utils/useCachedState";
 
 export default function Organizations() {
   const { t } = useTranslation();
   const context = useEnvironment();
-  const [organizations, setOrganizations] = useState<OrganizationRepresentation[]>();
+  const [organizations, setOrganizations] =
+    useCachedState<OrganizationRepresentation[]>("organizations");
   usePromise((signal) => getUserOrganizations({ signal, context }), setOrganizations);
 
-  const header = { title: t("organizations"), description: t("organizationDescription") };
-  if (!organizations) return <Page {...header} loading />;
+  const header = usePageHeader("organizations");
+  if (!organizations) return <OrganizationsLoading />;
 
   return (
     <Page {...header}>

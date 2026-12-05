@@ -17,6 +17,8 @@ import { formatDate } from "@/utils/formatDate";
 import { label } from "@/utils/label";
 import { useAccountAlerts } from "@/utils/useAccountAlerts";
 import { usePromise } from "@/utils/usePromise";
+import { DeviceActivityLoading, usePageHeader } from "@/components/page/skeletons";
+import { useCachedState } from "@/utils/useCachedState";
 
 /** The current device first, and its current session first. */
 function currentFirst(devices: DeviceRepresentation[]) {
@@ -37,7 +39,8 @@ export default function DeviceActivity() {
   const context = useEnvironment();
   const { environment, keycloak } = context;
   const { addAlert, addError } = useAccountAlerts();
-  const [devices, setDevices] = useState<DeviceRepresentation[]>();
+  const header = usePageHeader("deviceActivity");
+  const [devices, setDevices] = useCachedState<DeviceRepresentation[]>("deviceActivity");
   const [key, setKey] = useState(0);
   const refresh = () => setKey((k) => k + 1);
 
@@ -65,17 +68,13 @@ export default function DeviceActivity() {
   const clientNames = (clients: ClientRepresentation[]) =>
     clients.map((c) => (c.clientName ? label(t, c.clientName) : c.clientId)).join(", ");
 
-  if (!devices) {
-    return (
-      <Page title={t("deviceActivity")} description={t("signedInDevicesExplanation")} loading />
-    );
-  }
+  if (!devices) return <DeviceActivityLoading />;
 
   const date = (seconds: number) => formatDate(new Date(seconds * 1000), environment.locale);
   const several = devices.length > 1 || (devices[0]?.sessions.length ?? 0) > 1;
 
   return (
-    <Page title={t("deviceActivity")} description={t("signedInDevicesExplanation")}>
+    <Page {...header}>
       <Section
         id="signed-in-devices"
         title={t("signedInDevices")}

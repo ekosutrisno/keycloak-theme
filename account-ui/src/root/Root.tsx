@@ -13,14 +13,15 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Toaster } from "@/components/ui/sonner";
 import { fetchContentJson, isVisible, type MenuItem } from "@/content/fetchContent";
 import type { Feature } from "@/environment";
-import { ContentRoute, routes } from "@/routes";
+import { ContentRoute, preloadPages, routes } from "@/routes";
 import { usePromise } from "@/utils/usePromise";
 import { RouteErrorPage } from "./ErrorPage";
 import { Header } from "./Header";
 import { useEnvironment } from "./KeycloakContext";
 import { cn } from "@/lib/utils";
 import { CommandMenu } from "./CommandMenu";
-import { LoadingScreen, Spinner } from "./LoadingScreen";
+import { GenericPageSkeleton } from "@/components/page/skeletons";
+import { LoadingScreen } from "./LoadingScreen";
 import { breadcrumb, findPage, listPages, relativePath } from "./navigation";
 import { basePath } from "./paths";
 import {
@@ -65,6 +66,12 @@ function Layout({ items }: { items: MenuItem[] }) {
     [items, environment.features],
   );
   const current = findPage(pages, relativePath(basePath(environment), pathname));
+
+  // Fetch every page's code once the console is idle, so later page switches don't wait.
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 200));
+    idle(() => preloadPages());
+  }, []);
 
   // Remember visited pages for the quick search's "Recent" group.
   useEffect(() => {
@@ -130,7 +137,7 @@ function Layout({ items }: { items: MenuItem[] }) {
           trail={breadcrumb(current)}
         />
         <main id="main" className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          <Suspense fallback={<Spinner />}>
+          <Suspense fallback={<GenericPageSkeleton />}>
             <Outlet />
           </Suspense>
         </main>

@@ -9,10 +9,11 @@ import { EmptyRow, RowIcon, RowText, Section, SectionRow } from "@/components/pa
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useEnvironment } from "@/root/KeycloakContext";
-import { Spinner } from "@/root/LoadingScreen";
 import { label } from "@/utils/label";
 import { useAccountAlerts } from "@/utils/useAccountAlerts";
 import { usePromise } from "@/utils/usePromise";
+import { LinkedAccountRowsSkeleton, usePageHeader } from "@/components/page/skeletons";
+import { useCachedState } from "@/utils/useCachedState";
 
 const PAGE_SIZE = 5;
 
@@ -101,17 +102,21 @@ function AccountList({
 }) {
   const { t } = useTranslation();
   const context = useEnvironment();
+  // The last loaded list (and the query that loaded it) shows at once on a return visit.
+  const [loaded, setLoaded] = useCachedState<{
+    params: LinkedAccountQueryParams;
+    accounts: LinkedAccountRepresentation[];
+  }>(`linkedAccounts:${linked}`);
   // One extra item tells us whether there is a next page.
-  const [params, setParams] = useState<LinkedAccountQueryParams>({
-    first: 0,
-    max: PAGE_SIZE + 1,
-    linked,
-  });
-  const [accounts, setAccounts] = useState<LinkedAccountRepresentation[]>();
-  usePromise((signal) => getLinkedAccounts({ signal, context }, params), setAccounts, [
-    params,
-    refreshKey,
-  ]);
+  const [params, setParams] = useState<LinkedAccountQueryParams>(
+    () => loaded?.params ?? { first: 0, max: PAGE_SIZE + 1, linked },
+  );
+  const accounts = loaded?.accounts;
+  usePromise(
+    (signal) => getLinkedAccounts({ signal, context }, params),
+    (result) => setLoaded({ params, accounts: result }),
+    [params, refreshKey],
+  );
 
   const shown = accounts?.slice(0, PAGE_SIZE) ?? [];
   const id = linked ? "linked-idps" : "unlinked-idps";
@@ -132,7 +137,7 @@ function AccountList({
         role="list"
       >
         {!accounts ? (
-          <Spinner className="py-6" />
+          <LinkedAccountRowsSkeleton />
         ) : shown.length > 0 ? (
           shown.map((account) => (
             <div role="listitem" key={account.providerName}>
@@ -151,11 +156,11 @@ function AccountList({
 }
 
 export default function LinkedAccounts() {
-  const { t } = useTranslation();
+  const header = usePageHeader("linkedAccounts");
   const [key, setKey] = useState(0);
   const refresh = () => setKey((k) => k + 1);
   return (
-    <Page title={t("linkedAccounts")} description={t("linkedAccountsIntroMessage")}>
+    <Page {...header}>
       <AccountList linked refreshKey={key} refresh={refresh} />
       <AccountList linked={false} refreshKey={key} refresh={refresh} />
     </Page>

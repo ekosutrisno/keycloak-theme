@@ -1,7 +1,7 @@
 import { type ComponentType, lazy, Suspense, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useEnvironment } from "@/root/KeycloakContext";
-import { Spinner } from "@/root/LoadingScreen";
+import { GenericPageSkeleton } from "@/components/page/skeletons";
 import type { ContentComponentParams } from "@/routes";
 import { joinPath } from "@/utils/joinPath";
 import { usePromise } from "@/utils/usePromise";
@@ -45,10 +45,10 @@ export default function ContentComponent() {
     [modulePath, context.environment.resourceUrl],
   );
 
-  if (!items) return <Spinner />;
+  if (!items) return <GenericPageSkeleton />;
   if (!Element) return null;
   return (
-    <Suspense fallback={<Spinner />}>
+    <Suspense fallback={<GenericPageSkeleton />}>
       <Element />
     </Suspense>
   );

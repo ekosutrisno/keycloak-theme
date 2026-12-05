@@ -3,11 +3,13 @@ import { Page } from "@/components/page/Page";
 import { Section } from "@/components/page/Section";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ResourcesTab } from "./ResourcesTab";
+import { usePageHeader } from "@/components/page/skeletons";
 
 export default function Resources() {
   const { t } = useTranslation();
+  const header = usePageHeader("resources");
   return (
-    <Page title={t("resources")} description={t("resourceIntroMessage")}>
+    <Page {...header}>
       <Tabs defaultValue="mine">
         <TabsList>
           <TabsTrigger value="mine" data-testid="myResources">

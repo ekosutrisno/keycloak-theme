@@ -17,6 +17,8 @@ import {
 } from "@/components/ui/table";
 import { useEnvironment } from "@/root/KeycloakContext";
 import { usePromise } from "@/utils/usePromise";
+import { GroupsLoading, usePageHeader } from "@/components/page/skeletons";
+import { useCachedState } from "@/utils/useCachedState";
 
 /** Adds the parent groups of each group (inherited membership), as Keycloak's console does. */
 export function withParents(groups: Group[]): Group[] {
@@ -38,8 +40,8 @@ export function withParents(groups: Group[]): Group[] {
 export default function Groups() {
   const { t } = useTranslation();
   const context = useEnvironment();
-  const [groups, setGroups] = useState<Group[]>();
   const [directMembership, setDirectMembership] = useState(false);
+  const [groups, setGroups] = useCachedState<Group[]>(`groups:${directMembership}`);
 
   usePromise(
     (signal) => getGroups({ signal, context }),
@@ -47,8 +49,8 @@ export default function Groups() {
     [directMembership],
   );
 
-  const header = { title: t("groups"), description: t("groupDescriptionLabel") };
-  if (!groups) return <Page {...header} loading />;
+  const header = usePageHeader("groups");
+  if (!groups) return <GroupsLoading />;
 
   return (
     <Page {...header}>

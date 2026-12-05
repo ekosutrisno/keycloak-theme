@@ -14,6 +14,8 @@ import { formatDate } from "@/utils/formatDate";
 import { label } from "@/utils/label";
 import { useAccountAlerts } from "@/utils/useAccountAlerts";
 import { usePromise } from "@/utils/usePromise";
+import { ApplicationsLoading, usePageHeader } from "@/components/page/skeletons";
+import { useCachedState } from "@/utils/useCachedState";
 
 function Detail({ term, children }: { term: string; children: ReactNode }) {
   return (
@@ -186,7 +188,7 @@ function ApplicationRow({
 export default function Applications() {
   const { t } = useTranslation();
   const context = useEnvironment();
-  const [applications, setApplications] = useState<ClientRepresentation[]>();
+  const [applications, setApplications] = useCachedState<ClientRepresentation[]>("applications");
   const [key, setKey] = useState(0);
   const refresh = () => setKey((k) => k + 1);
 
@@ -204,8 +206,8 @@ export default function Applications() {
     [key],
   );
 
-  const header = { title: t("applications"), description: t("applicationsIntroMessage") };
-  if (!applications) return <Page {...header} loading />;
+  const header = usePageHeader("applications");
+  if (!applications) return <ApplicationsLoading />;
 
   return (
     <Page {...header}>

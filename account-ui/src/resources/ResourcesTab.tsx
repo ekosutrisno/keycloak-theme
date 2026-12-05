@@ -45,7 +45,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useEnvironment } from "@/root/KeycloakContext";
-import { Spinner } from "@/root/LoadingScreen";
 import { useAccountAlerts } from "@/utils/useAccountAlerts";
 import { usePromise } from "@/utils/usePromise";
 import { EditTheResource } from "./EditTheResource";
@@ -53,18 +52,28 @@ import { PermissionRequest } from "./PermissionRequest";
 import { ShareTheResource } from "./ShareTheResource";
 import { SharedWith } from "./SharedWith";
 import { scopeLabel } from "./ScopeSelect";
+import { ResourcesTabSkeleton } from "@/components/page/skeletons";
+import { useCachedState } from "@/utils/useCachedState";
 
 const PAGE_SIZE = 5;
 
 type Dialog = { id: string; kind: "share" | "edit" | "unshare" } | undefined;
 
+type Params = Record<string, string>;
+
 export function ResourcesTab({ isShared = false }: { isShared?: boolean }) {
   const { t } = useTranslation();
   const context = useEnvironment();
   const { addAlert, addError } = useAccountAlerts();
-  const [params, setParams] = useState<Record<string, string>>({ first: "0", max: `${PAGE_SIZE}` });
-  const [links, setLinks] = useState<Links>();
-  const [resources, setResources] = useState<Resource[]>();
+  // The last loaded page (and the query that loaded it) shows at once on a return visit.
+  const [loaded, setLoaded] = useCachedState<{ params: Params; data: Resource[]; links: Links }>(
+    `resources:${isShared}`,
+  );
+  const [params, setParams] = useState<Params>(
+    () => loaded?.params ?? { first: "0", max: `${PAGE_SIZE}` },
+  );
+  const resources = loaded?.data;
+  const links = loaded?.links;
   const [permissions, setPermissions] = useState<Record<string, Permission[]>>({});
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [dialog, setDialog] = useState<Dialog>();
@@ -84,14 +93,13 @@ export function ResourcesTab({ isShared = false }: { isShared?: boolean }) {
       return result;
     },
     ({ data, links }) => {
-      setResources(data);
-      setLinks(links);
+      setLoaded({ params, data, links });
       setPermissions({});
     },
     [params, key],
   );
 
-  if (!resources) return <Spinner />;
+  if (!resources) return <ResourcesTabSkeleton isShared={isShared} />;
 
   const loadPermissions = async (id: string) => {
     const list = permissions[id] ?? (await fetchPermission({ context }, id));

@@ -8,7 +8,7 @@ import {
   ShieldCheckIcon,
   TriangleExclamationPointIcon,
 } from "lucide-react";
-import { Fragment, useState } from "react";
+import { Fragment } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { getCredentials } from "@/api/methods";
 import type {
@@ -24,6 +24,8 @@ import { useTheme } from "@/root/theme";
 import { formatDate } from "@/utils/formatDate";
 import { joinPath } from "@/utils/joinPath";
 import { usePromise } from "@/utils/usePromise";
+import { SigningInLoading, usePageHeader } from "@/components/page/skeletons";
+import { useCachedState } from "@/utils/useCachedState";
 
 const params = (message: CredentialMetadataRepresentationMessage) =>
   Object.fromEntries((message.parameters ?? []).map((value, index) => [index, value]));
@@ -135,17 +137,16 @@ function CredentialRow({
 export default function SigningIn() {
   const { t } = useTranslation();
   const context = useEnvironment();
-  const [credentials, setCredentials] = useState<CredentialContainer[]>();
+  const header = usePageHeader("signingIn");
+  const [credentials, setCredentials] = useCachedState<CredentialContainer[]>("signingIn");
   usePromise((signal) => getCredentials({ signal, context }), setCredentials);
 
-  if (!credentials) {
-    return <Page title={t("signingIn")} description={t("signingInDescription")} loading />;
-  }
+  if (!credentials) return <SigningInLoading />;
 
   const categories = [...new Set(credentials.map((c) => c.category))];
 
   return (
-    <Page title={t("signingIn")} description={t("signingInDescription")}>
+    <Page {...header}>
       {categories.map((category) => (
         <SectionGroup key={category} id={`${category}-categ-title`} title={t(category)}>
           {credentials

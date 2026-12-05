@@ -20,6 +20,8 @@ import { FORMAT_DATE_ONLY, formatDate } from "@/utils/formatDate";
 import { useAccountAlerts } from "@/utils/useAccountAlerts";
 import { usePromise } from "@/utils/usePromise";
 import { IssuedCredentialsDialog } from "./IssuedCredentialsDialog";
+import { usePageHeader, VerifiableCredentialsLoading } from "@/components/page/skeletons";
+import { useCachedState } from "@/utils/useCachedState";
 
 /**
  * The application-initiated action that asks Keycloak to offer this credential to a wallet:
@@ -44,7 +46,8 @@ export default function VerifiableCredentials() {
   const context = useEnvironment();
   const { environment, keycloak } = context;
   const { addAlert, addError } = useAccountAlerts();
-  const [credentials, setCredentials] = useState<UserVerifiableCredentialRepresentation[]>();
+  const [credentials, setCredentials] =
+    useCachedState<UserVerifiableCredentialRepresentation[]>("verifiableCredentials");
   const [viewing, setViewing] = useState<string>();
   const [key, setKey] = useState(0);
   const refresh = () => setKey((k) => k + 1);
@@ -81,11 +84,8 @@ export default function VerifiableCredentials() {
     }
   };
 
-  const header = {
-    title: t("verifiableCredentials"),
-    description: t("verifiableCredentialsDescription"),
-  };
-  if (!credentials) return <Page {...header} loading />;
+  const header = usePageHeader("verifiableCredentials");
+  if (!credentials) return <VerifiableCredentialsLoading />;
 
   return (
     <Page {...header}>
