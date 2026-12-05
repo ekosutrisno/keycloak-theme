@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="${locale}">
+<#-- Keycloak 26.6+ passes localeDir; older 26.x falls back to the RTL languages this theme ships. -->
+<#assign pageDir = localeDir!((["ar", "fa", "he", "ur"]?seq_contains(locale?split("-")[0]))?then("rtl", "ltr"))>
+<html lang="${locale}" dir="${pageDir}">
 
 <head>
   <meta charset="utf-8">

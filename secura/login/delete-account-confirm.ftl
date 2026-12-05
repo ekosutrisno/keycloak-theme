@@ -13,7 +13,7 @@
         <@loginAlert.alert message={"type": "warning", "summary": msg("irreversibleAction")} />
 
         <p class="font-medium">${msg("deletingImplies")}</p>
-        <ul role="list" class="my-4 pl-4">
+        <ul role="list" class="my-4 ps-4">
           <li>&bull; ${msg("loggingOutImmediately")}</li>
           <li class="text-red-600">&bull; ${msg("errasingData")}</li>
         </ul>
@@ -24,7 +24,7 @@
           <#if triggered_from_aia>
             <@buttons.buttonOutline name="cancel-aia" label="doCancel" class=[]/>
           </#if>
-          <@buttons.button label="doConfirmDelete" class=[]/>
+          <@buttons.button label="doConfirmDelete" class=[] danger=true/>
         </@buttons.actionGroup>
       </form>
     </#if>

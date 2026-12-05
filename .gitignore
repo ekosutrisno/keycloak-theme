@@ -1,3 +1,5 @@
 node_modules
 target
 .DS_Store
+# Local before/after screenshots (large; not committed)
+docs/screenshots/

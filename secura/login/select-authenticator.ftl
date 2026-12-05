@@ -14,7 +14,7 @@
                 <form id="kc-select-credential-form" action="${url.loginAction}" method="post">
                     <input type="hidden" name="authenticationExecution" value="${authenticationSelection.authExecId}">
                 </form>
-                <button type="button" class="w-full group text-left ring-1 ring-brand-200 hover:ring-transparent p-2 rounded-lg bg-white hover:bg-brand-500 hover:text-white hover:shadow-xl hover:shadow-brand-300/50 transition" onclick="document.forms[${authenticationSelection?index}].submit()">
+                <button type="button" class="w-full group text-start border border-border p-3 rounded-lg bg-card hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring transition-colors" onclick="document.forms[${authenticationSelection?index}].submit()">
                     <div class="font-medium inline-flex items-center gap-2">
                         <span>
                             <#if authenticationSelection.displayName == "otp-display-name" >
@@ -28,7 +28,7 @@
 
                         <p>${msg('${authenticationSelection.displayName}')}</p>
                     </div>
-                    <div class="text-sm text-gray-500 group-hover:text-gray-100">
+                    <div class="text-sm text-muted-foreground">
                         ${msg('${authenticationSelection.helpText}')}
                     </div>
                 </button>

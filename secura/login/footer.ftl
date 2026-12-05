@@ -1,7 +1,7 @@
 <#macro content>
-<div class="text-gray-500 text-sm mt-10">
-    <p class="text-center">© <span id="footer-year"></span> ${realm.displayName!'Realm Disply Name'}. All Rights Reserved.</p>
-</div>
+<footer class="text-center text-xs text-muted-foreground">
+    <p>© <span id="footer-year"></span> ${realm.displayName!realm.name}</p>
+</footer>
 <script>
     document.getElementById("footer-year").textContent = new Date().getFullYear();
 </script>

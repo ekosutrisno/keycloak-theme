@@ -104,11 +104,40 @@ describe("styles", () => {
     }
   });
 
-  it("has a built styles.css with the alerts and brand colours (run `vp build`)", () => {
+  it("has a built styles.css with the alerts and design tokens (run `vp build`)", () => {
     expect(existsSync(built)).toBe(true);
     const css = read(built);
     for (const type of alertTypes) expect(css).toContain(`.alert-${type}`);
-    expect(css).toContain("--color-brand-600");
+    // Light and dark token sets, with the Secura brand blue as the accent.
+    for (const token of ["--background", "--card", "--input", "--ring", "--brand-600"]) {
+      expect(css).toContain(`${token}:`);
+    }
+    expect(css).toContain(".dark{");
+    expect(css).toMatch(/--brand:#2270ee/i);
+  });
+
+  it("the account theme loads its override stylesheet", () => {
+    const styles = properties(join(THEME, "account/theme.properties")).styles;
+    expect(styles).toBe("css/account.css");
+    expect(existsSync(join(THEME, "account/resources", styles))).toBe(true);
+  });
+});
+
+describe("layout template", () => {
+  const template = read(join(THEME, "login/template.ftl"));
+
+  it("sets the text direction for RTL locales", () => {
+    expect(template).toContain("locale.rtl");
+    expect(read(join(THEME, "account/index.ftl"))).toContain('dir="${pageDir}"');
+  });
+
+  it("supports Keycloak's dark mode switch", () => {
+    expect(template).toContain('name="color-scheme"');
+    expect(template).toContain("darkMode!true");
+  });
+
+  it("has no hardcoded heading text", () => {
+    expect(template).not.toMatch(/<h1[^>]*>\s*Auth\s*<\/h1>/);
   });
 });
 

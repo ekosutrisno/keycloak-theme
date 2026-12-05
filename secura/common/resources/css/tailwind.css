@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap")
-layer(base);
 @import "tailwindcss" source(none);
 
 /* Scan only the secura theme (same as the old v3 `content` setting). */
@@ -12,67 +10,519 @@ layer(base);
 
 @plugin '@tailwindcss/forms';
 
-@theme {
-  --color-brand-50: #eff7ff;
-  --color-brand-100: #daecff;
-  --color-brand-200: #abd6ff;
-  --color-brand-300: #91ccff;
-  --color-brand-400: #5eb0fc;
-  --color-brand-500: #388ef9;
-  --color-brand-600: #2270ee;
-  --color-brand-700: #1a5adb;
-  --color-brand-800: #1c49b1;
-  --color-brand-900: #1c418c;
-  --color-brand-950: #162855;
-}
+/* template.ftl adds `.dark` to <html> when the OS prefers dark (and the realm allows it). */
+@custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+  Design tokens. Every colour, radius and font the theme uses comes from here, so a
+  rebrand only means editing these variables.
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
+  - Neutrals, radius and the card follow shadcn/ui's "neutral" theme
+    (https://ui.shadcn.com/docs/theming).
+  - The page canvas and status colours follow Cloudflare's Kumo tokens
+    (https://kumo-ui.com/colors).
+  - The accent stays Secura's own blue (the existing brand-600 / brand-400).
+  - Deliberate deviation: --input is darker than shadcn's, so field outlines
+    reach the 3:1 non-text contrast WCAG 1.4.11 asks for.
 */
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+
+  --background: oklch(0.9875 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.64 0 0);
+
+  --brand: #2270ee;
+  --brand-foreground: #ffffff;
+  --brand-hover: #1a5adb;
+  --link: #1a5adb;
+  --ring: #2270ee;
+
+  --destructive: oklch(0.577 0.245 27.325);
+  /* Fill for destructive buttons: white text stays above 4.5:1 in both modes. */
+  --destructive-solid: oklch(0.577 0.245 27.325);
+  --success: oklch(0.527 0.154 150.069);
+  --warning: oklch(0.554 0.135 66.442);
+  --info: #1a5adb;
+
+  /* Neutral grey scale (Tailwind "neutral", the scale shadcn's neutral theme is built on). */
+  --gray-50: oklch(0.985 0 0);
+  --gray-100: oklch(0.97 0 0);
+  --gray-200: oklch(0.922 0 0);
+  --gray-300: oklch(0.87 0 0);
+  --gray-400: oklch(0.708 0 0);
+  --gray-500: oklch(0.556 0 0);
+  --gray-600: oklch(0.439 0 0);
+  --gray-700: oklch(0.371 0 0);
+  --gray-800: oklch(0.269 0 0);
+  --gray-900: oklch(0.205 0 0);
+  --gray-950: oklch(0.145 0 0);
+
+  /* Secura brand scale (unchanged in light mode). */
+  --brand-50: #eff7ff;
+  --brand-100: #daecff;
+  --brand-200: #abd6ff;
+  --brand-300: #91ccff;
+  --brand-400: #5eb0fc;
+  --brand-500: #388ef9;
+  --brand-600: #2270ee;
+  --brand-700: #1a5adb;
+  --brand-800: #1c49b1;
+  --brand-900: #1c418c;
+  --brand-950: #162855;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(0.52 0 0);
+
+  --brand: #2270ee;
+  --brand-foreground: #ffffff;
+  --brand-hover: #388ef9;
+  --link: #5eb0fc;
+  --ring: #5eb0fc;
+
+  --destructive: oklch(0.704 0.191 22.216);
+  --success: oklch(0.792 0.209 151.711);
+  --warning: oklch(0.828 0.189 84.429);
+  --info: #5eb0fc;
+
+  /* Inverted so `text-gray-800` stays readable and `bg-gray-50` stays subtle. */
+  --gray-50: oklch(0.205 0 0);
+  --gray-100: oklch(0.269 0 0);
+  --gray-200: oklch(0.32 0 0);
+  --gray-300: oklch(0.4 0 0);
+  --gray-400: oklch(0.556 0 0);
+  --gray-500: oklch(0.708 0 0);
+  --gray-600: oklch(0.8 0 0);
+  --gray-700: oklch(0.87 0 0);
+  --gray-800: oklch(0.922 0 0);
+  --gray-900: oklch(0.97 0 0);
+  --gray-950: oklch(0.985 0 0);
+
+  /* Lighter blues for text and icons on dark surfaces; tints become dark washes. */
+  --brand-50: color-mix(in oklab, #2270ee 12%, var(--card));
+  --brand-100: color-mix(in oklab, #2270ee 18%, var(--card));
+  --brand-200: color-mix(in oklab, #2270ee 28%, var(--card));
+  --brand-300: color-mix(in oklab, #388ef9 45%, var(--card));
+  --brand-400: color-mix(in oklab, #388ef9 65%, var(--card));
+  --brand-500: #5eb0fc;
+  --brand-600: #5eb0fc;
+  --brand-700: #91ccff;
+  --brand-800: #abd6ff;
+  --brand-900: #daecff;
+  --brand-950: #eff7ff;
+}
+
+/* Expose the tokens to Tailwind, and point the palette the templates already use at them. */
+@theme inline {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans",
+    Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-link: var(--link);
+  --color-destructive: var(--destructive);
+
+  --color-gray-50: var(--gray-50);
+  --color-gray-100: var(--gray-100);
+  --color-gray-200: var(--gray-200);
+  --color-gray-300: var(--gray-300);
+  --color-gray-400: var(--gray-400);
+  --color-gray-500: var(--gray-500);
+  --color-gray-600: var(--gray-600);
+  --color-gray-700: var(--gray-700);
+  --color-gray-800: var(--gray-800);
+  --color-gray-900: var(--gray-900);
+  --color-gray-950: var(--gray-950);
+  --color-slate-700: var(--gray-700);
+
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+
+  --color-red-500: var(--destructive);
+  --color-red-600: var(--destructive);
+  --color-green-500: var(--success);
+  --color-yellow-500: var(--warning);
+  --color-blue-500: var(--info);
+}
+
 @layer base {
+  /* Tailwind v4 defaults borders to currentcolor; keep v3's subtle default. */
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
+/* Alerts (alert.ftl): shadcn's Alert, tinted per status. */
+@utility alert-base {
+  @apply my-4 flex items-start gap-2.5 rounded-lg border px-4 py-3 text-sm;
+  color: var(--card-foreground);
+  background-color: color-mix(in oklab, var(--alert) 8%, var(--card));
+  border-color: color-mix(in oklab, var(--alert) 35%, var(--card));
+}
+
 @utility alert-success {
-  @apply p-4 my-4 rounded-lg flex items-start shadow-2xl shadow-green-600/20 gap-2 text-green-800 border border-green-300 bg-green-50;
+  --alert: var(--success);
+  @apply alert-base;
 }
 
 @utility alert-warning {
-  @apply p-4 my-4 rounded-lg flex items-start shadow-2xl shadow-yellow-600/20 gap-2 text-yellow-800 border border-yellow-300 bg-yellow-50;
+  --alert: var(--warning);
+  @apply alert-base;
 }
 
 @utility alert-error {
-  @apply p-4 my-4 rounded-lg flex items-start shadow-2xl shadow-red-600/20 gap-2 text-red-800 border border-red-300 bg-red-50;
+  --alert: var(--destructive);
+  @apply alert-base;
 }
 
 @utility alert-info {
-  @apply p-4 my-4 rounded-lg flex items-start shadow-2xl shadow-blue-600/20 gap-2 text-blue-800 border border-blue-300 bg-blue-50;
+  --alert: var(--info);
+  @apply alert-base;
 }
 
 @utility alert-general {
-  @apply p-4 my-4 rounded-lg flex items-start shadow-2xl shadow-brand-600/20 gap-2 text-brand-800 border border-brand-300 bg-brand-50;
+  --alert: var(--info);
+  @apply alert-base;
 }
 
 @utility otp-device {
   @apply text-brand-600 border-brand-600;
 }
 
-@layer utilities {
-  * {
-    font-family: "Quicksand", serif;
-  }
+/*
+  Components. These rules are unlayered on purpose: unlayered CSS beats Tailwind's
+  utilities layer, so the long utility strings in existing templates (and Keycloak's
+  base templates rendered inside ours) all get the same controls without rewrites.
+*/
 
+/* Card (template.ftl) */
+.kc-card {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 1px 3px 0 rgb(0 0 0 / 0.06),
+    0 1px 2px -1px rgb(0 0 0 / 0.06);
+  padding: 1.5rem;
+}
+
+@media (max-width: 400px) {
+  .kc-card {
+    padding: 1.25rem 1rem;
+  }
+}
+
+/* Text inputs, selects and textareas: shadcn Input (h-9, 1px border, 3px focus ring). */
+.kc-card
+  input:where(
+    :not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="hidden"],
+      [type="submit"],
+      [type="button"],
+      [type="reset"],
+      [type="image"],
+      [type="file"]
+    )
+  ),
+.kc-card select,
+.kc-card textarea,
+.kc-select {
+  display: block;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--foreground);
+  background-color: transparent;
+  border: 1px solid var(--input);
+  border-style: solid;
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  outline: none;
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.kc-card select,
+.kc-select {
+  padding-inline-end: 2.25rem;
+  background-position: right 0.5rem center;
+}
+
+[dir="rtl"] .kc-card select,
+[dir="rtl"] .kc-select {
+  background-position: left 0.5rem center;
+}
+
+.dark .kc-card :is(input, select, textarea),
+.dark .kc-select {
+  background-color: color-mix(in oklab, var(--input) 18%, transparent);
+}
+
+.kc-card :is(input, select, textarea):focus-visible,
+.kc-card :is(input, select, textarea):focus,
+.kc-select:focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 35%, transparent);
+  outline: none;
+}
+
+.kc-card :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+
+.kc-card :is(input, select, textarea)[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive) 25%, transparent);
+}
+
+.kc-card :is(input, textarea)[readonly],
+.kc-card :is(input, select, textarea):disabled {
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+  cursor: not-allowed;
+}
+
+.kc-card :is(input, textarea)::placeholder {
+  color: var(--muted-foreground);
+}
+
+/* Checkboxes and radios keep @tailwindcss/forms, tinted with the accent. */
+.kc-card :is(input[type="checkbox"], input[type="radio"]) {
+  color: var(--brand);
+  border-color: var(--input);
+  background-color: var(--card);
+  box-shadow: none;
+  margin-block: 0;
+  vertical-align: -0.125em;
+}
+
+.kc-card :is(input[type="checkbox"], input[type="radio"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.kc-card :is(input[type="checkbox"], input[type="radio"]):checked {
+  background-color: var(--brand);
+  border-color: var(--brand);
+}
+
+/* Field groups space themselves, except inside containers that already use a gap. */
+.kc-card :is(.gap-4, .gap-y-4) > .type-input-label {
+  margin-bottom: 0;
+}
+
+/* Labels: shadcn Label (text-sm, medium). */
+.kc-card label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Field errors under inputs */
+.kc-card [id^="input-error"] {
+  margin-top: 0.375rem;
+  font-size: 0.8125rem;
+  color: var(--destructive);
+}
+
+/* Buttons: shadcn Button (h-9, px-4, text-sm, medium). */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.375rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  white-space: normal;
+  text-align: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    color 150ms;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--brand);
+  color: var(--brand-foreground);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--brand-hover);
+}
+
+/* Destructive confirmations (delete account / delete credential). */
+.btn-destructive {
+  background-color: var(--destructive-solid);
+  color: #ffffff;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.btn-destructive:hover:not(:disabled) {
+  background-color: color-mix(in oklab, var(--destructive-solid) 88%, black);
+}
+
+.btn-outline {
+  background-color: var(--card);
+  color: var(--foreground);
+  border-color: var(--input);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.dark .btn-outline {
+  background-color: color-mix(in oklab, var(--input) 18%, transparent);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--muted-foreground);
+}
+
+.btn-ghost:hover {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.btn-icon {
+  padding-inline: 0.5rem;
+  min-width: 2.25rem;
+}
+
+/* Action rows: buttons share the row, and wrap to full width on narrow screens. */
+.kc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.kc-actions > * {
+  flex: 1 1 8rem;
+}
+
+.kc-actions > form > .btn {
+  width: 100%;
+}
+
+/* Links: one colour and one hover treatment everywhere in the card. */
+.kc-card a:not(.btn) {
+  color: var(--link);
+  text-underline-offset: 4px;
+}
+
+.kc-card a:not(.btn):hover {
+  text-decoration: underline;
+}
+
+/* Divider in front of identity-provider buttons. */
+.kc-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block: 1.5rem 1rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.kc-divider::before,
+.kc-divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--border);
+}
+
+@layer utilities {
+  /* Keep the field colours when the browser autofills a saved login. */
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus,
@@ -83,6 +533,17 @@ layer(base);
   textarea:-webkit-autofill:active {
     -webkit-transition-delay: 9999s !important;
     transition-delay: 9999s !important;
-    background-color: white !important;
+    -webkit-text-fill-color: var(--foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

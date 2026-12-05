@@ -9,7 +9,7 @@
                 value="on" 
                 checked
             >
-            <label class="text-gray-800 ml-2" for="logout-sessions">
+            <label class="text-gray-800 ms-2" for="logout-sessions">
                 ${msg("logoutOtherSessions")}
             </label>
         </div>

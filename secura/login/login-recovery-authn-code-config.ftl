@@ -6,14 +6,13 @@
     ${msg("recovery-code-config-header")}
 <#elseif section = "form">
     <!-- warning -->
-    <div class="p-4 my-4 rounded-lg shadow-2xl shadow-yellow-600/20 gap-2 text-yellow-800 border border-yellow-300 bg-yellow-50" aria-label="Warning alert">
+    <div class="alert-warning">
         <p class="inline-flex items-center gap-2">
             <span class="text-yellow-500">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" aria-hidden="true" viewBox="0 0 24 24">
                     <path fill="currentColor" d="M12.884 2.532c-.346-.654-1.422-.654-1.768 0l-9 17A1 1 0 0 0 3 21h18a.998.998 0 0 0 .883-1.467zM13 18h-2v-2h2zm-2-4V9h2l.001 5z"/>
                 </svg>
             </span>
-            <span class="pf-screen-reader">Warning alert</span>
         </p>
         <div class="text-sm">
             <p class="mb-2 font-medium">${msg("recovery-code-config-warning-title")}</p>
@@ -22,7 +21,7 @@
     </div>
 
     <div class="text-sm md:text-base my-4">
-        <ol id="kc-recovery-codes-list" class="ml-4 font-medium grid grid-cols-2 list-decimal" role="list">
+        <ol id="kc-recovery-codes-list" class="ms-4 font-medium grid grid-cols-2 list-decimal" role="list">
             <div class="space-y-1.5">
                 <#list recoveryAuthnCodesConfigBean.generatedRecoveryAuthnCodesList as code>
                     <#if (code?counter<7)>
@@ -82,17 +81,17 @@
         <div class="mt-6 flex flex-wrap items-center justify-end gap-4 w-full">
             <#if isAppInitiatedAction??>
                 <button type="submit"
-                    class="px-8 py-2.5 transition rounded-lg border-2 hover:bg-brand-50 border-brand-400 text-center text-brand-600 w-full md:w-max"
+                    class="btn btn-outline"
                     id="cancelRecoveryAuthnCodesBtn" name="cancel-aia" value="true">${msg("recovery-codes-action-cancel")}
                 </button>
                 <input type="submit"
-                    class="px-8 py-2.5 cursor-pointer transition disabled:cursor-default disabled:bg-brand-400 bg-brand-600 hover:bg-brand-500 text-white w-full md:w-max rounded-lg"
+                    class="btn btn-primary"
                     id="saveRecoveryAuthnCodesBtn" value="${msg("recovery-codes-action-complete")}"
                     disabled
                 />
             <#else>
                 <input type="submit"
-                    class="px-8 py-2.5 cursor-pointer transition disabled:cursor-default disabled:bg-brand-400 bg-brand-600 hover:bg-brand-500 text-white w-full md:w-max rounded-lg"
+                    class="btn btn-primary"
                     id="saveRecoveryAuthnCodesBtn" value="${msg("recovery-codes-action-complete")}"
                     disabled
                 />

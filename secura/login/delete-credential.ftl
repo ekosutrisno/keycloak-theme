@@ -14,7 +14,7 @@
         <form action="${url.loginAction}" method="POST">
             <@buttons.actionGroup>
                 <@buttons.buttonOutline name="cancel-aia" id="kc-decline" label="doDecline" class=[]/>
-                <@buttons.button name="accept" id="kc-accept" label="doConfirmDelete" class=[]/>
+                <@buttons.button name="accept" id="kc-accept" label="doConfirmDelete" class=[] danger=true/>
             </@buttons.actionGroup>
         </form
     </#if>

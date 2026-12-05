@@ -19,12 +19,12 @@
                         <@field.input name="username" label=label autofocus=true autocomplete="username" value=login.username!'' />
                     </#if>
 
-                    <div class="mt-3">
+                    <div>
                         <@field.password name="password" label=msg("password") forgotPassword=realm.resetPasswordAllowed autofocus=usernameHidden?? autocomplete="current-password" />
                     </div>
 
                     <#if realm.rememberMe && !usernameHidden??>
-                        <div class="mt-4">
+                        <div>
                             <@field.checkbox name="rememberMe" label=msg("rememberMe") value=login.rememberMe?? />
                         </div>
                     </#if>
@@ -37,9 +37,9 @@
         </div>
     <#elseif section = "info" >
         <#if realm.password && realm.registrationAllowed && !registrationDisabled??>
-            <div id="kc-registration-container" class="text-gray-600 text-center">
+            <div id="kc-registration-container">
                 <div id="kc-registration">
-                    <span>${msg("noAccount")} <a href="${url.registrationUrl}" class="text-brand-600">${msg("doRegister")}</a></span>
+                    <span>${msg("noAccount")} <a href="${url.registrationUrl}">${msg("doRegister")}</a></span>
                 </div>
             </div>
         </#if>

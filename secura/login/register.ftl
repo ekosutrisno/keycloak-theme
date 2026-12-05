@@ -34,7 +34,7 @@
                 </div>
             </#if>
 
-            <div id="kc-form-buttons" class="flex item-center space-x-4 justify-end mt-3">
+            <div id="kc-form-buttons" class="kc-actions">
                 <@buttons.buttonLink href=url.loginUrl label="backToLogin" class=[]/>
                 <@buttons.button label="doRegister" name="doRegister" id="doRegister" class=[]/>
             </div>

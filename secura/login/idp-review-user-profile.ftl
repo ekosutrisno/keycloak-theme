@@ -14,7 +14,7 @@
                 <div></div>
             </div>
 
-            <div id="kc-form-buttons" class="space-x-4 mt-4 flex items-center justify-end">
+            <div id="kc-form-buttons" class="kc-actions">
                 <@buttons.button label="doSubmit" name="doSubmit" id="doSubmit" class=[]/>
             </div>
         </form>

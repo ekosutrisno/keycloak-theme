@@ -3,6 +3,10 @@
 	<#assign currentGroup="">
 	
 	<#list profile.attributes as attribute>
+		<#-- Keycloak 26.x: the locale attribute follows the language picker, as in Keycloak's own themes. -->
+		<#if attribute.name=='locale' && realm.internationalizationEnabled && locale.currentLanguageTag?has_content>
+			<input type="hidden" id="${attribute.name}" name="${attribute.name}" value="${locale.currentLanguageTag}"/>
+		<#else>
 		<#assign group = (attribute.group)!"">
 
 		<#if group != currentGroup>
@@ -40,7 +44,7 @@
 		<@field.group name=attribute.name label=advancedMsg(attribute.displayName!'') error=kcSanitize(messagesPerField.get('${attribute.name}'))?no_esc required=attribute.required>
 			<#assign inputWrapperClass = "">
 			<#if attribute.annotations.inputType?? && (attribute.annotations.inputType == "select-radiobuttons" || attribute.annotations.inputType == "multiselect-checkboxes")>
-				<#assign inputWrapperClass = "flex item-center gap-2">
+				<#assign inputWrapperClass = "flex items-center gap-2">
 			</#if>
 			<div>
 				<#if attribute.annotations.inputHelperTextBefore??>
@@ -54,6 +58,7 @@
 		</@field.group>
 
 		<#nested "afterField" attribute>
+		</#if>
 	</#list>
 
 	<#list profile.html5DataAnnotations?keys as key>
@@ -87,13 +92,12 @@
 </#macro>
 
 <#macro inputTag attribute value>
-	<span class="text-gray-800">
+	<div class="text-gray-800">
 		<input 
 			type="<@inputTagType attribute=attribute/>" 
 			id="${attribute.name}" name="${attribute.name}" 
 			value="${(value!'')}" 
-			class="px-4 py-2.5 bg-white text-gray-800 rounded-lg border border-gray-300 focus:outline-hidden focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500 w-full"
-			aria-invalid="<#if messagesPerField.existsError('${attribute.name}')>true</#if>"
+			aria-invalid="<#if messagesPerField.existsError('${attribute.name}')>true</#if>"<#if messagesPerField.existsError('${attribute.name}')> aria-describedby="input-error-${attribute.name}"</#if>
 			<#if attribute.readOnly>disabled</#if>
 			<#if attribute.autocomplete??>autocomplete="${attribute.autocomplete}"</#if>
 			<#if attribute.annotations.inputTypePlaceholder??>placeholder="${advancedMsg(attribute.annotations.inputTypePlaceholder)}"</#if>
@@ -109,7 +113,7 @@
 					data-${key}="${value}"
 			</#list>
 		/>
-	</span>
+	</div>
 </#macro>
 
 <#macro inputTagType attribute>
@@ -130,8 +134,7 @@
 	<textarea 
 		id="${attribute.name}" 
 		name="${attribute.name}" 
-		class="px-4 py-2.5 bg-white text-gray-800 rounded-lg border border-gray-300 focus:outline-hidden focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500 w-full"
-		aria-invalid="<#if messagesPerField.existsError('${attribute.name}')>true</#if>"
+		aria-invalid="<#if messagesPerField.existsError('${attribute.name}')>true</#if>"<#if messagesPerField.existsError('${attribute.name}')> aria-describedby="input-error-${attribute.name}"</#if>
 		<#if attribute.readOnly>disabled</#if>
 		<#if attribute.annotations.inputTypeCols??>cols="${attribute.annotations.inputTypeCols}"</#if>
 		<#if attribute.annotations.inputTypeRows??>rows="${attribute.annotations.inputTypeRows}"</#if>
@@ -143,8 +146,7 @@
 	<select 
 		id="${attribute.name}" 
 		name="${attribute.name}"
-		class="px-4 py-2.5 bg-white text-gray-800 rounded-lg border border-gray-300 focus:outline-hidden focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500 w-full"
-		aria-invalid="<#if messagesPerField.existsError('${attribute.name}')>true</#if>"
+		aria-invalid="<#if messagesPerField.existsError('${attribute.name}')>true</#if>"<#if messagesPerField.existsError('${attribute.name}')> aria-describedby="input-error-${attribute.name}"</#if>
 		<#if attribute.readOnly>disabled</#if>
 		<#if attribute.annotations.inputType=='multiselect'>multiple</#if>
 		<#if attribute.annotations.inputTypeSize??>size="${attribute.annotations.inputTypeSize}"</#if>
@@ -197,7 +199,7 @@
 						name="${attribute.name}" 
 						value="${option}" 
 						class="${classInput}"
-					aria-invalid="<#if messagesPerField.existsError('${attribute.name}')>true</#if>"
+					aria-invalid="<#if messagesPerField.existsError('${attribute.name}')>true</#if>"<#if messagesPerField.existsError('${attribute.name}')> aria-describedby="input-error-${attribute.name}"</#if>
 					<#if attribute.readOnly>disabled</#if>
 					<#if attribute.values?seq_contains(option)>checked</#if>
 				/>

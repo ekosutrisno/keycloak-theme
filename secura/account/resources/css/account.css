@@ -1,0 +1,348 @@
+/*
+  Secura account console: visual refresh on top of the prebuilt account bundle
+  (resources/assets). Loaded after the bundle's own CSS (theme.properties `styles`),
+  so it only re-points colours, type and radius at the same tokens the login theme
+  uses (secura/common/resources/css/tailwind.css). Layout, routes and behaviour are
+  untouched.
+
+  The bundle switches dark mode by adding `pf-v5-theme-dark` to <html>; it follows
+  the OS preference until the user picks Light/Dark with its own toggle.
+*/
+
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans",
+    Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+
+  --background: oklch(0.9875 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.64 0 0);
+  --brand: #2270ee;
+  --brand-hover: #1a5adb;
+  --link: #1a5adb;
+  --ring: #2270ee;
+  --brand-tint: color-mix(in oklab, #2270ee 8%, var(--card));
+  --success: oklch(0.527 0.154 150.069);
+  --destructive: oklch(0.577 0.245 27.325);
+
+  /* PatternFly v5 parts of the bundle (tables, menus, modals, alerts). */
+  --pf-v5-global--FontFamily--text: var(--font-sans);
+  --pf-v5-global--FontFamily--heading: var(--font-sans);
+  --pf-v5-global--primary-color--100: var(--brand);
+  --pf-v5-global--primary-color--200: var(--brand-hover);
+  --pf-v5-global--link--Color: var(--link);
+  --pf-v5-global--link--Color--hover: var(--link);
+  --pf-v5-global--BorderRadius--sm: calc(var(--radius) * 0.8);
+  --pf-v5-global--BorderRadius--lg: var(--radius);
+  --pf-v5-global--BorderColor--100: var(--border);
+  --pf-v5-global--danger-color--100: var(--destructive);
+}
+
+:root.pf-v5-theme-dark {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(0.52 0 0);
+  --brand-hover: #388ef9;
+  --link: #5eb0fc;
+  --ring: #5eb0fc;
+  --brand-tint: color-mix(in oklab, #2270ee 18%, var(--card));
+  --success: oklch(0.792 0.209 151.711);
+  --destructive: oklch(0.704 0.191 22.216);
+  --pf-v5-global--BackgroundColor--100: var(--card);
+}
+
+/* Type: the system UI stack instead of the bundle's Quicksand web font. */
+* {
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Surfaces */
+.bg-white,
+.md\:bg-white {
+  background-color: var(--card);
+}
+
+.bg-zinc-50,
+.hover\:bg-zinc-50:hover {
+  background-color: var(--muted);
+}
+
+.border,
+.md\:border,
+.border-t {
+  border-color: var(--border);
+}
+
+.rounded-2xl {
+  border-radius: calc(var(--radius) * 1.4);
+}
+
+.rounded-lg,
+.md\:rounded-lg {
+  border-radius: var(--radius);
+}
+
+/* Soft shadows instead of the large coloured ones. */
+.shadow-2xl,
+.md\:shadow-2xl {
+  --tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --tw-shadow-colored: var(--tw-shadow);
+}
+
+/* Text */
+.text-zinc-900 {
+  color: var(--foreground);
+}
+
+.text-zinc-600,
+.text-zinc-500,
+.text-zinc-400 {
+  color: var(--muted-foreground);
+}
+
+.text-brand-600,
+.text-brand-500,
+.hover\:text-brand-600:hover,
+.hover\:text-brand-800:hover {
+  color: var(--link);
+}
+
+.text-green-600 {
+  color: var(--success);
+}
+
+.border-green-600 {
+  border-color: var(--success);
+}
+
+.bg-green-50 {
+  background-color: color-mix(in oklab, var(--success) 10%, var(--card));
+}
+
+/* Accent: primary actions, the active nav item and selected states. */
+.bg-brand-600,
+.bg-brand-500 {
+  background-color: var(--brand);
+}
+
+.hover\:bg-brand-500:hover {
+  background-color: var(--brand-hover);
+}
+
+.border-brand-600 {
+  border-color: var(--brand);
+}
+
+.bg-brand-50,
+.hover\:bg-brand-50:hover,
+.bg-brand-50\/50,
+.bg-brand-50\/25 {
+  background-color: var(--brand-tint);
+}
+
+/* Sidebar links: neutral hover (shadcn "ghost"), accent only for the active page. */
+a.group.hover\:bg-brand-50:hover {
+  background-color: var(--accent);
+  color: var(--foreground);
+  --tw-ring-color: var(--border);
+}
+
+/* Home banner: a calm card instead of a full-bleed blue block. */
+.bg-brand-700 {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.06);
+}
+
+.bg-brand-700 :is(h5, p).text-white {
+  color: var(--foreground);
+}
+
+.bg-brand-700 h5.text-white {
+  color: var(--muted-foreground);
+}
+
+.bg-brand-700 .ring-white\/50 {
+  --tw-ring-color: var(--border);
+  color: var(--muted-foreground);
+}
+
+.bg-brand-700 .bg-brand-50\/10 {
+  background-color: color-mix(in oklab, var(--brand) 6%, transparent);
+}
+
+/* Buttons: shadcn sizes (h-9, text-sm, medium). */
+.btn,
+.btn-general {
+  min-height: 2.25rem;
+  padding: 0.375rem 1rem;
+  border-radius: calc(var(--radius) * 0.8);
+  font-weight: 500;
+  gap: 0.375rem;
+}
+
+.btn-general {
+  background-color: var(--card);
+  color: var(--foreground);
+  --tw-ring-color: var(--input);
+}
+
+.btn-general:hover {
+  background-color: var(--accent);
+  --tw-ring-color: var(--input);
+}
+
+.btn-sm,
+.btn-general-sm {
+  border-radius: calc(var(--radius) * 0.6);
+  --tw-ring-color: var(--input);
+}
+
+/* Inputs: shadcn Input with a 3:1 outline and a 3px focus ring. */
+.input-text,
+.input-select {
+  min-height: 2.25rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+  border-radius: calc(var(--radius) * 0.8);
+  border-color: var(--input);
+  background-color: transparent;
+  color: var(--foreground);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.input-text:read-only,
+.input-text:disabled {
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.input-text:focus,
+.input-select:focus {
+  border-style: solid;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 35%, transparent);
+  outline: none;
+}
+
+/* Dark mode: the bundle's fixed greys become the shared dark tokens. */
+.pf-v5-theme-dark body {
+  background-color: var(--background);
+}
+
+.pf-v5-theme-dark
+  :is(
+    .dark\:bg-\[\#262A30\],
+    .dark\:bg-\[\#262A30\]\/75,
+    .md\:dark\:bg-\[\#1b1d21\],
+    .dark\:bg-\[\#1b1d21\]
+  ) {
+  background-color: var(--card);
+}
+
+.pf-v5-theme-dark :is(.dark\:bg-\[\#343A40\], .dark\:bg-zinc-700, .dark\:bg-zinc-600) {
+  background-color: var(--muted);
+}
+
+.pf-v5-theme-dark .dark\:hover\:bg-zinc-500:hover {
+  background-color: var(--accent);
+}
+
+.pf-v5-theme-dark
+  :is(
+    .dark\:border-\[\#343A40\],
+    .dark\:border-zinc-800,
+    .md\:dark\:border-zinc-800,
+    .dark\:border-zinc-500\/25
+  ) {
+  border-color: var(--border);
+}
+
+.pf-v5-theme-dark :is(.dark\:border-zinc-600, .dark\:border-zinc-500) {
+  border-color: var(--input);
+}
+
+.pf-v5-theme-dark .dark\:border-brand-400 {
+  border-color: var(--link);
+}
+
+.pf-v5-theme-dark .dark\:text-zinc-400 {
+  color: var(--muted-foreground);
+}
+
+.pf-v5-theme-dark :is(.dark\:bg-brand-500) {
+  background-color: var(--brand);
+}
+
+.pf-v5-theme-dark :is(.dark\:bg-brand-50, .dark\:hover\:bg-brand-50:hover) {
+  background-color: var(--brand-tint);
+}
+
+.pf-v5-theme-dark :is(.dark\:hover\:text-brand-600:hover, .dark\:text-brand-50) {
+  color: var(--link);
+}
+
+.pf-v5-theme-dark :is(.btn-general) {
+  background-color: color-mix(in oklab, var(--input) 18%, transparent);
+  color: var(--foreground);
+  --tw-ring-color: var(--input);
+}
+
+.pf-v5-theme-dark :is(.btn-general):hover {
+  background-color: var(--accent);
+}
+
+.pf-v5-theme-dark :is(.input-text, .input-select) {
+  background-color: color-mix(in oklab, var(--input) 18%, transparent);
+  border-color: var(--input);
+  color: var(--foreground);
+}
+
+.pf-v5-theme-dark .input-text:is(:read-only, :disabled) {
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.pf-v5-theme-dark :is(.input-text, .input-select):focus {
+  border-color: var(--ring);
+}
+
+.pf-v5-theme-dark :is(.shadow-2xl, .md\:shadow-2xl) {
+  --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --tw-shadow-colored: var(--tw-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -17,7 +17,7 @@
                 </div>
             </#list>
 
-            <div id="kc-form-buttons" class="mt-4 flex items-center justify-end">
+            <div id="kc-form-buttons" class="kc-actions">
                 <@buttons.button name="kc-otp-reset-form-submit" id="kc-otp-reset-form-submit" label="doSubmit" />
             </div>
         </form>

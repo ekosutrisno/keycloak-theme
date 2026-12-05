@@ -8,11 +8,11 @@
     <#if section = "header">
         ${msg("loginTotpTitle")}
     <#elseif section = "form">
-        <ol id="kc-totp-settings" class="pl-4 flex flex-col gap-2 text-gray-800 list-disc">
+        <ol id="kc-totp-settings" class="ps-4 flex flex-col gap-2 text-gray-800 list-disc">
             <li>
                 <p>${msg("loginTotpStep1")}</p>
 
-                <ul id="kc-totp-supported-apps" class="pl-2">
+                <ul id="kc-totp-supported-apps" class="ps-2">
                     <#list totp.supportedApplications as app>
                         <li> - ${msg(app)}</li>
                     </#list>
@@ -42,7 +42,7 @@
             <#else>
                 <li>
                     <p>${msg("loginTotpStep2")}</p>
-                    <img id="kc-totp-secret-qr-code" class="rounded-xl mt-3 shadow-2xl shadow-brand-100/50" src="data:image/png;base64, ${totp.totpSecretQrCode}" alt="Figure: Barcode"><br/>
+                    <img id="kc-totp-secret-qr-code" class="rounded-lg mt-3 border border-border bg-white p-2" src="data:image/png;base64, ${totp.totpSecretQrCode}" alt="${msg("loginTotpStep2")}"><br/>
                     <p><a class="text-brand-500 hover:text-brand-600 transition font-semibold" href="${totp.manualUrl}" id="mode-manual">${msg("loginTotpUnableToScan")}</a></p>
                 </li>
             </#if>
@@ -62,10 +62,10 @@
                 <input type="text" id="userLabel" name="userLabel" autocomplete="off"
                         aria-invalid="<#if messagesPerField.existsError('userLabel')>true</#if>"
                         dir="ltr"
-                        class="px-4 py-2.5 bg-white text-gray-800 rounded-lg border border-gray-300 focus:outline-hidden focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500 w-full"
+                       
                 />
                 <#if messagesPerField.existsError('userLabel')>
-                    <div class="inline-flex item-center space-x-2 mt-1 text-sm">
+                    <div class="inline-flex items-center gap-2 mt-1 text-sm">
                         <@field.errorIcon error=kcSanitize(messagesPerField.get('userLabel'))?no_esc/>
                         <span id="input-error-otp-label" class="text-gray-700" aria-live="polite">
                             ${kcSanitize(messagesPerField.get('userLabel'))?no_esc}
@@ -80,14 +80,13 @@
                     </label>
                 </div>
                 <div class="<#if messagesPerField.existsError('totp')>text-red-600</#if>">
-                    <input type="text" required id="totp" name="totp" autocomplete="off"
+                    <input type="text" required id="totp" name="totp" autocomplete="one-time-code" inputmode="numeric"
                            aria-invalid="<#if messagesPerField.existsError('totp')>true</#if>"
                            dir="ltr"
-                           class="px-4 py-2.5 bg-white text-gray-800 rounded-lg border border-gray-300 focus:outline-hidden focus:border-brand-300 focus:border-dashed focus:ring-1 focus:ring-offset-2 focus:ring-brand-500 w-full"
                     />
                 </div>
                 <#if messagesPerField.existsError('totp')>
-                    <div class="inline-flex item-center space-x-2 mt-1 text-sm">
+                    <div class="inline-flex items-center gap-2 mt-1 text-sm">
                         <span id="input-error-otp-code" class="text-red-600" aria-live="polite">
                             ${kcSanitize(messagesPerField.get('totp'))?no_esc}
                         </span>
@@ -98,7 +97,7 @@
             </div>
             <@passwordCommons.logoutOtherSessions/>
 
-            <div class="flex items-center justify-end gap-4 mt-4">
+            <div class="kc-actions">
                 <#if isAppInitiatedAction??>
                     <@buttons.buttonOutline id="cancelTOTPBtn" name="cancel-aia" label="doCancel" class=[]/>
                     <@buttons.button id="saveTOTPBtn" label="doSubmit" class=[]/>
