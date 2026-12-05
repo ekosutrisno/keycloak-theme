@@ -1,4 +1,4 @@
-import { ExternalLinkIcon, TriangleAlertIcon } from "lucide-react";
+import { ExternalLinkIcon, TriangleExclamationPointIcon } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -119,21 +119,29 @@ export default function PersonalInfo() {
         <Section
           id="delete-account"
           data-testid="delete-account"
-          title={t("deleteAccount")}
+          aria-labelledby="delete-account-title"
           tone="destructive"
         >
-          <SectionRow className="justify-between">
-            <p className="flex max-w-prose items-start gap-2 text-sm text-muted-foreground">
-              <TriangleAlertIcon
-                className="mt-0.5 size-4 shrink-0 text-destructive"
-                aria-hidden="true"
-              />
-              {t("deleteAccountWarning")}
-            </p>
+          <SectionRow className="items-start sm:items-center">
+            <div
+              aria-hidden="true"
+              className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-destructive dark:bg-destructive/20"
+            >
+              <TriangleExclamationPointIcon className="size-4" />
+            </div>
+            <div className="flex min-w-48 flex-1 flex-col gap-0.5">
+              <h2 id="delete-account-title" className="text-sm font-medium">
+                {t("deleteAccount")}
+              </h2>
+              <p className="text-sm text-muted-foreground" id="delete-account-warning">
+                {t("deleteAccountWarning")}
+              </p>
+            </div>
             {/* Keycloak asks for confirmation on its own delete-account page. */}
             <Button
               id="delete-account-btn"
               variant="destructive"
+              aria-describedby="delete-account-warning"
               onClick={() => void keycloak.login({ action: "delete_account" })}
             >
               {t("delete")}

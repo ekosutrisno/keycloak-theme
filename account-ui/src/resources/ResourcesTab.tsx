@@ -1,7 +1,7 @@
 import {
   ChevronRightIcon,
   ExternalLinkIcon,
-  MoreHorizontalIcon,
+  EllipsisIcon,
   PencilIcon,
   Share2Icon,
   UserMinusIcon,
@@ -52,6 +52,7 @@ import { EditTheResource } from "./EditTheResource";
 import { PermissionRequest } from "./PermissionRequest";
 import { ShareTheResource } from "./ShareTheResource";
 import { SharedWith } from "./SharedWith";
+import { scopeLabel } from "./ScopeSelect";
 
 const PAGE_SIZE = 5;
 
@@ -190,7 +191,7 @@ export function ResourcesTab({ isShared = false }: { isShared?: boolean }) {
                       <div className="flex flex-wrap gap-1">
                         {resource.scopes.map((scope) => (
                           <Badge key={scope.name} variant="secondary">
-                            {scope.displayName || scope.name}
+                            {scopeLabel(scope)}
                           </Badge>
                         ))}
                       </div>
@@ -222,7 +223,7 @@ export function ResourcesTab({ isShared = false }: { isShared?: boolean }) {
                               size="icon-sm"
                               aria-label={`${t("edit")}, ${t("unShare")}`}
                             >
-                              <MoreHorizontalIcon aria-hidden="true" />
+                              <EllipsisIcon aria-hidden="true" />
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">

@@ -34,7 +34,7 @@ export function ScopeSelect({ id, scopes, value, onChange, ...aria }: ScopeSelec
             {value.length === 0 && <span className="text-muted-foreground">{t("selectOne")}</span>}
             {value.map((name) => (
               <Badge key={name} variant="secondary">
-                {scopes.find((s) => s.name === name)?.displayName || name}
+                {scopeLabel(scopes.find((s) => s.name === name) ?? name)}
               </Badge>
             ))}
           </span>
@@ -51,7 +51,7 @@ export function ScopeSelect({ id, scopes, value, onChange, ...aria }: ScopeSelec
               onChange(checked ? [...value, scope.name] : value.filter((v) => v !== scope.name))
             }
           >
-            {scope.displayName || scope.name}
+            {scopeLabel(scope)}
           </DropdownMenuCheckboxItem>
         ))}
       </DropdownMenuContent>
@@ -61,3 +61,15 @@ export function ScopeSelect({ id, scopes, value, onChange, ...aria }: ScopeSelec
 
 export const scopeNames = (scopes: Scope[] | string[]) =>
   scopes.map((scope) => (typeof scope === "string" ? scope : scope.name));
+
+/**
+ * How a scope is shown: the admin's display name as written, otherwise the raw name with
+ * its first letter capitalised ("view" → "View"). Only the label changes, never the value.
+ */
+export function scopeLabel(scope: Pick<Scope, "name" | "displayName"> | string) {
+  const { name, displayName } =
+    typeof scope === "string" ? { name: scope, displayName: "" } : scope;
+  if (displayName) return displayName;
+  const [first = "", ...rest] = Array.from(name); // by code point, safe for any script
+  return first.toLocaleUpperCase() + rest.join("");
+}

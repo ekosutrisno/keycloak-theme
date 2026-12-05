@@ -1,11 +1,20 @@
 import { cleanup, render, renderHook, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createInstance } from "i18next";
-import { KeyRoundIcon, ShieldCheckIcon, SmartphoneIcon, UsersIcon } from "lucide-react";
+import {
+  FingerprintPatternIcon,
+  KeyRoundIcon,
+  LifeBuoyIcon,
+  RectangleEllipsisIcon,
+  ShieldCheckIcon,
+  SmartphoneIcon,
+  UsersIcon,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import { I18nextProvider, initReactI18next } from "react-i18next";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { credentialIcon } from "@/account-security/SigningIn";
+import { scopeLabel } from "@/resources/ScopeSelect";
 import { FieldRow } from "@/components/page/FieldRow";
 import { Page } from "@/components/page/Page";
 import { SaveBar } from "@/components/page/SaveBar";
@@ -214,9 +223,28 @@ describe("useUnsavedChanges", () => {
 });
 
 describe("credentialIcon", () => {
-  it("picks an icon per credential type", () => {
+  it("picks a distinct icon per credential type", () => {
     expect(credentialIcon("password")).toBe(KeyRoundIcon);
-    expect(credentialIcon("otp")).toBe(SmartphoneIcon);
-    expect(credentialIcon("recovery-authn-codes")).toBe(ShieldCheckIcon);
+    expect(credentialIcon("otp")).toBe(RectangleEllipsisIcon);
+    expect(credentialIcon("recovery-authn-codes")).toBe(LifeBuoyIcon);
+    expect(credentialIcon("webauthn-passwordless")).toBe(FingerprintPatternIcon);
+    expect(credentialIcon("something-custom")).toBe(ShieldCheckIcon);
+    // The authenticator app is not drawn as a phone: that icon means a device elsewhere.
+    expect(credentialIcon("otp")).not.toBe(SmartphoneIcon);
+  });
+});
+
+describe("scopeLabel", () => {
+  it("capitalises raw scope names for display only", () => {
+    expect(scopeLabel("view")).toBe("View");
+    expect(scopeLabel({ name: "edit" })).toBe("Edit");
+    expect(scopeLabel({ name: "album:view" })).toBe("Album:view");
+    expect(scopeLabel("éditer")).toBe("Éditer");
+    expect(scopeLabel("")).toBe("");
+  });
+
+  it("keeps an admin's display name exactly as written", () => {
+    expect(scopeLabel({ name: "view", displayName: "Read only" })).toBe("Read only");
+    expect(scopeLabel({ name: "share", displayName: "share with team" })).toBe("share with team");
   });
 });

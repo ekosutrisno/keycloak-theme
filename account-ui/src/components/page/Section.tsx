@@ -10,7 +10,7 @@ type SectionProps = Omit<React.ComponentProps<"section">, "title"> &
     actions?: ReactNode;
     /** A strip under the card: a hint on the left, actions on the right. */
     footer?: ReactNode;
-    /** "destructive" tints the shell red, for a danger zone. */
+    /** "destructive" gives the inner card a red hairline, for a danger zone. */
     tone?: "default" | "destructive";
     id?: string;
     className?: string;
@@ -41,12 +41,7 @@ export function Section({
       aria-labelledby={title && id ? `${id}-title` : undefined}
       data-slot="section"
       data-tone={tone}
-      className={cn(
-        "rounded-2xl border bg-muted/70 p-1 text-card-foreground",
-        destructive &&
-          "border-[color-mix(in_oklab,var(--destructive)_30%,var(--border))] bg-destructive/5",
-        className,
-      )}
+      className={cn("rounded-2xl border bg-muted/70 p-1 text-card-foreground", className)}
       {...props}
     >
       {(title || actions) && (
@@ -55,10 +50,7 @@ export function Section({
             {title && (
               <Heading
                 id={id ? `${id}-title` : undefined}
-                className={cn(
-                  "text-sm font-medium",
-                  destructive ? "text-destructive" : "text-foreground",
-                )}
+                className="text-sm font-medium text-foreground"
               >
                 {title}
               </Heading>
@@ -70,7 +62,11 @@ export function Section({
       )}
       <div
         data-slot="section-body"
-        className="overflow-hidden rounded-xl border bg-card shadow-card"
+        className={cn(
+          "overflow-hidden rounded-xl border bg-card shadow-card",
+          // Red only as a hairline: the shell stays neutral like every other section.
+          destructive && "border-destructive/30 dark:border-destructive/40",
+        )}
       >
         {children}
       </div>

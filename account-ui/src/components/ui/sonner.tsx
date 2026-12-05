@@ -1,9 +1,9 @@
 import {
-  CircleAlertIcon,
+  CircleExclamationPointIcon,
   CircleCheckIcon,
   InfoIcon,
-  Loader2Icon,
-  TriangleAlertIcon,
+  LoaderCircleIcon,
+  TriangleExclamationPointIcon,
 } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
@@ -16,9 +16,11 @@ import { useTheme } from "@/root/theme";
 export const toastIcons = {
   success: <CircleCheckIcon className="size-4 text-success" aria-hidden="true" />,
   info: <InfoIcon className="size-4 text-muted-foreground" aria-hidden="true" />,
-  warning: <TriangleAlertIcon className="size-4 text-warning" aria-hidden="true" />,
-  error: <CircleAlertIcon className="size-4 text-destructive" aria-hidden="true" />,
-  loading: <Loader2Icon className="size-4 animate-spin text-muted-foreground" aria-hidden="true" />,
+  warning: <TriangleExclamationPointIcon className="size-4 text-warning" aria-hidden="true" />,
+  error: <CircleExclamationPointIcon className="size-4 text-destructive" aria-hidden="true" />,
+  loading: (
+    <LoaderCircleIcon className="size-4 animate-spin text-muted-foreground" aria-hidden="true" />
+  ),
 } satisfies ToasterProps["icons"];
 
 export const toastClassNames = {

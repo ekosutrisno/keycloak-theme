@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import { ChevronDownIcon, MinusCircleIcon, PlusCircleIcon } from "lucide-react";
+import { ChevronDownIcon, CircleMinusIcon, CirclePlusIcon } from "lucide-react";
 import { useEffect, useMemo } from "react";
 import { Controller, type UseFormReturn, useWatch } from "react-hook-form";
 import type { UserProfileAttributeMetadata } from "@/api/representations";
@@ -321,7 +321,7 @@ function MultiLineInput({
             disabled={fields.length === 1 || attribute.readOnly}
             onClick={() => update([...fields.slice(0, index), ...fields.slice(index + 1)])}
           >
-            <MinusCircleIcon aria-hidden="true" />
+            <CircleMinusIcon aria-hidden="true" />
           </Button>
         </div>
       ))}
@@ -332,7 +332,7 @@ function MultiLineInput({
         disabled={!fields[fields.length - 1] || attribute.readOnly}
         onClick={() => update([...fields, ""])}
       >
-        <PlusCircleIcon aria-hidden="true" />
+        <CirclePlusIcon aria-hidden="true" />
         {t("addMultivaluedLabel", { fieldLabel })}
       </Button>
     </div>

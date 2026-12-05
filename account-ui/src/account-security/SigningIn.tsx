@@ -1,10 +1,12 @@
 import {
+  FingerprintPatternIcon,
   InfoIcon,
   KeyRoundIcon,
+  LifeBuoyIcon,
   type LucideIcon,
+  RectangleEllipsisIcon,
   ShieldCheckIcon,
-  SmartphoneIcon,
-  TriangleAlertIcon,
+  TriangleExclamationPointIcon,
 } from "lucide-react";
 import { Fragment, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -29,7 +31,10 @@ const params = (message: CredentialMetadataRepresentationMessage) =>
 /** The row icon for a credential type without its own artwork. */
 export function credentialIcon(type: string): LucideIcon {
   if (type === "password") return KeyRoundIcon;
-  if (type === "otp") return SmartphoneIcon;
+  // A one-time code typed from an authenticator app (not the phone itself: that's Device activity).
+  if (type === "otp") return RectangleEllipsisIcon;
+  if (type === "recovery-authn-codes") return LifeBuoyIcon;
+  if (type.startsWith("webauthn")) return FingerprintPatternIcon;
   return ShieldCheckIcon;
 }
 
@@ -91,7 +96,7 @@ function CredentialRow({
         {meta.warningMessageTitle && meta.warningMessageDescription && (
           <div className="mt-1 text-sm" data-testrole="warning-message">
             <p className="flex items-start gap-1.5 font-medium text-warning">
-              <TriangleAlertIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              <TriangleExclamationPointIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               {t(meta.warningMessageTitle.key, params(meta.warningMessageTitle))}
             </p>
             <p className="text-muted-foreground">

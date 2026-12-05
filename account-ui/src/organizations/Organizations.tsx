@@ -1,4 +1,4 @@
-import { Building2Icon } from "lucide-react";
+import { BuildingComplexIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getUserOrganizations } from "@/api/methods";
@@ -31,7 +31,7 @@ export default function Organizations() {
       <Section id="organizations" aria-label={t("organizations")}>
         {organizations.length === 0 ? (
           <EmptyRow
-            icon={Building2Icon}
+            icon={BuildingComplexIcon}
             message={t("emptyUserOrganizations")}
             description={t("emptyUserOrganizationsInstructions")}
           />

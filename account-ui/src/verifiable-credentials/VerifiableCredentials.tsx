@@ -21,6 +21,22 @@ import { useAccountAlerts } from "@/utils/useAccountAlerts";
 import { usePromise } from "@/utils/usePromise";
 import { IssuedCredentialsDialog } from "./IssuedCredentialsDialog";
 
+/**
+ * The application-initiated action that asks Keycloak to offer this credential to a wallet:
+ * `verifiable_credential_offer:` + base64 of its configuration (as Keycloak's console does).
+ */
+export function walletOfferAction(
+  credential: Pick<UserVerifiableCredentialRepresentation, "credentialConfigurationId">,
+) {
+  const config = btoa(
+    JSON.stringify({
+      credentialConfigurationId: credential.credentialConfigurationId,
+      preAuthorized: false,
+    }),
+  );
+  return `verifiable_credential_offer:${config}`;
+}
+
 type TokenWithRoles = { resource_access?: Record<string, { roles?: string[] }> };
 
 export default function VerifiableCredentials() {
@@ -56,14 +72,13 @@ export default function VerifiableCredentials() {
     }
   };
 
-  const issueToWallet = (credential: UserVerifiableCredentialRepresentation) => {
-    const config = btoa(
-      JSON.stringify({
-        credentialConfigurationId: credential.credentialConfigurationId,
-        preAuthorized: false,
-      }),
-    );
-    void keycloak.login({ action: `verifiable_credential_offer:${config}` });
+  const issueToWallet = async (credential: UserVerifiableCredentialRepresentation) => {
+    try {
+      await keycloak.login({ action: walletOfferAction(credential) });
+    } catch (error) {
+      // Keycloak's message: "Failed to request credential issuance".
+      addError("credentialIssuanceError", error);
+    }
   };
 
   const header = {
@@ -109,7 +124,7 @@ export default function VerifiableCredentials() {
                           variant="ghost"
                           size="sm"
                           id={`credential-${scope}-issue`}
-                          onClick={() => issueToWallet(credential)}
+                          onClick={() => void issueToWallet(credential)}
                         >
                           {t("issueToWallet")}
                           <ExternalLinkIcon aria-hidden="true" />

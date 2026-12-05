@@ -23,7 +23,7 @@ import {
 } from "@/components/ui/table";
 import { useEnvironment } from "@/root/KeycloakContext";
 import { useAccountAlerts } from "@/utils/useAccountAlerts";
-import { scopeNames } from "./ScopeSelect";
+import { scopeLabel, scopeNames } from "./ScopeSelect";
 
 export function PermissionRequest({
   resource,
@@ -95,7 +95,7 @@ export function PermissionRequest({
                   <div className="flex flex-wrap gap-1">
                     {scopeNames(request.scopes).map((scope) => (
                       <Badge key={scope} variant="secondary">
-                        {scope}
+                        {scopeLabel(scope)}
                       </Badge>
                     ))}
                   </div>

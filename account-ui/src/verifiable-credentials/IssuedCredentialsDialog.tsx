@@ -1,4 +1,4 @@
-import { ExternalLinkIcon, TriangleAlertIcon } from "lucide-react";
+import { ExternalLinkIcon, TriangleExclamationPointIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getIssuedVerifiableCredentials, revokeIssuedVerifiableCredential } from "@/api/methods";
@@ -86,7 +86,9 @@ export function IssuedCredentialsDialog({ credentialScopeName, canManage, onClos
                     <TableCell>{date(credential.issuedAt)}</TableCell>
                     <TableCell className={expired ? "text-destructive" : undefined}>
                       <span className="inline-flex items-center gap-1">
-                        {expired && <TriangleAlertIcon className="size-4" aria-hidden="true" />}
+                        {expired && (
+                          <TriangleExclamationPointIcon className="size-4" aria-hidden="true" />
+                        )}
                         {date(credential.expiresAt)}
                       </span>
                     </TableCell>

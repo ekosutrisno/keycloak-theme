@@ -1,4 +1,4 @@
-import { TriangleAlertIcon } from "lucide-react";
+import { TriangleExclamationPointIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useRouteError } from "react-router-dom";
 import { ApiError } from "@/api/parse-response";
@@ -19,7 +19,10 @@ export function ErrorPage({ error }: { error?: unknown }) {
   return (
     <main className="flex min-h-dvh items-center justify-center bg-background p-6">
       <div className="w-full max-w-md rounded-xl border bg-card p-6 text-center shadow-xs">
-        <TriangleAlertIcon className="mx-auto size-8 text-destructive" aria-hidden="true" />
+        <TriangleExclamationPointIcon
+          className="mx-auto size-8 text-destructive"
+          aria-hidden="true"
+        />
         <h1 className="mt-4 text-lg font-semibold">{t("somethingWentWrong")}</h1>
         <p className="mt-2 text-sm text-muted-foreground">{t("somethingWentWrongDescription")}</p>
         {message && (

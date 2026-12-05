@@ -1,4 +1,12 @@
-import { FileIcon, KeyRoundIcon, UserRoundIcon } from "lucide-react";
+import {
+  BuildingComplexIcon,
+  FileIcon,
+  IdCardIcon,
+  KeyRoundIcon,
+  LinkIcon,
+  UserRoundIcon,
+  UsersIcon,
+} from "lucide-react";
 import { describe, expect, it } from "vite-plus/test";
 import type { MenuItem } from "@/content/fetchContent";
 import type { Feature } from "@/environment";
@@ -143,6 +151,14 @@ describe("navIcon", () => {
     expect(navIcon({ path: "" })).toBe(UserRoundIcon);
     expect(navIcon({ path: "custom", id: "account-security/signing-in" })).toBe(KeyRoundIcon);
     expect(navIcon({ path: "my-custom-page" })).toBe(FileIcon);
+  });
+
+  it("uses the same icon as the page it opens", () => {
+    // Linked accounts' Link/Unlink buttons and the credentials empty state use these too.
+    expect(navIcon({ path: "account-security/linked-accounts" })).toBe(LinkIcon);
+    expect(navIcon({ path: "verifiable-credentials" })).toBe(IdCardIcon);
+    expect(navIcon({ path: "organizations" })).toBe(BuildingComplexIcon);
+    expect(navIcon({ path: "groups" })).toBe(UsersIcon);
   });
 });
 
