@@ -190,8 +190,51 @@ describe("styles", () => {
 
   it("uses only the shared button classes in the login templates' tool buttons", () => {
     const recovery = read(join(THEME, "login/login-recovery-authn-code-config.ftl"));
-    expect(recovery.match(/class="btn btn-outline btn-sm"/g)).toHaveLength(3);
+    expect(recovery.match(/class="btn btn-ghost btn-sm"/g)).toHaveLength(3);
     expect(recovery).not.toContain("ring-brand-600");
+  });
+
+  it("shows recovery codes as one ordered list in a panel, numbered down two columns", () => {
+    const recovery = read(join(THEME, "login/login-recovery-authn-code-config.ftl"));
+    // One <ol> of <li>s (the old markup put <div>s inside the <ol>, split at code 7).
+    expect(recovery).toContain('<ol id="kc-recovery-codes-list" class="kc-recovery-codes">');
+    expect(recovery).not.toMatch(/<ol[^>]*>\s*<div/);
+    expect(recovery).not.toContain("code?counter");
+    expect(recovery).toContain('<div class="kc-recovery-tools">');
+    // Printing takes the list only, not the tool buttons beside it.
+    expect(recovery).toContain("getElementById('kc-recovery-codes-list').outerHTML");
+    expect(recovery).toContain('data-label-copied="${msg("recovery-codes-copied")}"');
+    expect(recovery).toContain('<div class="kc-actions">');
+
+    const css = read(join(THEME, "common/resources/css/tailwind.css"));
+    expect(css).toMatch(
+      /\.kc-recovery-codes \{[^}]*grid-auto-flow: column;[^}]*list-style: none;/s,
+    );
+    expect(css).toMatch(
+      /\.kc-recovery-codes > li::before \{\s*content: counter\(recovery-code\) "\.";/,
+    );
+
+    // Keycloak's own wording is used (Secura's old copy said "wont" and "keep them save").
+    const en = read(join(THEME, "login/messages/messages_en.properties"));
+    expect(en).not.toContain("recovery-code-config-warning");
+  });
+
+  it("draws every checkbox with its text as one aligned .kc-check row", () => {
+    for (const [file, id] of [
+      ["login/login-recovery-authn-code-config.ftl", "kcRecoveryCodesConfirmationCheck"],
+      ["login/password-commons.ftl", "logout-sessions"],
+      ["login/register-commons.ftl", "termsAccepted"],
+      ["login/field.ftl", "${name}"],
+    ]) {
+      const ftl = read(join(THEME, file));
+      expect(ftl).toMatch(
+        /<label class="kc-check[^"]*" for="|<label for="\$\{name\}" class="kc-check">/,
+      );
+      expect(ftl).toContain(`id="${id}"`);
+    }
+    expect(read(join(THEME, "common/resources/css/tailwind.css"))).toContain(
+      ".kc-card .kc-check {",
+    );
   });
 
   it("shares one token file (shadcn variable names) between login and account", () => {
@@ -262,6 +305,35 @@ describe("account console", () => {
     expect(index).toContain("isLinkedAccountsEnabled!realm.identityFederationEnabled");
     expect(index).toContain("isViewApplicationsEnabled!true");
     expect(index).toContain('localStorage.getItem("theme")');
+  });
+
+  it("doubles apostrophes in login and email messages, which go through MessageFormat", () => {
+    // A lone ' starts a quoted run: "won't" prints "wont", and a {0} after it is never filled.
+    for (const kind of ["login", "email"]) {
+      const dir = join(THEME, `${kind}/messages`);
+      for (const file of readdirSync(dir)) {
+        for (const line of read(join(dir, file)).split("\n")) {
+          if (line.startsWith("#") || !line.includes("=")) continue;
+          expect(line.slice(line.indexOf("=") + 1), `${kind}/${file}: ${line}`).not.toMatch(
+            /(?<!')'(?!')/,
+          );
+        }
+      }
+    }
+  });
+
+  it("writes account messages for i18next: {{0}} placeholders and plain apostrophes", () => {
+    // The console reads these files raw, so Keycloak's MessageFormat style ({0}, '') would show
+    // up literally ("{0} recovery codes used"). ${...} in clientDescriptionHelp is literal text.
+    const dir = join(THEME, "account/messages");
+    for (const file of readdirSync(dir)) {
+      for (const line of read(join(dir, file)).split("\n")) {
+        if (line.startsWith("#")) continue;
+        const value = line.slice(line.indexOf("=") + 1);
+        expect(value, `${file}: ${line}`).not.toMatch(/(?<![{$])\{\w+\}(?!\})/);
+        expect(value, `${file}: ${line}`).not.toContain("''");
+      }
+    }
   });
 
   it("translates Secura's own console strings in every account language", () => {
@@ -355,6 +427,82 @@ describe("layout template", () => {
       "select.kc-dd-native",
     ]) {
       expect(css).toContain(rule);
+    }
+  });
+
+  it("renders profile field groups as themed headings, not loose labels", () => {
+    const commons = read(join(THEME, "login/user-profile-commons.ftl"));
+    expect(commons).toContain('class="kc-field-group"');
+    expect(commons).toContain('<h2 id="header-${group.name}" class="kc-field-group-title">');
+    expect(commons).toContain(
+      '<p id="description-${group.name}" class="kc-field-group-description">',
+    );
+    // The old markup used <label>s tied to no field; colours now come from the theme tokens.
+    expect(commons).not.toMatch(/text-gray-\d00/);
+    expect(commons).not.toContain('<label id="header-');
+    const css = read(join(THEME, "common/resources/css/tailwind.css"));
+    for (const rule of [
+      ".kc-field-group {",
+      ".kc-field-group-title {",
+      ".kc-field-group-description {",
+    ]) {
+      expect(css).toContain(rule);
+    }
+  });
+
+  it("lays long profile forms out in two columns, with wide fields spanning both", () => {
+    const commons = read(join(THEME, "login/user-profile-commons.ftl"));
+    expect(commons).toContain("properties.securaProfileTwoColumnsFrom");
+    expect(commons).toContain('<div class="kc-profile-fields" data-columns="');
+    expect(commons).toContain("class=fullWidth?then('kc-field-full', '')");
+    for (const type of [
+      "textarea",
+      "multiselect",
+      "multiselect-checkboxes",
+      "select-radiobuttons",
+    ]) {
+      expect(commons).toContain(`fieldInputType == '${type}'`);
+    }
+    expect(commons).toContain("attribute.multivalued>");
+    expect(read(join(THEME, "login/field.ftl"))).toContain(
+      '<#macro group name label error="" required=false class="">',
+    );
+    expect(read(join(THEME, "login/theme.properties"))).toMatch(
+      /^securaProfileTwoColumnsFrom=\d+$/m,
+    );
+
+    // The macro owns its wrapper: callers no longer add one (register.ftl's opened once per field).
+    for (const page of [
+      "register",
+      "login-update-profile",
+      "idp-review-user-profile",
+      "update-email",
+    ]) {
+      const ftl = read(join(THEME, `login/${page}.ftl`));
+      expect(ftl).toContain("userProfileFormFields");
+      expect(ftl).not.toContain('<div class="flex flex-col gap-y-4">');
+    }
+
+    const css = read(join(THEME, "common/resources/css/tailwind.css"));
+    expect(css).toContain(".kc-profile-fields {\n  container-type: inline-size;");
+    expect(css).toContain(
+      ".kc-profile-grid > :is(.kc-field-group, .kc-field-full) {\n  grid-column: 1 / -1;",
+    );
+    expect(css).toMatch(
+      /@container \(min-width: \d+rem\) \{\s*\.kc-profile-fields\[data-columns="2"\] > \.kc-profile-grid \{\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/,
+    );
+    expect(css).toContain('.kc-frame:has(.kc-profile-fields[data-columns="2"])');
+  });
+
+  it("shows a pointer on every clickable control, login and account console alike", () => {
+    for (const file of [
+      join(THEME, "common/resources/css/tailwind.css"),
+      join(THEME, "../account-ui/src/index.css"),
+    ]) {
+      const base = read(file).match(/@layer base \{[\s\S]*?\n\}/)[0];
+      expect(base).toMatch(/:where\(\s*button,\s*\[role="button"\]/);
+      expect(base).toContain("cursor: pointer;");
+      expect(base).toContain("cursor: not-allowed;");
     }
   });
 

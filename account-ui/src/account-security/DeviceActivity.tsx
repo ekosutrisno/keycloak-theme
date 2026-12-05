@@ -81,7 +81,7 @@ export default function DeviceActivity() {
         title={t("signedInDevices")}
         actions={
           <>
-            <Button id="refresh-page" variant="ghost" size="sm" onClick={refresh}>
+            <Button id="refresh-page" variant="outline" size="sm" onClick={refresh}>
               <RefreshCwIcon aria-hidden="true" />
               {t("refreshPage")}
             </Button>

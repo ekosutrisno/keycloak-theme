@@ -23,16 +23,12 @@
             </div>
         </div>
         <div class="form-group text-gray-800">
-            <div>
-                <input 
-                    type="checkbox" 
-                    id="termsAccepted" 
-                    name="termsAccepted" 
-                    class="rounded-sm mb-1 focus:outline-hidden outline-hidden border border-brand-400 text-brand-600 ring-1 ring-brand-300/25 focus:ring-brand-300"
+            <label class="kc-check" for="termsAccepted">
+                <input type="checkbox" id="termsAccepted" name="termsAccepted"
                     aria-invalid="<#if messagesPerField.existsError('termsAccepted')>true</#if>"
                 />
-                <label for="termsAccepted">${msg("acceptTerms")}</label>
-            </div>
+                <span>${msg("acceptTerms")}</span>
+            </label>
             <#if messagesPerField.existsError('termsAccepted')>
                 <span id="input-error-terms-accepted" class="text-sm text-red-600" aria-live="polite">
                     ${kcSanitize(messagesPerField.get('termsAccepted'))?no_esc}

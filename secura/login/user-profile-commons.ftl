@@ -1,7 +1,18 @@
 <#import "field.ftl" as field>
 <#macro userProfileFormFields>
 	<#assign currentGroup="">
-	
+	<#-- Long forms (many attributes, or several groups) switch to two columns on wide screens, so the
+	     page doesn't scroll forever. The threshold is securaProfileTwoColumnsFrom in theme.properties. -->
+	<#assign visibleFields=0>
+	<#list profile.attributes as attribute>
+		<#if !(attribute.name=='locale' && realm.internationalizationEnabled && locale.currentLanguageTag?has_content)>
+			<#assign visibleFields++>
+		</#if>
+	</#list>
+	<#assign twoColumnsFrom=(properties.securaProfileTwoColumnsFrom!'7')?number>
+	<div class="kc-profile-fields" data-columns="${(visibleFields >= twoColumnsFrom)?then('2', '1')}">
+	<div class="kc-profile-grid">
+
 	<#list profile.attributes as attribute>
 		<#-- Keycloak 26.x: the locale attribute follows the language picker, as in Keycloak's own themes. -->
 		<#if attribute.name=='locale' && realm.internationalizationEnabled && locale.currentLanguageTag?has_content>
@@ -13,7 +24,8 @@
 			<#assign currentGroup=group>
 
 			<#if currentGroup != "">
-				<div class="text-gray-800 mt-3" <#list group.html5DataAnnotations as key, value>data-${key}="${value}"</#list> >
+				<#-- Starts a group of profile fields: a divider, a heading (h2, under the card's h1) and its description. -->
+				<div class="kc-field-group" <#list group.html5DataAnnotations as key, value>data-${key}="${value}"</#list>>
 					<#assign groupDisplayHeader=group.displayHeader!"">
 
 					<#if groupDisplayHeader != "">
@@ -22,18 +34,13 @@
 						<#assign groupHeaderText=group.name!"">
 					</#if>
 
-					<div class="font-semibold">
-						<label id="header-${attribute.group.name}">${groupHeaderText}</label>
-					</div>
+					<h2 id="header-${group.name}" class="kc-field-group-title">${groupHeaderText}</h2>
 
 					<#assign groupDisplayDescription=group.displayDescription!"">
 
 					<#if groupDisplayDescription != "">
 						<#assign groupDescriptionText=advancedMsg(groupDisplayDescription)!"">
-
-						<div class="text-gray-600 text-sm">
-							<label id="description-${group.name}">${groupDescriptionText}</label>
-						</div>
+						<p id="description-${group.name}" class="kc-field-group-description">${groupDescriptionText}</p>
 					</#if>
 				</div>
 			</#if>
@@ -41,18 +48,25 @@
 
 		<#nested "beforeField" attribute>
 
-		<@field.group name=attribute.name label=advancedMsg(attribute.displayName!'') error=kcSanitize(messagesPerField.get('${attribute.name}'))?no_esc required=attribute.required>
+		<#-- Fields that need room take both columns: long text, lists of choices, repeatable values,
+		     or any attribute annotated securaFieldWidth=full. -->
+		<#assign fieldInputType=attribute.annotations.inputType!''>
+		<#assign fullWidth=(attribute.annotations.securaFieldWidth!'') == 'full'
+			|| fieldInputType == 'textarea' || fieldInputType == 'multiselect'
+			|| fieldInputType == 'multiselect-checkboxes' || fieldInputType == 'select-radiobuttons'
+			|| attribute.multivalued>
+		<@field.group name=attribute.name label=advancedMsg(attribute.displayName!'') error=kcSanitize(messagesPerField.get('${attribute.name}'))?no_esc required=attribute.required class=fullWidth?then('kc-field-full', '')>
 			<#assign inputWrapperClass = "">
 			<#if attribute.annotations.inputType?? && (attribute.annotations.inputType == "select-radiobuttons" || attribute.annotations.inputType == "multiselect-checkboxes")>
 				<#assign inputWrapperClass = "flex items-center gap-2">
 			</#if>
 			<div>
 				<#if attribute.annotations.inputHelperTextBefore??>
-					<span class="text-sm text-gray-500" id="form-help-text-before-${attribute.name}" aria-live="polite">${kcSanitize(advancedMsg(attribute.annotations.inputHelperTextBefore))?no_esc}</span>
+					<span class="text-sm text-muted-foreground" id="form-help-text-before-${attribute.name}" aria-live="polite">${kcSanitize(advancedMsg(attribute.annotations.inputHelperTextBefore))?no_esc}</span>
 				</#if>
 				<@inputFieldByType attribute=attribute/>
 				<#if attribute.annotations.inputHelperTextAfter??>
-					<span class="text-sm text-gray-500" id="form-help-text-after-${attribute.name}" aria-live="polite">${kcSanitize(advancedMsg(attribute.annotations.inputHelperTextAfter))?no_esc}</span>
+					<span class="text-sm text-muted-foreground" id="form-help-text-after-${attribute.name}" aria-live="polite">${kcSanitize(advancedMsg(attribute.annotations.inputHelperTextAfter))?no_esc}</span>
 				</#if>
 			</div>
 		</@field.group>
@@ -60,6 +74,8 @@
 		<#nested "afterField" attribute>
 		</#if>
 	</#list>
+	</div>
+	</div>
 
 	<#list profile.html5DataAnnotations?keys as key>
         <script type="module" src="${url.resourcesPath}/js/${key}.js"></script>
@@ -92,7 +108,7 @@
 </#macro>
 
 <#macro inputTag attribute value>
-	<div class="text-gray-800">
+	<div class="text-foreground">
 		<input 
 			type="<@inputTagType attribute=attribute/>" 
 			id="${attribute.name}" name="${attribute.name}" 
@@ -204,7 +220,7 @@
 					<#if attribute.readOnly>disabled</#if>
 					<#if attribute.values?seq_contains(option)>checked</#if>
 				/>
-				<label for="${attribute.name}-${option}" class="${classLabel} <#if attribute.readOnly>text-gray-500</#if>"><@selectOptionLabelText attribute=attribute option=option/></label>
+				<label for="${attribute.name}-${option}" class="${classLabel} <#if attribute.readOnly>text-muted-foreground</#if>"><@selectOptionLabelText attribute=attribute option=option/></label>
 			</div>
 		</#list>
 	</div>

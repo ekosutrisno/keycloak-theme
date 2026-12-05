@@ -141,6 +141,11 @@ with Secura's own branding: a flat neutral canvas, a slim top bar, hairline-bord
   links under the card, and a footer row. Every `<select>` is drawn as a shadcn-style Select by
   `login/resources/js/select.js` (the hidden native select still submits; add `data-native` to opt out). Optional footer links go in `login/theme.properties`:
   `footerLinks=securaPrivacy|https://example.com/privacy,securaTerms|https://example.com/terms`.
+- Profile forms (register, update profile, IdP review, update email): group headings sit under a
+  divider. A form with many fields (`securaProfileTwoColumnsFrom=7` in `login/theme.properties`)
+  gets a wider card and two columns once there is room; on narrow screens it stays one column.
+  Text areas, multi-selects, radio/checkbox lists and multi-value fields take the full row, as does
+  any attribute annotated `securaFieldWidth: full` in the realm's user profile.
 - Account console: a sidebar with icon links grouped under section headings (collapsible to icons,
   remembered per browser), a quick search (`⌘K` / `Ctrl+K` / `/`) that lists recent pages first, and
   a top bar with the page's breadcrumb, theme toggle and account menu. The shell is centred and
@@ -155,6 +160,26 @@ with Secura's own branding: a flat neutral canvas, a slim top bar, hairline-bord
     narrow screens.
   - `SaveBar`: Save and Cancel, sticky at the bottom of the form and enabled only when something has
     changed. While there are unsaved edits, `useUnsavedChanges` asks before the page is left.
+
+### Messages
+
+The two kinds of message files use different syntax, because they are read differently:
+
+- `login/` and `email/` go through Java's MessageFormat: placeholders are `{0}`, and an apostrophe
+  is written twice (`won''t`). A single `'` starts a quoted run, so `won't` prints "wont" and any
+  `{0}` after it is never filled in.
+- `account/` is read raw by the account console (i18next): placeholders are `{{name}}` or `{{0}}`,
+  and an apostrophe is a plain `'`. The account theme inherits Keycloak's `keycloak.v3` messages, so
+  its files only hold Secura's own strings and the few overrides it needs.
+
+All three themes inherit Keycloak's messages, which change with each release, so Secura's files
+hold only its own keys and deliberate overrides: a full copy goes stale (Keycloak 26.8 dropped the
+`{0}` from `webauthn-error-registration`, so an old copy showed a literal "{0}"). Chinese is the
+exception: Keycloak ships `zh_Hans`/`zh_Hant`, Secura `zh_CN`/`zh_TW`, so those mirror Keycloak's text.
+
+`tests/messages.test.js` checks this against the Keycloak jars in `../lib`: what the server sends
+for each account language against the parameters the console passes, and that the login and email
+files override nothing beyond the listed exceptions. It is skipped when the jars are not there.
 
 ## Build JAR
 

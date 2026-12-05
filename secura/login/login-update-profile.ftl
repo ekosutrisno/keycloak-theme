@@ -6,9 +6,7 @@
         ${msg("loginProfileTitle")}
     <#elseif section = "form">
         <form id="kc-update-profile-form" action="${url.loginAction}" method="post">
-            <div class="flex flex-col gap-y-4">
-                <@userProfileCommons.userProfileFormFields/>
-            </div>
+            <@userProfileCommons.userProfileFormFields/>
             
             <div id="kc-form-buttons" class="kc-actions">
                 <#if isAppInitiatedAction??>

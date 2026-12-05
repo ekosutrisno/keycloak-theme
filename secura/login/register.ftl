@@ -21,10 +21,7 @@
                         <@field.password name="password-confirm" label=msg("passwordConfirm") autocomplete="new-password" />
                     </#if>
                 </#if>
-                
-            <div class="flex flex-col gap-y-4">
-                </@userProfileCommons.userProfileFormFields>
-            </div>
+            </@userProfileCommons.userProfileFormFields>
 
             <@registerCommons.termsAcceptance/>
 

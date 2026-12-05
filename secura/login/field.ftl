@@ -1,6 +1,6 @@
 <#--  INPUT_LABEL  -->
-<#macro group name label error="" required=false>
-  <div class="type-input-label mb-4">
+<#macro group name label error="" required=false class="">
+  <div class="type-input-label mb-4${class?has_content?then(' ' + class, '')}">
     <div class="mb-2">
       <label for="${name}">
           <span>
@@ -69,7 +69,7 @@
 <#--  INPUT_CHECKBOX  -->
 <#macro checkbox name label value=false required=false>
   <div class="mb-4">
-    <label for="${name}" class="inline-flex items-center gap-2 font-normal!">
+    <label for="${name}" class="kc-check">
       <input
         class="rounded-sm"
         type="checkbox"

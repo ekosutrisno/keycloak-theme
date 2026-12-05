@@ -40,6 +40,38 @@
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
+
+  /* Tailwind v4 leaves buttons on the default arrow; anything clickable shows the hand. */
+  :where(
+    button,
+    [role="button"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="menuitemcheckbox"],
+    [role="menuitemradio"],
+    [role="option"],
+    [role="checkbox"],
+    [role="radio"],
+    [role="switch"],
+    [role="combobox"],
+    input:is(
+      [type="button"],
+      [type="submit"],
+      [type="reset"],
+      [type="checkbox"],
+      [type="radio"],
+      [type="file"]
+    ),
+    select,
+    summary,
+    label:has(> input:is([type="checkbox"], [type="radio"]))
+  ):not(:disabled, [aria-disabled="true"], [data-disabled]) {
+    cursor: pointer;
+  }
+
+  :where(button, [role="button"], input, select):is(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
 }
 
 /*
@@ -701,6 +733,86 @@
   border-color: var(--primary);
 }
 
+/* A checkbox (or radio) with its text: box on the first line, wrapped text aligned beside it. */
+.kc-card .kc-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: fit-content;
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+
+.kc-card .kc-check > input {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  vertical-align: baseline;
+}
+
+/*
+  Recovery codes (login-recovery-authn-code-config.ftl): a muted panel, the codes in monospace
+  numbered down two columns, and Print / Download / Copy along its bottom edge.
+*/
+.kc-recovery-panel {
+  container-type: inline-size;
+  margin-top: 1rem;
+  overflow: hidden;
+  background-color: color-mix(in oklab, var(--muted) 60%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.kc-recovery-codes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(6, auto);
+  grid-auto-flow: column;
+  column-gap: 1rem;
+  row-gap: 0.5rem;
+  margin: 0;
+  padding: 0.875rem 1rem;
+  list-style: none;
+  counter-reset: recovery-code;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.kc-recovery-codes > li {
+  display: flex;
+  gap: 0.375rem;
+  min-width: 0;
+  white-space: nowrap;
+  counter-increment: recovery-code;
+}
+
+.kc-recovery-codes > li::before {
+  content: counter(recovery-code) ".";
+  min-width: 1.25rem;
+  color: var(--muted-foreground);
+  text-align: end;
+  user-select: none;
+}
+
+/* Too narrow for two columns of codes: one list, 1 to 12. */
+@container (max-width: 19rem) {
+  .kc-recovery-codes {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+}
+
+.kc-recovery-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.375rem 0.5rem;
+  background-color: var(--card);
+  border-top: 1px solid var(--border);
+}
+
 /* Field groups space themselves, except inside containers that already use a gap. */
 .kc-card :is(.gap-4, .gap-y-4) > .type-input-label {
   margin-bottom: 0;
@@ -1151,4 +1263,80 @@ select.kc-dd-native,
 
 .dark .kc-dd-trigger.kc-dd-compact:is(:hover, [aria-expanded="true"]) {
   background-color: var(--sidebar-accent);
+}
+
+/*
+  A group of profile fields on register / update-profile pages (user-profile-commons.ftl):
+  a hairline divider, then a title and a muted description, like the account console's
+  section titles. Theme colours, so it reads in light and dark mode.
+*/
+.kc-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  /* The field above already leaves room, so the divider sits close to it. */
+  margin-block: 0.5rem 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.kc-field-group-title {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.kc-field-group-description {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: var(--muted-foreground);
+}
+
+/*
+  Profile forms (user-profile-commons.ftl). One column by default; a long form (data-columns="2")
+  widens the card and, once the form itself has room, lays the fields out in two columns. Group
+  headings and fields that need room (.kc-field-full) take the whole row.
+*/
+.kc-profile-fields {
+  container-type: inline-size;
+}
+
+.kc-profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 1rem;
+  row-gap: 1rem;
+  align-items: start;
+}
+
+.kc-profile-grid > .type-input-label {
+  margin-bottom: 0;
+}
+
+.kc-profile-grid > :is(.kc-field-group, .kc-field-full) {
+  grid-column: 1 / -1;
+}
+
+/* The grid's row gap already separates the divider from the field above. */
+.kc-profile-grid > .kc-field-group {
+  margin-block: 0.5rem 0;
+}
+
+.kc-profile-grid > .kc-field-group:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+@container (min-width: 34rem) {
+  .kc-profile-fields[data-columns="2"] > .kc-profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kc-frame:has(.kc-profile-fields[data-columns="2"]) {
+  max-width: 44rem;
 }
