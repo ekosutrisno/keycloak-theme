@@ -1,15 +1,8 @@
 {
-    "themes": [
-        {
-            "name": "secura",
-            "types": [
-                "admin",
-                "account",
-                "common",
-                "email",
-                "login",
-                "welcome"
-            ]
-        }
-    ]
+  "themes": [
+    {
+      "name": "secura",
+      "types": ["admin", "account", "common", "email", "login", "welcome"]
+    }
+  ]
 }

@@ -2,10 +2,10 @@
 
 Author: **Eko Sutrisno**
 
-* This theme structure is based on the `keycloak.v2` theme.
-* Supported Keycloak versions: `v26+`
-* Tested on `Chromium-based` browsers, `Firefox`, and `Safari`.
-* Generated Jar file size under `350kb`.
+- This theme structure is based on the `keycloak.v2` theme.
+- Supported Keycloak versions: `v26+`
+- Tested on `Chromium-based` browsers, `Firefox`, and `Safari`.
+- Generated Jar file size under `350kb`.
 
 ![Welcome Page](./public/welcome_page.png)
 
@@ -13,19 +13,19 @@ Author: **Eko Sutrisno**
 
 Via Realm (Will used by all client by default)
 
-* Realm Settings -> Themes -> Login Theme
+- Realm Settings -> Themes -> Login Theme
 
 Via Specific Client
 
-* Clients -> YOUR_CLIENT -> Login Settings -> Login Theme
+- Clients -> YOUR_CLIENT -> Login Settings -> Login Theme
 
 Enable Login feature (optional)
 
-* Realm Settings -> Login
+- Realm Settings -> Login
 
 Enable some Authentcation feature (optional)
 
-* Configure Menu -> Authentication -> Required Action
+- Configure Menu -> Authentication -> Required Action
 
 ## Intro
 
@@ -35,54 +35,88 @@ CSS Framework: **TailwindCSS v4** (config lives in `secura/common/resources/css/
 
 Customized Pages:
 
-* Login
-* Register (Include )
-* Forgot/Reset Password
-* Email Verification
-* Update Email (Keycloak Preview Feature)
-* Passcode (Keycloak Preview Feature)
-* Recovery Code (Keycloak Preview Feature)
-* Update Password
-* Setup 2FA OTP
-* Setup Recovery Code
-* Setup Passkey
-* Login with (OTP, Recovery Code, Passkey)
-* OAuth Grant Login
-* Update Profile when new attributes are required
-* Custom Alert Style
-* Social Provider Layout and Button Style
+- Login
+- Register (Include )
+- Forgot/Reset Password
+- Email Verification
+- Update Email (Keycloak Preview Feature)
+- Passcode (Keycloak Preview Feature)
+- Recovery Code (Keycloak Preview Feature)
+- Update Password
+- Setup 2FA OTP
+- Setup Recovery Code
+- Setup Passkey
+- Login with (OTP, Recovery Code, Passkey)
+- OAuth Grant Login
+- Update Profile when new attributes are required
+- Custom Alert Style
+- Social Provider Layout and Button Style
 
 ## Local Development
 
-* Clone this repo
+The toolchain is [Vite+](https://viteplus.dev) (`vite-plus`): Vite 8 builds the Tailwind CSS v4 styles,
+Vitest runs the tests, and Oxlint + Oxfmt lint and format the code. Node `^22.18.0 || ^24.11.0 || >=26.0.0` is required.
+
+- Clone this repo into the `themes` directory of your Keycloak installation and install the dependencies
 
 ```sh
-git clone https://github.com/ekosutrisno/keycloak-theme.git
-```
-
-* Copy all theme files and folders to the `themes` directory in your Keycloak installation
-
-* Go to `themes` directory and install all TailwindCSS dependency
-
-```sh
+git clone https://github.com/ekosutrisno/keycloak-theme.git themes
+cd themes
 npm install
 ```
 
-* Run and Generate (Watch Mode)
+- Point Keycloak at the theme (`conf/keycloak.conf`, see `example/keycloak.conf`) and start it in dev mode, so template and CSS changes show up on refresh
+
+```sh
+bin/kc.sh start-dev --features=preview
+```
+
+- Rebuild the CSS whenever a template or `tailwind.css` changes (watch mode)
 
 ```sh
 npm run dev
 ```
-* Production build (minified, run before packaging)
-```sh
-npm run build
-```
+
+### Project layout
+
+| Path                                       | What it is                                                                           |
+| ------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `secura/`                                  | The theme Keycloak loads (`login`, `account`, `admin`, `email`, `welcome`, `common`) |
+| `secura/common/resources/css/tailwind.css` | Tailwind source: brand colours (`@theme`), alert styles, safelist                    |
+| `secura/common/resources/css/styles.css`   | Built CSS, written by `vp build` — don't edit by hand                                |
+| `secura/login/resources/js/`               | Theme scripts used by the login pages                                                |
+| `tests/`                                   | Vitest tests (jsdom) for the scripts and the theme structure                         |
+| `vite.config.ts`                           | Vite+ config: build, test, lint and format settings                                  |
+
+### Scripts
+
+| Command              | What it does                                                            |
+| -------------------- | ----------------------------------------------------------------------- |
+| `npm run dev`        | `vp build --watch` — rebuild `styles.css` on every template/CSS change  |
+| `npm run build`      | `vp build` — clean, minified `styles.css`                               |
+| `npm test`           | `vp test` — run all tests once                                          |
+| `npm run test:watch` | `vp test watch` — re-run tests on change                                |
+| `npm run check`      | `vp check` — format, lint and type check (`vp check --fix` to auto-fix) |
+| `npm run verify`     | check + test + build, run this before committing                        |
+| `npm run package`    | build the CSS and the theme JAR with Maven                              |
+
+> In watch mode Tailwind only ever adds classes, so a class you delete stays in `styles.css` until the next `npm run build`.
+
+### Tests
+
+`npm test` covers:
+
+- `password-policy.js`: every password rule Keycloak can send (length, upper/lower case, digits, special characters)
+- `kcMultivalued.js`: adding, removing and renumbering multi-value fields
+- `authChecker.js`: session polling, redirects and reloads (with fake timers and cookies)
+- `userProfile.js`: annotated inputs that exist on load or are added later, and their cleanup
+- Theme structure: the theme descriptor, `theme.properties` imports, `<#import>` targets, scripts the templates load,
+  the alert safelist, the built CSS and that no old branding is left
 
 ## Build JAR
 
-* If you make any changes and run `npm run dev`, you need to copy and replace the `secura` folder from the root directory to `theme/secura`.
-* Ensure that Java (`java -version`) and Maven (`mvn -version`) are installed on your machine.
-* Run `mvn clean package`.
+- Ensure that Java (`java -version`) and Maven (`mvn -version`) are installed on your machine.
+- Run `npm run package`. Maven packages `secura/` straight into `target/secura-<version>.jar` (no manual copy).
 
 ## Use Theme with Docker (Docker Compose)
 
@@ -117,7 +151,7 @@ services:
       KEYCLOAK_ADMIN_PASSWORD: admin123
     ports:
       - "8080:8080"
-    command: 
+    command:
       - start-dev
       - --features=preview
   smptpdev:

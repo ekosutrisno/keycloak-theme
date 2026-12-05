@@ -1,9 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap')
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap")
 layer(base);
-@import 'tailwindcss' source(none);
+@import "tailwindcss" source(none);
 
 /* Scan only the secura theme (same as the old v3 `content` setting). */
 @source '../../..';
+/* Never scan the build output or Keycloak's prebuilt account bundle. */
+@source not './styles.css';
+@source not '../../../account/resources/assets';
 /* alert.ftl builds `alert-${message.type}` at runtime, so safelist every variant. */
 @source inline('alert-{success,warning,error,info,general}');
 
@@ -67,7 +70,7 @@ layer(base);
 
 @layer utilities {
   * {
-    font-family: 'Quicksand', serif;
+    font-family: "Quicksand", serif;
   }
 
   input:-webkit-autofill,

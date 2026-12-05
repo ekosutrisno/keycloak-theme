@@ -51,9 +51,13 @@ function onMutate(mutations) {
 
   for (const descriptor of descriptors) {
     for (const node of addedNodes) {
-      // @ts-ignore
-      const input = node.querySelector('input');
-      if (input.hasAttribute(`data-${descriptor.name}`)) {
+      if (!(node instanceof HTMLElement)) {
+        continue;
+      }
+
+      // The added node can be the input itself or a wrapper around it.
+      const input = node.matches("input") ? node : node.querySelector("input");
+      if (input && input.hasAttribute(`data-${descriptor.name}`)) {
         handleNewElement(input, descriptor);
       }
     }

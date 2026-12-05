@@ -18,8 +18,16 @@
                 <directory>.</directory>
                 <includes>
                     <include>META-INF/**</include>
-                    <include>theme/**</include>
                 </includes>
+            </resource>
+            <!-- Package the theme straight from secura/ (built by `vp build`), no manual copy. -->
+            <resource>
+                <directory>secura</directory>
+                <targetPath>theme/secura</targetPath>
+                <excludes>
+                    <!-- Tailwind source; the compiled styles.css is what ships. -->
+                    <exclude>common/resources/css/tailwind.css</exclude>
+                </excludes>
             </resource>
         </resources>
         <plugins>

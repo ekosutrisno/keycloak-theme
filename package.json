@@ -1,12 +1,26 @@
 {
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "tailwindcss -i ./secura/common/resources/css/tailwind.css -o ./secura/common/resources/css/styles.css --watch",
-    "build": "tailwindcss -i ./secura/common/resources/css/tailwind.css -o ./secura/common/resources/css/styles.css --minify"
+    "dev": "vp build --watch",
+    "build": "vp build",
+    "test": "vp test",
+    "test:watch": "vp test watch",
+    "check": "vp check",
+    "verify": "vp check && vp test && vp build",
+    "package": "vp build && mvn -q clean package"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/forms": "^0.5.11",
-    "tailwindcss": "^4.3.5"
+    "@tailwindcss/vite": "^4.3.5",
+    "jsdom": "^31.0.1",
+    "tailwindcss": "^4.3.5",
+    "vite-plus": "1.9.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   }
 }
