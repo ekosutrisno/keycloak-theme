@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vite-plus/test";
+import { parseProperties } from "./properties.js";
 
 const ROOT = join(import.meta.dirname, "..");
 const THEME = join(ROOT, "secura");
@@ -14,17 +15,8 @@ function walk(dir) {
   });
 }
 
-function properties(path) {
-  return Object.fromEntries(
-    read(path)
-      .split("\n")
-      .filter((line) => line.includes("=") && !line.trim().startsWith("#"))
-      .map((line) => {
-        const i = line.indexOf("=");
-        return [line.slice(0, i).trim(), line.slice(i + 1).trim()];
-      }),
-  );
-}
+const properties = (path) => parseProperties(read(path));
+const tailwindCss = read(join(THEME, "common/resources/css/tailwind.css"));
 
 const descriptor = JSON.parse(read(join(ROOT, "META-INF/keycloak-themes.json")));
 const theme = descriptor.themes[0];
@@ -88,7 +80,7 @@ describe("templates", () => {
 });
 
 describe("styles", () => {
-  const source = read(join(THEME, "common/resources/css/tailwind.css"));
+  const source = tailwindCss;
   const tokens = read(join(THEME, "common/resources/css/theme.css"));
   const built = join(THEME, "common/resources/css/styles.css");
   const alertTypes = ["success", "warning", "error", "info", "general"];
@@ -206,11 +198,10 @@ describe("styles", () => {
     expect(recovery).toContain('data-label-copied="${msg("recovery-codes-copied")}"');
     expect(recovery).toContain('<div class="kc-actions">');
 
-    const css = read(join(THEME, "common/resources/css/tailwind.css"));
-    expect(css).toMatch(
+    expect(tailwindCss).toMatch(
       /\.kc-recovery-codes \{[^}]*grid-auto-flow: column;[^}]*list-style: none;/s,
     );
-    expect(css).toMatch(
+    expect(tailwindCss).toMatch(
       /\.kc-recovery-codes > li::before \{\s*content: counter\(recovery-code\) "\.";/,
     );
 
@@ -220,21 +211,20 @@ describe("styles", () => {
   });
 
   it("draws every checkbox with its text as one aligned .kc-check row", () => {
-    for (const [file, id] of [
+    expect(read(join(THEME, "login/field.ftl"))).toContain(
+      '<label for="${name}" class="kc-check">',
+    );
+    // Pages use the macro rather than writing their own checkbox markup.
+    for (const [file, name] of [
       ["login/login-recovery-authn-code-config.ftl", "kcRecoveryCodesConfirmationCheck"],
       ["login/password-commons.ftl", "logout-sessions"],
       ["login/register-commons.ftl", "termsAccepted"],
-      ["login/field.ftl", "${name}"],
     ]) {
       const ftl = read(join(THEME, file));
-      expect(ftl).toMatch(
-        /<label class="kc-check[^"]*" for="|<label for="\$\{name\}" class="kc-check">/,
-      );
-      expect(ftl).toContain(`id="${id}"`);
+      expect(ftl).toContain(`<@field.checkbox name="${name}"`);
+      expect(ftl).not.toContain('type="checkbox"');
     }
-    expect(read(join(THEME, "common/resources/css/tailwind.css"))).toContain(
-      ".kc-card .kc-check {",
-    );
+    expect(tailwindCss).toContain(".kc-card .kc-check {");
   });
 
   it("shares one token file (shadcn variable names) between login and account", () => {
@@ -312,11 +302,8 @@ describe("account console", () => {
     for (const kind of ["login", "email"]) {
       const dir = join(THEME, `${kind}/messages`);
       for (const file of readdirSync(dir)) {
-        for (const line of read(join(dir, file)).split("\n")) {
-          if (line.startsWith("#") || !line.includes("=")) continue;
-          expect(line.slice(line.indexOf("=") + 1), `${kind}/${file}: ${line}`).not.toMatch(
-            /(?<!')'(?!')/,
-          );
+        for (const [key, value] of Object.entries(properties(join(dir, file)))) {
+          expect(value, `${kind}/${file}: ${key}`).not.toMatch(/(?<!')'(?!')/);
         }
       }
     }
@@ -327,11 +314,9 @@ describe("account console", () => {
     // up literally ("{0} recovery codes used"). ${...} in clientDescriptionHelp is literal text.
     const dir = join(THEME, "account/messages");
     for (const file of readdirSync(dir)) {
-      for (const line of read(join(dir, file)).split("\n")) {
-        if (line.startsWith("#")) continue;
-        const value = line.slice(line.indexOf("=") + 1);
-        expect(value, `${file}: ${line}`).not.toMatch(/(?<![{$])\{\w+\}(?!\})/);
-        expect(value, `${file}: ${line}`).not.toContain("''");
+      for (const [key, value] of Object.entries(properties(join(dir, file)))) {
+        expect(value, `${file}: ${key}`).not.toMatch(/(?<![{$])\{\w+\}(?!\})/);
+        expect(value, `${file}: ${key}`).not.toContain("''");
       }
     }
   });
@@ -419,14 +404,13 @@ describe("layout template", () => {
       expect(read(join(dir, file)), file).toMatch(/^securaSelectOne=\S/m);
     }
     // The popover and trigger styles exist, and the native select is only hidden, not removed.
-    const css = read(join(THEME, "common/resources/css/tailwind.css"));
     for (const rule of [
       ".kc-dd-trigger {",
       ".kc-dd-list {",
       ".kc-dd-option {",
       "select.kc-dd-native",
     ]) {
-      expect(css).toContain(rule);
+      expect(tailwindCss).toContain(rule);
     }
   });
 
@@ -440,13 +424,12 @@ describe("layout template", () => {
     // The old markup used <label>s tied to no field; colours now come from the theme tokens.
     expect(commons).not.toMatch(/text-gray-\d00/);
     expect(commons).not.toContain('<label id="header-');
-    const css = read(join(THEME, "common/resources/css/tailwind.css"));
     for (const rule of [
       ".kc-field-group {",
       ".kc-field-group-title {",
       ".kc-field-group-description {",
     ]) {
-      expect(css).toContain(rule);
+      expect(tailwindCss).toContain(rule);
     }
   });
 
@@ -455,15 +438,10 @@ describe("layout template", () => {
     expect(commons).toContain("properties.securaProfileTwoColumnsFrom");
     expect(commons).toContain('<div class="kc-profile-fields" data-columns="');
     expect(commons).toContain("class=fullWidth?then('kc-field-full', '')");
-    for (const type of [
-      "textarea",
-      "multiselect",
-      "multiselect-checkboxes",
-      "select-radiobuttons",
-    ]) {
-      expect(commons).toContain(`fieldInputType == '${type}'`);
-    }
-    expect(commons).toContain("attribute.multivalued>");
+    expect(commons).toContain(
+      "['textarea', 'multiselect', 'multiselect-checkboxes', 'select-radiobuttons']?seq_contains(fieldInputType)",
+    );
+    expect(commons).toContain("|| attribute.multivalued");
     expect(read(join(THEME, "login/field.ftl"))).toContain(
       '<#macro group name label error="" required=false class="">',
     );
@@ -483,27 +461,27 @@ describe("layout template", () => {
       expect(ftl).not.toContain('<div class="flex flex-col gap-y-4">');
     }
 
-    const css = read(join(THEME, "common/resources/css/tailwind.css"));
-    expect(css).toContain(".kc-profile-fields {\n  container-type: inline-size;");
-    expect(css).toContain(
+    expect(tailwindCss).toContain(".kc-profile-fields {\n  container-type: inline-size;");
+    expect(tailwindCss).toContain(
       ".kc-profile-grid > :is(.kc-field-group, .kc-field-full) {\n  grid-column: 1 / -1;",
     );
-    expect(css).toMatch(
+    expect(tailwindCss).toMatch(
       /@container \(min-width: \d+rem\) \{\s*\.kc-profile-fields\[data-columns="2"\] > \.kc-profile-grid \{\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/,
     );
-    expect(css).toContain('.kc-frame:has(.kc-profile-fields[data-columns="2"])');
+    expect(tailwindCss).toContain('.kc-frame:has(.kc-profile-fields[data-columns="2"])');
   });
 
   it("shows a pointer on every clickable control, login and account console alike", () => {
-    for (const file of [
-      join(THEME, "common/resources/css/tailwind.css"),
-      join(THEME, "../account-ui/src/index.css"),
-    ]) {
-      const base = read(file).match(/@layer base \{[\s\S]*?\n\}/)[0];
-      expect(base).toMatch(/:where\(\s*button,\s*\[role="button"\]/);
-      expect(base).toContain("cursor: pointer;");
-      expect(base).toContain("cursor: not-allowed;");
-    }
+    // One rule in the shared token file, which both stylesheets import.
+    const tokens = read(join(THEME, "common/resources/css/theme.css"));
+    const base = tokens.match(/@layer base \{[\s\S]*?\n\}/)[0];
+    expect(base).toMatch(/:where\(\s*button,\s*\[role="button"\]/);
+    expect(base).toContain("cursor: pointer;");
+    expect(base).toContain("cursor: not-allowed;");
+    expect(tailwindCss).toContain('@import "./theme.css";');
+    expect(read(join(ROOT, "account-ui/src/index.css"))).toContain(
+      '@import "../../secura/common/resources/css/theme.css";',
+    );
   });
 
   it("applies light/dark mode with the tested theme.js, blocking in <head>", () => {
@@ -527,7 +505,6 @@ describe("layout template", () => {
     ]) {
       expect(template, hook).toContain(hook);
     }
-    const css = read(join(THEME, "common/resources/css/tailwind.css"));
     for (const rule of [
       ".kc-topbar",
       ".kc-stage",
@@ -538,7 +515,7 @@ describe("layout template", () => {
       ".kc-password",
       ".kc-footer",
     ]) {
-      expect(css, rule).toContain(`${rule} {`);
+      expect(tailwindCss, rule).toContain(`${rule} {`);
     }
   });
 

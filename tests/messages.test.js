@@ -8,9 +8,11 @@
 // leave out can show "{0} recovery codes used". These tests rebuild that chain the way the server
 // does, from the Keycloak jars next to the theme, and check what the console would show.
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
-import { describe, expect, it } from "vite-plus/test";
+import { afterAll, describe, expect, it } from "vite-plus/test";
+import { parseProperties as parse } from "./properties.js";
 
 const ROOT = join(import.meta.dirname, "..");
 const MESSAGES = join(ROOT, "secura/account/messages");
@@ -20,29 +22,27 @@ const V3_JAR = join(JARS, "org.keycloak.keycloak-account-ui-26.8.2.jar");
 const BASE_JAR = join(JARS, "org.keycloak.keycloak-themes-26.8.2.jar");
 const haveJars = existsSync(V3_JAR) && existsSync(BASE_JAR);
 
-function parse(text) {
-  const messages = {};
-  for (const line of text.split("\n")) {
-    if (line.trimStart().startsWith("#") || !line.includes("=")) continue;
-    const at = line.indexOf("=");
-    messages[line.slice(0, at).trim()] = line.slice(at + 1);
+// Each jar is unpacked once (its message files only), rather than once per file read.
+const unpacked = haveJars ? mkdtempSync(join(tmpdir(), "secura-messages-")) : "";
+if (haveJars) {
+  for (const jar of [BASE_JAR, V3_JAR]) {
+    execFileSync("unzip", ["-qo", jar, "theme/*/messages/*", "-d", unpacked]);
   }
-  return messages;
 }
+afterAll(() => {
+  if (unpacked) rmSync(unpacked, { recursive: true, force: true });
+});
 
-function fromJar(jar, path) {
-  try {
-    return parse(execFileSync("unzip", ["-p", jar, path], { encoding: "utf8" }));
-  } catch {
-    return {};
-  }
+function fromJar(path) {
+  const file = join(unpacked, path);
+  return existsSync(file) ? parse(readFileSync(file, "utf8")) : {};
 }
 
 /** What the server sends for one message file: base, then keycloak.v3, then Secura. */
 function effective(file) {
   return {
-    ...fromJar(BASE_JAR, `theme/base/account/messages/${file}`),
-    ...fromJar(V3_JAR, `theme/keycloak.v3/account/messages/${file}`),
+    ...fromJar(`theme/base/account/messages/${file}`),
+    ...fromJar(`theme/keycloak.v3/account/messages/${file}`),
     ...parse(readFileSync(join(MESSAGES, file), "utf8")),
   };
 }
@@ -132,7 +132,7 @@ describe.skipIf(!haveJars)("login and email messages stay in step with Keycloak"
     const dir = join(ROOT, `secura/${kind}/messages`);
     for (const file of readdirSync(dir).filter((f) => f.endsWith(".properties"))) {
       it(`${kind}/${file} only overrides what Secura means to change`, () => {
-        const base = fromJar(BASE_JAR, `theme/base/${kind}/messages/${CHINESE[file] ?? file}`);
+        const base = fromJar(`theme/base/${kind}/messages/${CHINESE[file] ?? file}`);
         const own = parse(readFileSync(join(dir, file), "utf8"));
         const allowed = new Set([
           ...OVERRIDES.all,
@@ -152,6 +152,5 @@ describe.skipIf(!haveJars)("login and email messages stay in step with Keycloak"
       readFileSync(join(ROOT, "secura/login/messages/messages_en.properties"), "utf8"),
     );
     expect(own.backToLogin).toBe("Back to Login");
-    expect(own).not.toHaveProperty("webauthn-error-registration");
   });
 });

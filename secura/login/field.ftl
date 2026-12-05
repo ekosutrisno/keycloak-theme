@@ -67,8 +67,9 @@
 </#macro>
 
 <#--  INPUT_CHECKBOX  -->
-<#macro checkbox name label value=false required=false>
-  <div class="mb-4">
+<#--  class is the wrapper's spacing; onchange and invalid serve pages that script or validate the box.  -->
+<#macro checkbox name label value=false required=false class="mb-4" invalid=false onchange="">
+  <div<#if class?has_content> class="${class}"</#if>>
     <label for="${name}" class="kc-check">
       <input
         class="rounded-sm"
@@ -76,6 +77,8 @@
         id="${name}"
         name="${name}"
         <#if value>checked</#if>
+        <#if invalid>aria-invalid="true"</#if>
+        <#if onchange?has_content>onchange="${onchange}"</#if>
       />
       <span>${label}</span>
       <#if required>

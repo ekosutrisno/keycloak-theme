@@ -3,19 +3,16 @@
 	<#assign currentGroup="">
 	<#-- Long forms (many attributes, or several groups) switch to two columns on wide screens, so the
 	     page doesn't scroll forever. The threshold is securaProfileTwoColumnsFrom in theme.properties. -->
-	<#assign visibleFields=0>
-	<#list profile.attributes as attribute>
-		<#if !(attribute.name=='locale' && realm.internationalizationEnabled && locale.currentLanguageTag?has_content)>
-			<#assign visibleFields++>
-		</#if>
-	</#list>
+	<#-- Keycloak 26.x: the locale attribute follows the language picker, as in Keycloak's own themes. -->
+	<#assign localeFollowsPicker=realm.internationalizationEnabled && locale.currentLanguageTag?has_content>
+	<#assign visibleFields=profile.attributes?size
+		- (localeFollowsPicker && profile.attributes?filter(a -> a.name == 'locale')?has_content)?then(1, 0)>
 	<#assign twoColumnsFrom=(properties.securaProfileTwoColumnsFrom!'7')?number>
 	<div class="kc-profile-fields" data-columns="${(visibleFields >= twoColumnsFrom)?then('2', '1')}">
 	<div class="kc-profile-grid">
 
 	<#list profile.attributes as attribute>
-		<#-- Keycloak 26.x: the locale attribute follows the language picker, as in Keycloak's own themes. -->
-		<#if attribute.name=='locale' && realm.internationalizationEnabled && locale.currentLanguageTag?has_content>
+		<#if localeFollowsPicker && attribute.name=='locale'>
 			<input type="hidden" id="${attribute.name}" name="${attribute.name}" value="${locale.currentLanguageTag}"/>
 		<#else>
 		<#assign group = (attribute.group)!"">
@@ -51,13 +48,11 @@
 		<#-- Fields that need room take both columns: long text, lists of choices, repeatable values,
 		     or any attribute annotated securaFieldWidth=full. -->
 		<#assign fieldInputType=attribute.annotations.inputType!''>
-		<#assign fullWidth=(attribute.annotations.securaFieldWidth!'') == 'full'
-			|| fieldInputType == 'textarea' || fieldInputType == 'multiselect'
-			|| fieldInputType == 'multiselect-checkboxes' || fieldInputType == 'select-radiobuttons'
-			|| attribute.multivalued>
+		<#assign fullWidth=(attribute.annotations.securaFieldWidth!'') == 'full' || attribute.multivalued
+			|| ['textarea', 'multiselect', 'multiselect-checkboxes', 'select-radiobuttons']?seq_contains(fieldInputType)>
 		<@field.group name=attribute.name label=advancedMsg(attribute.displayName!'') error=kcSanitize(messagesPerField.get('${attribute.name}'))?no_esc required=attribute.required class=fullWidth?then('kc-field-full', '')>
 			<#assign inputWrapperClass = "">
-			<#if attribute.annotations.inputType?? && (attribute.annotations.inputType == "select-radiobuttons" || attribute.annotations.inputType == "multiselect-checkboxes")>
+			<#if fieldInputType == "select-radiobuttons" || fieldInputType == "multiselect-checkboxes">
 				<#assign inputWrapperClass = "flex items-center gap-2">
 			</#if>
 			<div>

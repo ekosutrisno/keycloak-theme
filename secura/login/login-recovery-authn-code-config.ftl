@@ -1,6 +1,7 @@
 <#import "template.ftl" as layout>
 <#import "password-commons.ftl" as passwordCommons>
 <#import "alert.ftl" as loginAlert>
+<#import "field.ftl" as field>
 <@layout.registrationLayout; section>
 <!-- template: login-recovery-authn-code-config.ftl -->
 <#if section = "header">
@@ -34,13 +35,8 @@
     </div>
 
     <!-- confirmation checkbox -->
-    <label class="kc-check mt-5" for="kcRecoveryCodesConfirmationCheck">
-        <input type="checkbox" id="kcRecoveryCodesConfirmationCheck"
-            name="kcRecoveryCodesConfirmationCheck"
-            onchange="document.getElementById('saveRecoveryAuthnCodesBtn').disabled = !this.checked;"
-        />
-        <span>${msg("recovery-codes-confirmation-message")}</span>
-    </label>
+    <@field.checkbox name="kcRecoveryCodesConfirmationCheck" label=msg("recovery-codes-confirmation-message") class="mt-5"
+        onchange="document.getElementById('saveRecoveryAuthnCodesBtn').disabled = !this.checked;"/>
 
     <form action="${url.loginAction}" id="kc-recovery-codes-settings-form" method="post">
         <input type="hidden" name="generatedRecoveryAuthnCodes" value="${recoveryAuthnCodesConfigBean.generatedRecoveryAuthnCodesAsString}" />

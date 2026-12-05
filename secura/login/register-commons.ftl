@@ -1,3 +1,4 @@
+<#import "field.ftl" as field>
 <#macro termsAcceptance>
     <#if termsAcceptanceRequired??>
         <div class="form-group text-gray-800">
@@ -23,12 +24,8 @@
             </div>
         </div>
         <div class="form-group text-gray-800">
-            <label class="kc-check" for="termsAccepted">
-                <input type="checkbox" id="termsAccepted" name="termsAccepted"
-                    aria-invalid="<#if messagesPerField.existsError('termsAccepted')>true</#if>"
-                />
-                <span>${msg("acceptTerms")}</span>
-            </label>
+            <@field.checkbox name="termsAccepted" label=msg("acceptTerms") class=""
+                invalid=messagesPerField.existsError('termsAccepted')/>
             <#if messagesPerField.existsError('termsAccepted')>
                 <span id="input-error-terms-accepted" class="text-sm text-red-600" aria-live="polite">
                     ${kcSanitize(messagesPerField.get('termsAccepted'))?no_esc}
