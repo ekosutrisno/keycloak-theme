@@ -170,7 +170,7 @@ export default function DeviceActivity() {
                       className="flex min-w-0 items-baseline justify-between gap-4 sm:flex-col sm:justify-start sm:gap-0.5"
                     >
                       <dt className="shrink-0 text-muted-foreground">{term}</dt>
-                      <dd className="min-w-0 break-words max-sm:text-end">{value}</dd>
+                      <dd className="min-w-0 wrap-break-word max-sm:text-end">{value}</dd>
                     </div>
                   ))}
                 </dl>

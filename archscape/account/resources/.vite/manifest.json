@@ -286,7 +286,7 @@
     ]
   },
   "src/account-security/DeviceActivity.tsx": {
-    "file": "assets/DeviceActivity-29Cd0ARr.js",
+    "file": "assets/DeviceActivity-D-cpWLtA.js",
     "name": "DeviceActivity",
     "src": "src/account-security/DeviceActivity.tsx",
     "isDynamicEntry": true,
@@ -382,7 +382,7 @@
     ]
   },
   "src/main.tsx": {
-    "file": "assets/main-BYrMlsQv.js",
+    "file": "assets/main-BpSXglAO.js",
     "name": "main",
     "src": "src/main.tsx",
     "isEntry": true,
@@ -421,7 +421,7 @@
       "src/content/ContentComponent.tsx"
     ],
     "css": [
-      "assets/main-B_elYtcK.css"
+      "assets/main-CjMsJFTK.css"
     ]
   },
   "src/organizations/Organizations.tsx": {
