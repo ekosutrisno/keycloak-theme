@@ -33,7 +33,8 @@ Before/after screenshots are kept locally in `docs/screenshots/` (git-ignored).
 
 - **Layout (`template.ftl`):**
   - Single centred card with the realm name and logo above it.
-  - The language picker sits next to the realm name.
+  - The language picker sits next to the realm name, with a light/dark toggle
+    beside it.
   - Plain canvas background; the polygon image is no longer used, but the file is
     kept.
 - **Components:**
@@ -47,6 +48,12 @@ Before/after screenshots are kept locally in `docs/screenshots/` (git-ignored).
   - `buttons.ftl` and the inline buttons in a few templates use shared `btn`
     classes (`btn-primary`, `btn-outline`, `btn-destructive`).
   - Button rows use `kc-actions`.
+- **Light/dark toggle:** follows the OS until the user picks a mode. The choice is
+  saved in `localStorage` under `theme`, the same key and values the account
+  console uses, so the two stay in sync. It's a toggle button
+  (`aria-pressed`) labelled by the new message key `securaDarkMode`, translated in
+  all 31 of the theme's login message files. It's hidden when a realm turns dark
+  mode off.
 - **Destructive confirmations:** "Delete account" and "Delete credential" now use
   a red confirm button.
 - **Keycloak base templates Secura doesn't override** (for example the logout
@@ -118,7 +125,7 @@ Sources:
 - Text contrast meets WCAG AA (4.5:1, or 3:1 for large text) and field outlines
   meet 3:1, in light and dark.
 - The Tab order follows the visual order, with a visible focus ring on every stop.
-- `npm run verify`: format, lint, 119 tests and build all pass.
+- `npm run verify`: format, lint, 120 tests and build all pass.
 
 ### Not verified / known limits
 

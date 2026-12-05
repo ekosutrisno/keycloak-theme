@@ -136,6 +136,14 @@ describe("layout template", () => {
     expect(template).toContain("darkMode!true");
   });
 
+  it("labels the light/dark toggle in every login language", () => {
+    expect(template).toContain('aria-label="${msg("securaDarkMode")}"');
+    const dir = join(THEME, "login/messages");
+    for (const file of readdirSync(dir)) {
+      expect(read(join(dir, file)), file).toMatch(/^securaDarkMode=\S/m);
+    }
+  });
+
   it("has no hardcoded heading text", () => {
     expect(template).not.toMatch(/<h1[^>]*>\s*Auth\s*<\/h1>/);
   });

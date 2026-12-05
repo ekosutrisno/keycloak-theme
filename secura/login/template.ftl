@@ -32,11 +32,32 @@
     <meta name="color-scheme" content="light${(darkMode!true)?then(' dark', '')}">
     <#if darkMode!true>
     <script>
+      // Follows the OS until the user picks a mode with #kc-theme-toggle. The choice is
+      // stored under the same "theme" key the Secura account console uses.
       (function () {
+        var KEY = "theme";
+        var root = document.documentElement;
         var query = window.matchMedia("(prefers-color-scheme: dark)");
-        function apply() { document.documentElement.classList.toggle("dark", query.matches); }
+        function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+        function apply() {
+          var choice = stored();
+          var dark = choice ? choice === "dark" : query.matches;
+          root.classList.toggle("dark", dark);
+          var toggle = document.getElementById("kc-theme-toggle");
+          if (toggle) toggle.setAttribute("aria-pressed", String(dark));
+        }
         apply();
         query.addEventListener("change", apply);
+        document.addEventListener("DOMContentLoaded", function () {
+          var toggle = document.getElementById("kc-theme-toggle");
+          if (!toggle) return;
+          apply();
+          toggle.addEventListener("click", function () {
+            var dark = !root.classList.contains("dark");
+            try { localStorage.setItem(KEY, dark ? "dark" : "light"); } catch (e) {}
+            apply();
+          });
+        });
       })();
     </script>
     </#if>
@@ -103,9 +124,17 @@
           <img src="${url.resourcesPath}/img/favicon.svg" alt="" class="size-6 shrink-0" />
           <span class="truncate">${kcSanitize(msg("loginTitleHtml",(realm.displayNameHtml!'')))?no_esc}</span>
         </div>
+        <div class="flex items-center gap-2 shrink-0">
+        <#if darkMode!true>
+          <button type="button" id="kc-theme-toggle" class="btn btn-outline btn-icon min-h-8! size-8 p-0!"
+                  aria-pressed="false" aria-label="${msg("securaDarkMode")}" title="${msg("securaDarkMode")}">
+            <svg class="size-4 dark:hidden" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="size-4 hidden dark:block" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </#if>
         <#if realm.internationalizationEnabled  && locale.supported?size gt 1>
           <select
-            class="kc-select w-auto! min-h-8! py-1! text-sm"
+            class="kc-select w-auto! max-w-32 sm:max-w-none min-h-8! py-1! text-sm"
             aria-label="${msg("languages")}"
             id="login-select-toggle"
             onchange="if (this.value) window.location.href=this.value"
@@ -120,6 +149,7 @@
             </#list>
           </select>
         </#if>
+        </div>
       </header>
     <main id="kc-card" class="kc-card">
       <div class="mb-6 text-center">
