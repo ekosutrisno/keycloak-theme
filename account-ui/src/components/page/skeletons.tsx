@@ -165,19 +165,25 @@ export function TableSkeleton({
   columns,
   rows = 3,
   widths = [],
+  fixed,
+  line,
 }: {
   /** Column names; "" for a column without a heading (an expand or actions column). */
   columns: string[];
   rows?: number;
   /** A width class per column for its bars. */
   widths?: string[];
+  /** The page's own fixed column widths (a table-fixed table), so no column moves. */
+  fixed?: readonly string[];
+  /** Each cell's line height: h-8 when the rows hold buttons, which set their height. */
+  line?: string;
 }) {
   return (
-    <Table>
+    <Table className={fixed && "table-fixed"}>
       <TableHeader>
         <TableRow>
           {columns.map((name, index) => (
-            <TableHead key={index} className={name ? undefined : "w-10"}>
+            <TableHead key={index} className={fixed ? fixed[index] : name ? undefined : "w-10"}>
               {name}
             </TableHead>
           ))}
@@ -188,7 +194,7 @@ export function TableSkeleton({
           <TableRow key={row}>
             {columns.map((_, index) => (
               <TableCell key={index}>
-                <SkeletonText className={widths[index] ?? "w-24"} bar="h-3" />
+                <SkeletonText className={widths[index] ?? "w-24"} line={line} bar="h-3" />
               </TableCell>
             ))}
           </TableRow>
@@ -318,6 +324,12 @@ export function ApplicationsLoading() {
   );
 }
 
+/**
+ * The credentials table's column widths, shared with its skeleton: a table-fixed table
+ * lays out the same whatever its cells hold, so the columns stay put when the data comes.
+ */
+export const CREDENTIAL_COLUMNS = ["", "w-40", "w-40", "w-48"] as const;
+
 export function VerifiableCredentialsLoading() {
   const { t } = useTranslation();
   return (
@@ -331,7 +343,9 @@ export function VerifiableCredentialsLoading() {
             t("credentialUpdatedDate"),
             "",
           ]}
-          widths={["w-32", "w-24", "w-24", "w-40 ms-auto"]}
+          widths={["w-40", "w-28", "w-28", "w-36 ms-auto"]}
+          fixed={CREDENTIAL_COLUMNS}
+          line="h-8"
         />
       </SectionSkeleton>
     </PageLoading>

@@ -6,6 +6,7 @@ import { I18nextProvider, initReactI18next } from "react-i18next";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import type { AccountEnvironment } from "@/environment";
 import { KeycloakProvider } from "@/root/KeycloakContext";
+import { CREDENTIAL_COLUMNS } from "@/components/page/skeletons";
 import VerifiableCredentials, {
   walletOfferAction,
 } from "@/verifiable-credentials/VerifiableCredentials";
@@ -28,6 +29,8 @@ const i18n = createInstance({
         issueToWallet: "Issue to wallet",
         credentialIssuanceError: "Failed to request credential issuance",
         archscapeLoading: "Loading",
+        viewIssuedCredentials: "View issued credentials",
+        doRevoke: "Revoke",
       },
     },
   },
@@ -42,8 +45,11 @@ const environment = {
   features: {},
 } as unknown as AccountEnvironment;
 
-function renderPage(login: Keycloak["login"]) {
-  const keycloak = { login, tokenParsed: {} } as unknown as Keycloak;
+function renderPage(login: Keycloak["login"], roles: string[] = []) {
+  const keycloak = {
+    login,
+    tokenParsed: { resource_access: { account: { roles } } },
+  } as unknown as Keycloak;
   return render(
     <I18nextProvider i18n={i18n}>
       <KeycloakProvider environment={environment} keycloak={keycloak}>
@@ -84,5 +90,26 @@ describe("Issue to wallet", () => {
     await userEvent.click(await screen.findByRole("button", { name: /Issue to wallet/ }));
     await vi.waitFor(() => expect(toastError).toHaveBeenCalledOnce());
     expect(toastError.mock.calls[0][0]).toBe("Failed to request credential issuance");
+  });
+});
+
+describe("credential row", () => {
+  it("keeps one button on the row and the rest in its menu", async () => {
+    renderPage(vi.fn(), ["manage-account"]);
+    await screen.findByRole("button", { name: /Issue to wallet/ });
+    expect(screen.queryByRole("button", { name: "Revoke" })).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "View issued credentials, Revoke" }));
+    const items = screen.getAllByRole("menuitem").map((item) => item.textContent);
+    expect(items).toEqual(["View issued credentials", "Revoke"]);
+  });
+
+  it("lays out its columns as the skeleton does", async () => {
+    renderPage(vi.fn());
+    await screen.findByRole("button", { name: /Issue to wallet/ });
+    expect(screen.getByRole("table").className).toContain("table-fixed");
+    const heads = screen.getAllByRole("columnheader", { hidden: true });
+    CREDENTIAL_COLUMNS.forEach((width, index) => {
+      if (width) expect(heads[index].className).toContain(width);
+    });
   });
 });

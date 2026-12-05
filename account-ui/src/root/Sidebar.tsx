@@ -111,10 +111,14 @@ export function Sidebar({
           <div key={section.id} className={cn(index > 0 && "mt-3")}>
             {section.label &&
               (collapsed ? (
-                <div className="mx-2 mb-2 border-t" aria-hidden="true" />
+                // Exactly as tall as the label it replaces (a 16px line and mb-0.5), so the
+                // icons stay put when the sidebar collapses or expands.
+                <div className="mx-2 mb-0.5 flex h-4 items-center" aria-hidden="true">
+                  <div className="h-px w-full bg-border" />
+                </div>
               ) : (
                 <h2
-                  className="mb-0.5 px-2 text-xs font-medium text-muted-foreground"
+                  className="mb-0.5 truncate px-2 text-xs font-medium text-muted-foreground"
                   id={`nav-${section.id}`}
                 >
                   {t(section.label)}
