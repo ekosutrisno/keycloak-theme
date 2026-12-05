@@ -3,8 +3,8 @@
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.eraid</groupId>
-    <artifactId>eraid</artifactId>
+    <groupId>com.secura</groupId>
+    <artifactId>secura</artifactId>
     <version>26.3.3-RC2</version>
 
     <properties>
@@ -43,12 +43,10 @@
                         <index>true</index>
 
                         <manifestEntries>
-                            <Author>IT Architecture Team</Author>
-                            <GitHub>https://gitlab.com/erajayaswasembada/systemarchitect/eraid/eraid-keycloak-theme</GitHub>
+                            <Author>Eko Sutrisno</Author>
+                            <GitHub>https://github.com/ekosutrisno/keycloak-theme</GitHub>
                             <Version>${project.version}</Version>
                             <Build-Time>${maven.build.timestamp}</Build-Time>
-                            <Company>PT Erajaya Swasembada</Company>
-                            <Website>https://erajaya.com</Website>
                             <Description>Modern Keycloak login theme build with TailwindCSS</Description>
                             <License>MIT</License>
                             <Java-Version>${java.version}</Java-Version>

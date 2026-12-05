@@ -1,3 +1,3 @@
-# EraID Keycloak Theme
+# Secura Keycloak Theme
 
-Author: IT Architecture Team Erajaya
+Author: Eko Sutrisno

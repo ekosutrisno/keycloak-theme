@@ -1,6 +1,6 @@
-# EraID Keycloak Theme
+# Secura Keycloak Theme
 
-Author: **IT Architecture Team Erajaya**
+Author: **Eko Sutrisno**
 
 * This theme structure is based on the `keycloak.v2` theme.
 * Supported Keycloak versions: `v26+`
@@ -57,7 +57,7 @@ Customized Pages:
 * Clone this repo
 
 ```sh
-git clone https://gitlab.com/erajayaswasembada/systemarchitect/eraid/eraid-keycloak-theme.git
+git clone https://github.com/ekosutrisno/keycloak-theme.git
 ```
 
 * Copy all theme files and folders to the `themes` directory in your Keycloak installation
@@ -86,7 +86,7 @@ npm run build
 
 ## Use Theme with Docker (Docker Compose)
 
-This Docker Compose file assumes that `potluck-warzone-1.0.0.jar` is in the same directory as `docker-compose.yml`. If it is in a different folder, please adjust the paths accordingly.
+This Docker Compose file assumes that `secura-26.3.3-RC2.jar` is in the same directory as `docker-compose.yml`. If it is in a different folder, please adjust the paths accordingly.
 
 Or you can go to `docker` folder and then run `docker compose up -d`. It will run docker for you.
 
@@ -111,7 +111,7 @@ services:
     image: quay.io/keycloak/keycloak:26.0.0
     container_name: keycloak
     volumes:
-      - ./eraid-1.0.0.jar:/opt/keycloak/providers/eraid-1.0.0.jar
+      - ./secura-26.3.3-RC2.jar:/opt/keycloak/providers/secura-26.3.3-RC2.jar
     environment:
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: admin123
