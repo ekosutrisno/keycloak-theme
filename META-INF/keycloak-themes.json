@@ -1,7 +1,7 @@
 {
   "themes": [
     {
-      "name": "secura",
+      "name": "archscape",
       "types": ["admin", "account", "common", "email", "login", "welcome"]
     }
   ]

@@ -7,7 +7,7 @@ export function Spinner({ className }: { className?: string }) {
   return (
     <div role="status" className={cn("flex justify-center py-10 text-muted-foreground", className)}>
       <LoaderCircleIcon className="size-6 animate-spin" aria-hidden="true" />
-      <span className="sr-only">{t("securaLoading")}</span>
+      <span className="sr-only">{t("archscapeLoading")}</span>
     </div>
   );
 }

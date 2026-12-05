@@ -21,7 +21,7 @@ import type { Feature } from "@/environment";
  */
 
 /** Heading for leaf items that follow a group (they no longer belong to it visually). */
-export const TRAILING_SECTION_LABEL = "securaManage";
+export const TRAILING_SECTION_LABEL = "archscapeManage";
 
 export type NavSection = {
   /** Stable key for React. */

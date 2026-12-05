@@ -120,7 +120,7 @@ export function ShareTheResource({ resource, permissions, open, onClose }: Share
                     {user}
                     <button
                       type="button"
-                      aria-label={`${t("securaRemove")} ${user}`}
+                      aria-label={`${t("archscapeRemove")} ${user}`}
                       className="rounded-sm hover:text-foreground"
                       onClick={() => setUsers(users.filter((_, i) => i !== index))}
                     >

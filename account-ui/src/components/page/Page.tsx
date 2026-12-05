@@ -42,7 +42,7 @@ export function PageSkeleton({ rows = 3 }: { rows?: number }) {
       data-testid="page-skeleton"
       className="rounded-2xl border bg-muted/70 p-1"
     >
-      <span className="sr-only">{t("securaLoading")}</span>
+      <span className="sr-only">{t("archscapeLoading")}</span>
       <div className="px-3.5 py-2.5" aria-hidden="true">
         <div className="h-3 w-28 animate-pulse rounded bg-foreground/10" />
       </div>

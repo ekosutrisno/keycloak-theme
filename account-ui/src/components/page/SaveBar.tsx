@@ -33,7 +33,7 @@ export function SaveBar({ dirty, submitting, onReset }: SaveBarProps) {
         {dirty && (
           <>
             <CircleDotIcon className="size-4 text-warning" aria-hidden="true" />
-            {t("securaUnsavedChanges")}
+            {t("archscapeUnsavedChanges")}
           </>
         )}
       </p>

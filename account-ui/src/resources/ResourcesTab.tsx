@@ -140,7 +140,7 @@ export function ResourcesTab({ isShared = false }: { isShared?: boolean }) {
         }
       />
       {resources.length === 0 ? (
-        <EmptyRow message={t("securaNoResources")} />
+        <EmptyRow message={t("archscapeNoResources")} />
       ) : (
         <Table aria-label={t("resources")}>
           <TableHeader>

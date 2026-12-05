@@ -1,10 +1,10 @@
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite-plus";
 
-// Keycloak serves the theme straight from `secura/`, so `vp build` compiles the
+// Keycloak serves the theme straight from `archscape/`, so `vp build` compiles the
 // Tailwind entry into the exact file the templates load:
-//   secura/common/resources/css/tailwind.css -> secura/common/resources/css/styles.css
-const CSS_DIR = "secura/common/resources/css";
+//   archscape/common/resources/css/tailwind.css -> archscape/common/resources/css/styles.css
+const CSS_DIR = "archscape/common/resources/css";
 
 export default defineConfig({
   plugins: [tailwindcss()],
@@ -37,18 +37,18 @@ export default defineConfig({
   fmt: {
     ignorePatterns: [
       "target/**",
-      "secura/account/resources/assets/**",
-      "secura/account/resources/.vite/**",
-      "secura/common/resources/css/styles.css",
-      "secura/**/messages/**",
+      "archscape/account/resources/assets/**",
+      "archscape/account/resources/.vite/**",
+      "archscape/common/resources/css/styles.css",
+      "archscape/**/messages/**",
     ],
   },
 
   lint: {
     ignorePatterns: [
       "target/**",
-      "secura/account/resources/assets/**",
-      "secura/account/resources/.vite/**",
+      "archscape/account/resources/assets/**",
+      "archscape/account/resources/.vite/**",
     ],
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },

@@ -25,7 +25,8 @@ type SidebarProps = {
 export function Brand({ collapsed }: { collapsed?: boolean }) {
   const { environment } = useEnvironment();
   const { t } = useTranslation();
-  const logo = joinPath(environment.resourceUrl, environment.logo || "favicon.svg");
+  // Without a theme logo, the Archscape mark: drawn near-black, turned light in dark mode.
+  const logo = joinPath(environment.resourceUrl, environment.logo || "mark.svg");
   const logoUrl = environment.logoUrl || "/";
   // As in Keycloak's console, a logoUrl starting with "/" stays inside the console.
   const internal = logoUrl.startsWith("/");
@@ -34,7 +35,7 @@ export function Brand({ collapsed }: { collapsed?: boolean }) {
   const content = (
     <>
       <span className="flex size-6 shrink-0 items-center justify-center rounded-md border bg-card">
-        <img src={logo} alt="" className="size-4" />
+        <img src={logo} alt="" className={cn("size-4", !environment.logo && "dark:invert")} />
       </span>
       {!collapsed && <span className="truncate">{environment.realmDisplayName}</span>}
     </>
@@ -88,15 +89,15 @@ export function Sidebar({
             "flex h-8 w-full items-center gap-2 rounded-md border bg-card text-sm text-muted-foreground shadow-card transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
             collapsed ? "justify-center px-0" : "px-2.5",
           )}
-          aria-label={t("securaQuickSearch")}
+          aria-label={t("archscapeQuickSearch")}
           aria-keyshortcuts="Meta+K Control+K"
-          title={collapsed ? t("securaQuickSearch") : undefined}
+          title={collapsed ? t("archscapeQuickSearch") : undefined}
           data-testid="quick-search"
         >
           <SearchIcon className="size-4 shrink-0" aria-hidden="true" />
           {!collapsed && (
             <>
-              <span className="truncate">{t("securaQuickSearchPlaceholder")}</span>
+              <span className="truncate">{t("archscapeQuickSearchPlaceholder")}</span>
               <kbd className="ms-auto rounded border pointer-coarse:hidden bg-muted px-1.5 font-sans text-[0.6875rem] font-medium">
                 {modifier}K
               </kbd>
@@ -105,7 +106,7 @@ export function Sidebar({
         </button>
       </div>
 
-      <nav aria-label={t("securaNavigation")} className="flex-1 overflow-y-auto px-2.5 pb-3">
+      <nav aria-label={t("archscapeNavigation")} className="flex-1 overflow-y-auto px-2.5 pb-3">
         {sections.map((section, index) => (
           <div key={section.id} className={cn(index > 0 && "mt-3")}>
             {section.label &&
@@ -172,9 +173,9 @@ export function Sidebar({
             type="button"
             onClick={onToggleCollapsed}
             className="flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-sidebar-accent hover:text-sidebar-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
-            aria-label={collapsed ? t("securaExpandSidebar") : t("securaCollapseSidebar")}
+            aria-label={collapsed ? t("archscapeExpandSidebar") : t("archscapeCollapseSidebar")}
             aria-expanded={!collapsed}
-            title={collapsed ? t("securaExpandSidebar") : t("securaCollapseSidebar")}
+            title={collapsed ? t("archscapeExpandSidebar") : t("archscapeCollapseSidebar")}
             data-testid="sidebar-toggle"
           >
             {collapsed ? (

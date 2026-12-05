@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/select";
 import type { UserFormFields } from "./utils";
 
-const DEFAULT = "__secura_default__";
+const DEFAULT = "__archscape_default__";
 
 const displayName = (locale: string) => {
   try {

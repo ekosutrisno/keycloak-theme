@@ -1,10 +1,10 @@
 // @vitest-environment node
 //
-// Secura's message files, checked against the Keycloak messages they sit on top of.
+// Archscape's message files, checked against the Keycloak messages they sit on top of.
 //
 // The account console reads its messages raw, through i18next: placeholders are {{name}}, and an
-// apostrophe is a plain '. Keycloak resolves each key from Secura, then keycloak.v3, then base,
-// and base (the old console) still writes MessageFormat ({0}, ''), so a key Secura and v3 both
+// apostrophe is a plain '. Keycloak resolves each key from Archscape, then keycloak.v3, then base,
+// and base (the old console) still writes MessageFormat ({0}, ''), so a key Archscape and v3 both
 // leave out can show "{0} recovery codes used". These tests rebuild that chain the way the server
 // does, from the Keycloak jars next to the theme, and check what the console would show.
 import { execFileSync } from "node:child_process";
@@ -15,7 +15,7 @@ import { afterAll, describe, expect, it } from "vite-plus/test";
 import { parseProperties as parse } from "./properties.js";
 
 const ROOT = join(import.meta.dirname, "..");
-const MESSAGES = join(ROOT, "secura/account/messages");
+const MESSAGES = join(ROOT, "archscape/account/messages");
 const SOURCE = join(ROOT, "account-ui/src");
 const JARS = join(ROOT, "../lib/lib/main");
 const V3_JAR = join(JARS, "org.keycloak.keycloak-account-ui-26.8.2.jar");
@@ -23,7 +23,7 @@ const BASE_JAR = join(JARS, "org.keycloak.keycloak-themes-26.8.2.jar");
 const haveJars = existsSync(V3_JAR) && existsSync(BASE_JAR);
 
 // Each jar is unpacked once (its message files only), rather than once per file read.
-const unpacked = haveJars ? mkdtempSync(join(tmpdir(), "secura-messages-")) : "";
+const unpacked = haveJars ? mkdtempSync(join(tmpdir(), "archscape-messages-")) : "";
 if (haveJars) {
   for (const jar of [BASE_JAR, V3_JAR]) {
     execFileSync("unzip", ["-qo", jar, "theme/*/messages/*", "-d", unpacked]);
@@ -38,7 +38,7 @@ function fromJar(path) {
   return existsSync(file) ? parse(readFileSync(file, "utf8")) : {};
 }
 
-/** What the server sends for one message file: base, then keycloak.v3, then Secura. */
+/** What the server sends for one message file: base, then keycloak.v3, then Archscape. */
 function effective(file) {
   return {
     ...fromJar(`theme/base/account/messages/${file}`),
@@ -53,7 +53,7 @@ const OLD_STYLE = /(?<![{$])\{\d+\}(?!\})|''/;
 
 /** Messages the console can show: its own, its toasts, and the server's profile/credential errors. */
 const REACHABLE =
-  /^(secura|error-|missing|invalidEmail|invalidUser|readOnly|updateReadOnly|credential|issuedCredential|accountUpdated|federatedIdentity|identityProviderNotFound|notSetUp|removeCred|stopUsingCred|signedOutSession|recovery-codes)/;
+  /^(archscape|error-|missing|invalidEmail|invalidUser|readOnly|updateReadOnly|credential|issuedCredential|accountUpdated|federatedIdentity|identityProviderNotFound|notSetUp|removeCred|stopUsingCred|signedOutSession|recovery-codes)/;
 
 /** Every t("key", { ... }) and <Trans i18nKey="key" values={{ ... }}> in the console, with its params. */
 function paramsByKey() {
@@ -113,13 +113,13 @@ describe.skipIf(!haveJars)("account console messages, as the server resolves the
 
 // Login and email pages read Keycloak's base messages, which follow each Keycloak release (26.8
 // dropped the "{0}" from webauthn-error-registration, for example). A full copy here goes stale and
-// shows unfilled placeholders, old wording or worse, so Secura keeps only its own keys and the few
-// overrides below. Chinese is the exception: Keycloak ships zh_Hans/zh_Hant, Secura zh_CN/zh_TW, so
+// shows unfilled placeholders, old wording or worse, so Archscape keeps only its own keys and the few
+// overrides below. Chinese is the exception: Keycloak ships zh_Hans/zh_Hant, Archscape zh_CN/zh_TW, so
 // those files mirror Keycloak's current text instead of being trimmed.
 const OVERRIDES = {
   // The buttons draw their own arrow, so the labels drop Keycloak's « and ».
   all: ["backToLogin", "backToApplication", "proceedWithAction"],
-  // Secura's own English wording.
+  // Archscape's own English wording.
   en: ["termsText", "emailUpdateConfirmationBodyHtml"],
 };
 const CHINESE = {
@@ -129,9 +129,9 @@ const CHINESE = {
 
 describe.skipIf(!haveJars)("login and email messages stay in step with Keycloak", () => {
   for (const kind of ["login", "email"]) {
-    const dir = join(ROOT, `secura/${kind}/messages`);
+    const dir = join(ROOT, `archscape/${kind}/messages`);
     for (const file of readdirSync(dir).filter((f) => f.endsWith(".properties"))) {
-      it(`${kind}/${file} only overrides what Secura means to change`, () => {
+      it(`${kind}/${file} only overrides what Archscape means to change`, () => {
         const base = fromJar(`theme/base/${kind}/messages/${CHINESE[file] ?? file}`);
         const own = parse(readFileSync(join(dir, file), "utf8"));
         const allowed = new Set([
@@ -147,9 +147,9 @@ describe.skipIf(!haveJars)("login and email messages stay in step with Keycloak"
     }
   }
 
-  it("keeps Secura's English labels without Keycloak's arrows", () => {
+  it("keeps Archscape's English labels without Keycloak's arrows", () => {
     const own = parse(
-      readFileSync(join(ROOT, "secura/login/messages/messages_en.properties"), "utf8"),
+      readFileSync(join(ROOT, "archscape/login/messages/messages_en.properties"), "utf8"),
     );
     expect(own.backToLogin).toBe("Back to Login");
   });

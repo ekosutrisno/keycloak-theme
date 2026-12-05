@@ -4,8 +4,8 @@
  * "Recents"). Every read tolerates blocked storage and bad data.
  */
 
-export const SIDEBAR_KEY = "secura.sidebarCollapsed";
-export const RECENTS_KEY = "secura.recentPages";
+export const SIDEBAR_KEY = "archscape.sidebarCollapsed";
+export const RECENTS_KEY = "archscape.recentPages";
 export const MAX_RECENTS = 5;
 
 type Storage = Pick<globalThis.Storage, "getItem" | "setItem">;

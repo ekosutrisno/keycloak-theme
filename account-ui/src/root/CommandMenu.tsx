@@ -39,13 +39,13 @@ export function CommandMenu({ open, onOpenChange, pages, recents }: CommandMenuP
   const groups = useMemo<Group[]>(() => {
     if (query.trim()) {
       const found = searchPages(pages, query, (key) => t(key));
-      return found.length ? [{ id: "results", heading: t("securaPages"), pages: found }] : [];
+      return found.length ? [{ id: "results", heading: t("archscapePages"), pages: found }] : [];
     }
     const recent = recents.flatMap((path) => findPage(pages, path) ?? []);
     const rest = pages.filter((page) => !recent.includes(page));
     return [
-      ...(recent.length ? [{ id: "recent", heading: t("securaRecent"), pages: recent }] : []),
-      ...(rest.length ? [{ id: "all", heading: t("securaPages"), pages: rest }] : []),
+      ...(recent.length ? [{ id: "recent", heading: t("archscapeRecent"), pages: recent }] : []),
+      ...(rest.length ? [{ id: "all", heading: t("archscapePages"), pages: rest }] : []),
     ];
   }, [pages, recents, query, t]);
 
@@ -96,7 +96,7 @@ export function CommandMenu({ open, onOpenChange, pages, recents }: CommandMenuP
           data-testid="command-menu"
         >
           <DialogPrimitive.Title className="sr-only">
-            {t("securaQuickSearch")}
+            {t("archscapeQuickSearch")}
           </DialogPrimitive.Title>
           <div className="flex items-center gap-2 border-b px-4">
             <SearchIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -108,14 +108,14 @@ export function CommandMenu({ open, onOpenChange, pages, recents }: CommandMenuP
                 setActive(0);
               }}
               onKeyDown={onKeyDown}
-              placeholder={t("securaQuickSearchPlaceholder")}
+              placeholder={t("archscapeQuickSearchPlaceholder")}
               className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
               role="combobox"
               aria-expanded="true"
               aria-controls={listId}
               aria-autocomplete="list"
               aria-activedescendant={flat.length ? optionId(activeIndex) : undefined}
-              aria-label={t("securaQuickSearch")}
+              aria-label={t("archscapeQuickSearch")}
               data-testid="command-input"
             />
             <kbd className="rounded border bg-muted px-1.5 py-0.5 text-[0.6875rem] font-medium text-muted-foreground">
@@ -126,7 +126,7 @@ export function CommandMenu({ open, onOpenChange, pages, recents }: CommandMenuP
           <div ref={listRef} id={listId} role="listbox" className="flex-1 overflow-y-auto p-2">
             {flat.length === 0 && (
               <p className="px-3 py-10 text-center text-sm text-muted-foreground" role="status">
-                {t("securaNoResults", { query })}
+                {t("archscapeNoResults", { query })}
               </p>
             )}
             {groups.map((group) => (

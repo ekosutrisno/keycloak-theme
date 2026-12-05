@@ -7,7 +7,7 @@ app, and PatternFly is gone from both the login and the account theme.
 
 ### Account console
 
-- **Source in `account-ui/`, built into `secura/account/resources/`** with
+- **Source in `account-ui/`, built into `archscape/account/resources/`** with
   `vp build account-ui`. Keycloak finds the bundle through
   `.vite/manifest.json`, as it does for its own console.
 - **Same structure as Keycloak 26.8.2's console (`keycloak.v3`):**
@@ -33,9 +33,9 @@ app, and PatternFly is gone from both the login and the account theme.
 - **RTL:** `dir` follows the language, and the layout uses logical properties.
 - **`index.ftl`:** passes the same environment as `keycloak.v3`. Variables added
   after 26.3 have fallbacks, so it also runs on older 26.x.
-- **New message keys** (`securaDarkMode`, `securaLoading`, `securaNavigation`,
-  `securaOpenNavigation`, `securaPreviousPage`, `securaNextPage`,
-  `securaClearSearch`, `securaRemove`, `securaNoResources`), translated in all 30
+- **New message keys** (`archscapeDarkMode`, `archscapeLoading`, `archscapeNavigation`,
+  `archscapeOpenNavigation`, `archscapePreviousPage`, `archscapeNextPage`,
+  `archscapeClearSearch`, `archscapeRemove`, `archscapeNoResources`), translated in all 30
   account languages. Keycloak 26.8.2 ships no strings for the verifiable
   credentials page, so English ones were added to `messages_en`.
 - **Removed:** the prebuilt PatternFly bundle, its fonts and `css/account.css`.
@@ -52,16 +52,16 @@ app, and PatternFly is gone from both the login and the account theme.
 ### Shared design tokens
 
 - The colour, radius and font tokens moved from `tailwind.css` to
-  `secura/common/resources/css/theme.css`. Both the login CSS and the account
+  `archscape/common/resources/css/theme.css`. Both the login CSS and the account
   console import it, so the two themes can't drift apart.
 - Added shadcn's variable names (`--primary`, `--primary-foreground`,
   `--secondary`, `--popover`, …) on top of the existing tokens. `--primary` is
-  Secura's brand blue.
+  Archscape's brand blue.
 
 ### Login theme
 
 - **No PatternFly left:**
-  - The password show/hide button uses Secura's own `passwordVisibility.js` and
+  - The password show/hide button uses Archscape's own `passwordVisibility.js` and
     two Lucide icons, instead of Keycloak's script and PatternFly icon classes.
     Its label says what the next click does ("Show password" / "Hide password").
   - The required-field markers in `login-config-totp.ftl` use theme classes.
@@ -76,7 +76,7 @@ app, and PatternFly is gone from both the login and the account theme.
   - The bundle's manifest entry, the `content.json` navigation and the
     `index.ftl` environment and fallbacks.
   - No PatternFly in the login or account theme.
-  - The Secura message keys in every account language.
+  - The Archscape message keys in every account language.
 
 ### Verified
 
@@ -99,7 +99,7 @@ app, and PatternFly is gone from both the login and the account theme.
   components are Radix-based (keyboard and ARIA built in), but this wasn't checked
   page by page.
 - **Custom `content.json` modules:** Keycloak's console can load a page from a
-  custom JS module through the vendored React import map. Secura bundles React
+  custom JS module through the vendored React import map. Archscape bundles React
   and has no import map, so a custom module only works if it brings its own
   React.
 - **Verifiable credentials strings:** English only, because Keycloak doesn't ship
@@ -111,7 +111,7 @@ app, and PatternFly is gone from both the login and the account theme.
 
 ## Unreleased — visual refresh
 
-A layout and styling refresh of the Secura login and account themes in a shadcn/ui
+A layout and styling refresh of the Archscape login and account themes in a shadcn/ui
 style, with Cloudflare dashboard restraint. Flows, form field names and ids, and
 Keycloak attributes are unchanged. Every user-facing string still comes from
 Keycloak's message bundles.
@@ -121,13 +121,13 @@ Before/after screenshots are kept locally in `docs/screenshots/` (git-ignored).
 ### Design tokens
 
 - All colours, radii and the font are CSS variables in
-  `secura/common/resources/css/tailwind.css`, with a light set (`:root`) and a dark
+  `archscape/common/resources/css/tailwind.css`, with a light set (`:root`) and a dark
   set (`.dark`).
   - Neutrals, radius scale and card come from shadcn/ui's neutral theme
     ([ui.shadcn.com/docs/theming](https://ui.shadcn.com/docs/theming)).
   - The page canvas and status colours come from Cloudflare Kumo
     ([kumo-ui.com/colors](https://kumo-ui.com/colors)).
-  - The accent is Secura's existing blue (`#2270ee`).
+  - The accent is Archscape's existing blue (`#2270ee`).
 - The Tailwind palette the templates already use (`brand-*`, `gray-*`, `red-*`)
   now points at these tokens, so existing utility classes follow light and dark
   mode without template rewrites.
@@ -159,12 +159,12 @@ Before/after screenshots are kept locally in `docs/screenshots/` (git-ignored).
 - **Light/dark toggle:** follows the OS until the user picks a mode. The choice is
   saved in `localStorage` under `theme`, the same key and values the account
   console uses, so the two stay in sync. It's a toggle button
-  (`aria-pressed`) labelled by the new message key `securaDarkMode`, translated in
+  (`aria-pressed`) labelled by the new message key `archscapeDarkMode`, translated in
   all 31 of the theme's login message files. It's hidden when a realm turns dark
   mode off.
 - **Destructive confirmations:** "Delete account" and "Delete credential" now use
   a red confirm button.
-- **Keycloak base templates Secura doesn't override** (for example the logout
+- **Keycloak base templates Archscape doesn't override** (for example the logout
   confirmation) are styled through the `kcButton*` properties in
   `login/theme.properties`.
 - **Fixes:**
@@ -197,14 +197,14 @@ Before/after screenshots are kept locally in `docs/screenshots/` (git-ignored).
 
 ### Keycloak 26+ compatibility
 
-| Change                                                                                   | Keycloak release | What Secura does now                                                                                                                                              |
+| Change                                                                                   | Keycloak release | What Archscape does now                                                                                                                                           |
 | ---------------------------------------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Dark mode, with a `darkMode` switch per theme or realm                                   | 26.1             | `darkMode=true` in `login/theme.properties`. The template emits `color-scheme` and toggles `.dark` from `prefers-color-scheme` only when `darkMode` is on.        |
 | `locale` user-profile attribute appears in forms                                         | 26.x             | Rendered as a hidden field that follows the language picker, as in Keycloak's own `user-profile-commons.ftl`. It used to show up as a text box labelled "locale". |
 | OTP inputs use `inputmode=numeric` and `autocomplete=one-time-code`                      | 26.4             | Applied to `login-otp.ftl` and `login-config-totp.ftl`.                                                                                                           |
 | RTL support in the Account UI                                                            | 26.6             | `dir` on `<html>` in both themes. `localeDir` is used when Keycloak provides it, with a fallback for older 26.x.                                                  |
-| Redesigned identity-provider buttons; themes overriding `social-providers.ftl` may break | 26.8.0           | Secura's override is self-contained. Checked on 26.8.2.                                                                                                           |
-| Message keys no longer render HTML in the login theme                                    | 26.5             | No change needed; Secura's strings are plain text.                                                                                                                |
+| Redesigned identity-provider buttons; themes overriding `social-providers.ftl` may break | 26.8.0           | Archscape's override is self-contained. Checked on 26.8.2.                                                                                                        |
+| Message keys no longer render HTML in the login theme                                    | 26.5             | No change needed; Archscape's strings are plain text.                                                                                                             |
 
 Sources:
 

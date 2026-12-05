@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
-const MODULE = "../secura/login/resources/js/authChecker.js";
+const MODULE = "../archscape/login/resources/js/authChecker.js";
 
 function clearCookies() {
   for (const cookie of document.cookie.split(";")) {

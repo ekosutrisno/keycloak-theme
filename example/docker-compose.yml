@@ -6,7 +6,7 @@ services:
     container_name: keycloak
     volumes:
       - ./keycloak.conf:/opt/keycloak/conf/keycloak.conf
-      - ./secura-26.3.3-RC2.jar:/opt/keycloak/providers/secura-26.3.3-RC2.jar
+      - ./archscape-26.3.3-RC2.jar:/opt/keycloak/providers/archscape-26.3.3-RC2.jar
     environment:
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: admin123

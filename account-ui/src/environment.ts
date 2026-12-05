@@ -1,4 +1,4 @@
-/** Feature switches Keycloak passes to the console (see secura/account/index.ftl). */
+/** Feature switches Keycloak passes to the console (see archscape/account/index.ftl). */
 export type Feature = {
   isRegistrationEmailAsUsername: boolean;
   isEditUserNameAllowed: boolean;
@@ -65,7 +65,7 @@ export function readEnvironment(doc: Document = document): AccountEnvironment {
     ...parsed,
     // The realm display name is an attribute so FreeMarker's HTML escaping stays valid.
     realmDisplayName:
-      doc.querySelector<HTMLMetaElement>('meta[name="secura-realm"]')?.content || parsed.realm,
+      doc.querySelector<HTMLMetaElement>('meta[name="archscape-realm"]')?.content || parsed.realm,
     features: { ...DEFAULT_FEATURES, ...parsed.features },
   } as AccountEnvironment;
 }

@@ -27,7 +27,7 @@ const i18n = createInstance({
       translation: {
         issueToWallet: "Issue to wallet",
         credentialIssuanceError: "Failed to request credential issuance",
-        securaLoading: "Loading",
+        archscapeLoading: "Loading",
       },
     },
   },

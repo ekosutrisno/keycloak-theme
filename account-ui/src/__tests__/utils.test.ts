@@ -105,7 +105,7 @@ describe("routing and sign-in", () => {
 
 describe("environment", () => {
   it("reads index.ftl's JSON and fills in features older Keycloak versions don't send", () => {
-    document.head.innerHTML = '<meta name="secura-realm" content="Demo &amp; Co">';
+    document.head.innerHTML = '<meta name="archscape-realm" content="Demo &amp; Co">';
     document.body.innerHTML = `<script id="environment" type="application/json">${JSON.stringify({
       realm: "demo",
       baseUrl: "http://kc/realms/demo/account/",

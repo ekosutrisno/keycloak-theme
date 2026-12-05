@@ -1,4 +1,4 @@
-# Secura Keycloak Theme
+# Archscape Keycloak Theme
 
 Author: **Eko Sutrisno**
 
@@ -31,7 +31,7 @@ Enable some Authentcation feature (optional)
 
 This theme focuses on customizing the Standard Login Theme page with full `responsive` support.
 
-CSS Framework: **TailwindCSS v4** (config lives in `secura/common/resources/css/tailwind.css` via `@theme`; there is no `tailwind.config.js`)
+CSS Framework: **TailwindCSS v4** (config lives in `archscape/common/resources/css/tailwind.css` via `@theme`; there is no `tailwind.config.js`)
 
 Customized Pages:
 
@@ -85,21 +85,21 @@ npm run dev:account
 
 The account console is a React + Tailwind + [shadcn/ui](https://ui.shadcn.com) app with the same pages,
 routes and environment as Keycloak's own console (`keycloak.v3`), and no PatternFly. Keycloak loads it
-through the Vite manifest in `secura/account/resources/.vite/manifest.json`.
+through the Vite manifest in `archscape/account/resources/.vite/manifest.json`.
 
 ### Project layout
 
-| Path                                       | What it is                                                                           |
-| ------------------------------------------ | ------------------------------------------------------------------------------------ |
-| `secura/`                                  | The theme Keycloak loads (`login`, `account`, `admin`, `email`, `welcome`, `common`) |
-| `secura/common/resources/css/theme.css`    | Design tokens (shadcn variable names, light and dark), shared by login and account   |
-| `secura/common/resources/css/tailwind.css` | Tailwind source for the login pages: alert styles, components, safelist              |
-| `secura/common/resources/css/styles.css`   | Built CSS, written by `vp build` — don't edit by hand                                |
-| `secura/login/resources/js/`               | Theme scripts used by the login pages                                                |
-| `account-ui/`                              | Account console source (React, shadcn/ui components in `src/components/ui`)          |
-| `secura/account/resources/`                | Built account console, written by `vp build account-ui` — don't edit by hand         |
-| `tests/`                                   | Vitest tests (jsdom) for the scripts and the theme structure                         |
-| `vite.config.ts`                           | Vite+ config: build, test, lint and format settings                                  |
+| Path                                          | What it is                                                                           |
+| --------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `archscape/`                                  | The theme Keycloak loads (`login`, `account`, `admin`, `email`, `welcome`, `common`) |
+| `archscape/common/resources/css/theme.css`    | Design tokens (shadcn variable names, light and dark), shared by login and account   |
+| `archscape/common/resources/css/tailwind.css` | Tailwind source for the login pages: alert styles, components, safelist              |
+| `archscape/common/resources/css/styles.css`   | Built CSS, written by `vp build` — don't edit by hand                                |
+| `archscape/login/resources/js/`               | Theme scripts used by the login pages                                                |
+| `account-ui/`                                 | Account console source (React, shadcn/ui components in `src/components/ui`)          |
+| `archscape/account/resources/`                | Built account console, written by `vp build account-ui` — don't edit by hand         |
+| `tests/`                                      | Vitest tests (jsdom) for the scripts and the theme structure                         |
+| `vite.config.ts`                              | Vite+ config: build, test, lint and format settings                                  |
 
 ### Scripts
 
@@ -135,17 +135,17 @@ through the Vite manifest in `secura/account/resources/.vite/manifest.json`.
 ### Layout
 
 Both the login pages and the account console follow the layout of Cloudflare's current dashboard,
-with Secura's own branding: a flat neutral canvas, a slim top bar, hairline-bordered cards and 8px radii.
+with Archscape's own branding: a flat neutral canvas, a slim top bar, hairline-bordered cards and 8px radii.
 
 - Login: brand and display controls in the top bar, a large heading above a compact card, secondary
   links under the card, and a footer row. Every `<select>` is drawn as a shadcn-style Select by
   `login/resources/js/select.js` (the hidden native select still submits; add `data-native` to opt out). Optional footer links go in `login/theme.properties`:
-  `footerLinks=securaPrivacy|https://example.com/privacy,securaTerms|https://example.com/terms`.
+  `footerLinks=archscapePrivacy|https://example.com/privacy,archscapeTerms|https://example.com/terms`.
 - Profile forms (register, update profile, IdP review, update email): group headings sit under a
-  divider. A form with many fields (`securaProfileTwoColumnsFrom=7` in `login/theme.properties`)
+  divider. A form with many fields (`archscapeProfileTwoColumnsFrom=7` in `login/theme.properties`)
   gets a wider card and two columns once there is room; on narrow screens it stays one column.
   Text areas, multi-selects, radio/checkbox lists and multi-value fields take the full row, as does
-  any attribute annotated `securaFieldWidth: full` in the realm's user profile.
+  any attribute annotated `archscapeFieldWidth: full` in the realm's user profile.
 - Account console: a sidebar with icon links grouped under section headings (collapsible to icons,
   remembered per browser), a quick search (`⌘K` / `Ctrl+K` / `/`) that lists recent pages first, and
   a top bar with the page's breadcrumb, theme toggle and account menu. The shell is centred and
@@ -170,12 +170,12 @@ The two kinds of message files use different syntax, because they are read diffe
   `{0}` after it is never filled in.
 - `account/` is read raw by the account console (i18next): placeholders are `{{name}}` or `{{0}}`,
   and an apostrophe is a plain `'`. The account theme inherits Keycloak's `keycloak.v3` messages, so
-  its files only hold Secura's own strings and the few overrides it needs.
+  its files only hold Archscape's own strings and the few overrides it needs.
 
-All three themes inherit Keycloak's messages, which change with each release, so Secura's files
+All three themes inherit Keycloak's messages, which change with each release, so Archscape's files
 hold only its own keys and deliberate overrides: a full copy goes stale (Keycloak 26.8 dropped the
 `{0}` from `webauthn-error-registration`, so an old copy showed a literal "{0}"). Chinese is the
-exception: Keycloak ships `zh_Hans`/`zh_Hant`, Secura `zh_CN`/`zh_TW`, so those mirror Keycloak's text.
+exception: Keycloak ships `zh_Hans`/`zh_Hant`, Archscape `zh_CN`/`zh_TW`, so those mirror Keycloak's text.
 
 `tests/messages.test.js` checks this against the Keycloak jars in `../lib`: what the server sends
 for each account language against the parameters the console passes, and that the login and email
@@ -184,11 +184,11 @@ files override nothing beyond the listed exceptions. It is skipped when the jars
 ## Build JAR
 
 - Ensure that Java (`java -version`) and Maven (`mvn -version`) are installed on your machine.
-- Run `npm run package`. Maven packages `secura/` straight into `target/secura-<version>.jar` (no manual copy).
+- Run `npm run package`. Maven packages `archscape/` straight into `target/archscape-<version>.jar` (no manual copy).
 
 ## Use Theme with Docker (Docker Compose)
 
-This Docker Compose file assumes that `secura-26.3.3-RC2.jar` is in the same directory as `docker-compose.yml`. If it is in a different folder, please adjust the paths accordingly.
+This Docker Compose file assumes that `archscape-26.3.3-RC2.jar` is in the same directory as `docker-compose.yml`. If it is in a different folder, please adjust the paths accordingly.
 
 Or you can go to `docker` folder and then run `docker compose up -d`. It will run docker for you.
 
@@ -213,7 +213,7 @@ services:
     image: quay.io/keycloak/keycloak:26.0.0
     container_name: keycloak
     volumes:
-      - ./secura-26.3.3-RC2.jar:/opt/keycloak/providers/secura-26.3.3-RC2.jar
+      - ./archscape-26.3.3-RC2.jar:/opt/keycloak/providers/archscape-26.3.3-RC2.jar
     environment:
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: admin123

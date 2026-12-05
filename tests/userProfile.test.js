@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 async function load() {
   vi.resetModules();
-  return import("../secura/login/resources/js/userProfile.js");
+  return import("../archscape/login/resources/js/userProfile.js");
 }
 
 // MutationObserver callbacks run as microtasks.

@@ -117,7 +117,7 @@ function Layout({ items }: { items: MenuItem[] }) {
       </aside>
       <Sheet open={navOpen} onOpenChange={setNavOpen}>
         <SheetContent className="w-64 bg-sidebar p-0" aria-describedby={undefined}>
-          <SheetTitle className="sr-only">{t("securaNavigation")}</SheetTitle>
+          <SheetTitle className="sr-only">{t("archscapeNavigation")}</SheetTitle>
           <Sidebar items={items} onOpenSearch={openSearch} onNavigate={() => setNavOpen(false)} />
         </SheetContent>
       </Sheet>

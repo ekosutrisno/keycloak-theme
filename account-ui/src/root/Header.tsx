@@ -54,9 +54,9 @@ function ThemeToggle() {
       variant="ghost"
       size="icon-sm"
       className="text-muted-foreground"
-      aria-label={t("securaDarkMode")}
+      aria-label={t("archscapeDarkMode")}
       aria-pressed={dark}
-      title={t("securaDarkMode")}
+      title={t("archscapeDarkMode")}
       onClick={() => setTheme(dark ? "light" : "dark")}
       data-testid="theme-toggle"
     >
@@ -77,7 +77,7 @@ function UserMenu() {
         <Button
           variant="ghost"
           className="h-8 gap-2 rounded-full ps-1 pe-1 md:pe-2.5"
-          aria-label={t("securaAccountMenu")}
+          aria-label={t("archscapeAccountMenu")}
           data-testid="options-toggle"
         >
           <Avatar className="size-6">
@@ -140,14 +140,14 @@ export function Header({ onOpenNav, onOpenSearch, trail }: HeaderProps) {
         variant="ghost"
         size="icon-sm"
         className="lg:hidden"
-        aria-label={t("securaOpenNavigation")}
+        aria-label={t("archscapeOpenNavigation")}
         onClick={onOpenNav}
       >
         <MenuIcon aria-hidden="true" />
       </Button>
 
       {trail.length > 0 && (
-        <nav aria-label={t("securaBreadcrumb")} className="min-w-0">
+        <nav aria-label={t("archscapeBreadcrumb")} className="min-w-0">
           <ol className="flex min-w-0 items-center gap-1.5 text-sm">
             {trail.map((key, index) => {
               const last = index === trail.length - 1;
@@ -181,7 +181,7 @@ export function Header({ onOpenNav, onOpenSearch, trail }: HeaderProps) {
           variant="ghost"
           size="icon-sm"
           className="text-muted-foreground lg:hidden"
-          aria-label={t("securaQuickSearch")}
+          aria-label={t("archscapeQuickSearch")}
           onClick={onOpenSearch}
         >
           <SearchIcon aria-hidden="true" />

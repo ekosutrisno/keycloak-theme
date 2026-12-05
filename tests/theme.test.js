@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
-// theme.js is a classic script: importing it runs it and sets window.SecuraTheme.
-// __SECURA_THEME_MANUAL__ stops the automatic init so each test can call init() itself.
+// theme.js is a classic script: importing it runs it and sets window.ArchscapeTheme.
+// __ARCHSCAPE_THEME_MANUAL__ stops the automatic init so each test can call init() itself.
 async function load({ auto = false } = {}) {
   vi.resetModules();
-  window.__SECURA_THEME_MANUAL__ = !auto;
-  await import("../secura/login/resources/js/theme.js?" + Math.random());
-  return window.SecuraTheme;
+  window.__ARCHSCAPE_THEME_MANUAL__ = !auto;
+  await import("../archscape/login/resources/js/theme.js?" + Math.random());
+  return window.ArchscapeTheme;
 }
 
 function mockMatchMedia(matches) {
@@ -55,8 +55,8 @@ beforeEach(() => {
 
 afterEach(() => {
   delete window.matchMedia;
-  delete window.SecuraTheme;
-  delete window.__SECURA_THEME_MANUAL__;
+  delete window.ArchscapeTheme;
+  delete window.__ARCHSCAPE_THEME_MANUAL__;
 });
 
 describe("pure helpers", () => {

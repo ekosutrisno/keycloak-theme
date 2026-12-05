@@ -33,8 +33,8 @@ const i18n = createInstance({
   resources: {
     en: {
       translation: {
-        securaLoading: "Loading",
-        securaUnsavedChanges: "You have unsaved changes",
+        archscapeLoading: "Loading",
+        archscapeUnsavedChanges: "You have unsaved changes",
         save: "Save",
         cancel: "Cancel",
       },

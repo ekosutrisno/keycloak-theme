@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 async function load(html) {
   document.body.innerHTML = html;
   vi.resetModules();
-  await import("../secura/login/resources/js/kcMultivalued.js");
+  await import("../archscape/login/resources/js/kcMultivalued.js");
 }
 
 const inputs = () => Array.from(document.querySelectorAll("[data-kcMultivalued]"));

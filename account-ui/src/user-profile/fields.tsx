@@ -51,7 +51,7 @@ export type UserProfileFieldProps = Omit<UserProfileGroupProps, "asFieldset"> & 
 };
 
 /** Radix Select can't use "" as a value; this stands in for "no value". */
-const EMPTY = "__secura_empty__";
+const EMPTY = "__archscape_empty__";
 
 const htmlType = (inputType: InputType) =>
   inputType.startsWith("html5-") ? inputType.slice("html5-".length) : "text";
@@ -316,7 +316,7 @@ function MultiLineInput({
           <Button
             variant="ghost"
             size="icon"
-            aria-label={t("securaRemove")}
+            aria-label={t("archscapeRemove")}
             data-testid={`remove${index}`}
             disabled={fields.length === 1 || attribute.readOnly}
             onClick={() => update([...fields.slice(0, index), ...fields.slice(index + 1)])}

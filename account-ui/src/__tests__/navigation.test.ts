@@ -42,7 +42,7 @@ const labels: Record<string, string> = {
   groups: "Groups",
   organizations: "Organizations",
   resources: "Resources",
-  securaManage: "Manage",
+  archscapeManage: "Manage",
   café: "Café",
 };
 const translate = (key: string) => labels[key] ?? key;

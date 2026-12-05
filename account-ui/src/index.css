@@ -1,7 +1,7 @@
 @import "tailwindcss" source(".");
 @import "tw-animate-css";
 /* The same design tokens as the login theme (light and dark, shadcn variable names). */
-@import "../../secura/common/resources/css/theme.css";
+@import "../../archscape/common/resources/css/theme.css";
 
 /* The console adds `.dark` to <html>, as the login pages do, from the shared `theme` setting. */
 @custom-variant dark (&:where(.dark, .dark *));

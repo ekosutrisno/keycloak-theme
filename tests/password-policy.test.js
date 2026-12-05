@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { validatePassword } from "../secura/login/resources/js/password-policy.js";
+import { validatePassword } from "../archscape/login/resources/js/password-policy.js";
 
 const policy = (name, value) => ({
   name,

@@ -53,7 +53,7 @@ export function ListToolbar({
         {search && (
           <button
             type="button"
-            aria-label={t("securaClearSearch")}
+            aria-label={t("archscapeClearSearch")}
             className="absolute end-2 top-1/2 -translate-y-1/2 rounded-sm text-muted-foreground hover:text-foreground"
             onClick={() => {
               setSearch("");
@@ -71,7 +71,7 @@ export function ListToolbar({
         <Button
           variant="ghost"
           size="icon-sm"
-          aria-label={t("securaPreviousPage")}
+          aria-label={t("archscapePreviousPage")}
           disabled={!hasPrevious}
           onClick={onPrevious}
         >
@@ -80,7 +80,7 @@ export function ListToolbar({
         <Button
           variant="ghost"
           size="icon-sm"
-          aria-label={t("securaNextPage")}
+          aria-label={t("archscapeNextPage")}
           disabled={!hasNext}
           onClick={onNext}
         >

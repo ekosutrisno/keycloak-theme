@@ -5,7 +5,7 @@ import { describe, expect, it } from "vite-plus/test";
 import { parseProperties } from "./properties.js";
 
 const ROOT = join(import.meta.dirname, "..");
-const THEME = join(ROOT, "secura");
+const THEME = join(ROOT, "archscape");
 const read = (path) => readFileSync(path, "utf8");
 
 function walk(dir) {
@@ -23,9 +23,9 @@ const theme = descriptor.themes[0];
 const templates = walk(THEME).filter((path) => path.endsWith(".ftl"));
 
 describe("theme descriptor", () => {
-  it("declares the secura theme", () => {
+  it("declares the archscape theme", () => {
     expect(descriptor.themes).toHaveLength(1);
-    expect(theme.name).toBe("secura");
+    expect(theme.name).toBe("archscape");
   });
 
   it.each(theme.types)("has a folder for the %s theme type", (type) => {
@@ -128,7 +128,7 @@ describe("styles", () => {
     expect(existsSync(built)).toBe(true);
     const css = read(built);
     for (const type of alertTypes) expect(css).toContain(`.alert-${type}`);
-    // Light and dark token sets, with the Secura brand blue as the accent.
+    // Light and dark token sets, with the Archscape brand blue as the accent.
     for (const token of [
       "--background",
       "--card",
@@ -144,7 +144,7 @@ describe("styles", () => {
   });
 
   it("uses Archscape's neutral primary, radius and button variants", () => {
-    // Near-black primary in light mode, near-white in dark mode; Secura's blue stays as --brand.
+    // Near-black primary in light mode, near-white in dark mode; Archscape's blue stays as --brand.
     expect(tokens).toMatch(/:root\s*{[^}]*--primary: oklch\(0\.205 0 0\)/s);
     expect(tokens).toMatch(/\.dark\s*{[^}]*--primary: oklch\(0\.922 0 0\)/s);
     expect(tokens).toContain("--radius: 0.75rem;");
@@ -205,7 +205,7 @@ describe("styles", () => {
       /\.kc-recovery-codes > li::before \{\s*content: counter\(recovery-code\) "\.";/,
     );
 
-    // Keycloak's own wording is used (Secura's old copy said "wont" and "keep them save").
+    // Keycloak's own wording is used (Archscape's old copy said "wont" and "keep them save").
     const en = read(join(THEME, "login/messages/messages_en.properties"));
     expect(en).not.toContain("recovery-code-config-warning");
   });
@@ -230,7 +230,7 @@ describe("styles", () => {
   it("shares one token file (shadcn variable names) between login and account", () => {
     expect(source).toContain('@import "./theme.css"');
     expect(read(join(ROOT, "account-ui/src/index.css"))).toContain(
-      "secura/common/resources/css/theme.css",
+      "archscape/common/resources/css/theme.css",
     );
     for (const token of ["--primary:", "--primary-foreground:", "--popover:", "--secondary:"]) {
       expect(tokens).toContain(token);
@@ -321,23 +321,23 @@ describe("account console", () => {
     }
   });
 
-  it("translates Secura's own console strings in every account language", () => {
+  it("translates Archscape's own console strings in every account language", () => {
     const dir = join(THEME, "account/messages");
     const keys = [
-      "securaDarkMode",
-      "securaNavigation",
-      "securaPreviousPage",
-      "securaNextPage",
-      "securaManage",
-      "securaQuickSearch",
-      "securaQuickSearchPlaceholder",
-      "securaPages",
-      "securaRecent",
-      "securaNoResults",
-      "securaCollapseSidebar",
-      "securaExpandSidebar",
-      "securaBreadcrumb",
-      "securaAccountMenu",
+      "archscapeDarkMode",
+      "archscapeNavigation",
+      "archscapePreviousPage",
+      "archscapeNextPage",
+      "archscapeManage",
+      "archscapeQuickSearch",
+      "archscapeQuickSearchPlaceholder",
+      "archscapePages",
+      "archscapeRecent",
+      "archscapeNoResults",
+      "archscapeCollapseSidebar",
+      "archscapeExpandSidebar",
+      "archscapeBreadcrumb",
+      "archscapeAccountMenu",
     ];
     for (const file of readdirSync(dir)) {
       for (const key of keys) {
@@ -372,16 +372,16 @@ describe("layout template", () => {
   });
 
   it("labels the light/dark toggle in every login language", () => {
-    expect(template).toContain('aria-label="${msg("securaDarkMode")}"');
+    expect(template).toContain('aria-label="${msg("archscapeDarkMode")}"');
     const dir = join(THEME, "login/messages");
     for (const file of readdirSync(dir)) {
-      expect(read(join(dir, file)), file).toMatch(/^securaDarkMode=\S/m);
+      expect(read(join(dir, file)), file).toMatch(/^archscapeDarkMode=\S/m);
     }
   });
 
   it("translates the layout's own strings in every login language", () => {
     const dir = join(THEME, "login/messages");
-    const keys = ["securaChangeAccount", "securaSkipToContent", "securaFooterNavigation"];
+    const keys = ["archscapeChangeAccount", "archscapeSkipToContent", "archscapeFooterNavigation"];
     for (const file of readdirSync(dir)) {
       for (const key of keys) {
         expect(read(join(dir, file)), `${file} ${key}`).toMatch(new RegExp(`^${key}=\\S`, "m"));
@@ -398,10 +398,10 @@ describe("layout template", () => {
     expect(existsSync(join(THEME, "login/resources/js/select.js"))).toBe(true);
     // Profile selects carry the placeholder the custom trigger shows.
     const commons = read(join(THEME, "login/user-profile-commons.ftl"));
-    expect(commons).toContain('data-placeholder="${msg("securaSelectOne")}"');
+    expect(commons).toContain('data-placeholder="${msg("archscapeSelectOne")}"');
     const dir = join(THEME, "login/messages");
     for (const file of readdirSync(dir)) {
-      expect(read(join(dir, file)), file).toMatch(/^securaSelectOne=\S/m);
+      expect(read(join(dir, file)), file).toMatch(/^archscapeSelectOne=\S/m);
     }
     // The popover and trigger styles exist, and the native select is only hidden, not removed.
     for (const rule of [
@@ -435,7 +435,7 @@ describe("layout template", () => {
 
   it("lays long profile forms out in two columns, with wide fields spanning both", () => {
     const commons = read(join(THEME, "login/user-profile-commons.ftl"));
-    expect(commons).toContain("properties.securaProfileTwoColumnsFrom");
+    expect(commons).toContain("properties.archscapeProfileTwoColumnsFrom");
     expect(commons).toContain('<div class="kc-profile-fields" data-columns="');
     expect(commons).toContain("class=fullWidth?then('kc-field-full', '')");
     expect(commons).toContain(
@@ -446,7 +446,7 @@ describe("layout template", () => {
       '<#macro group name label error="" required=false class="">',
     );
     expect(read(join(THEME, "login/theme.properties"))).toMatch(
-      /^securaProfileTwoColumnsFrom=\d+$/m,
+      /^archscapeProfileTwoColumnsFrom=\d+$/m,
     );
 
     // The macro owns its wrapper: callers no longer add one (register.ftl's opened once per field).
@@ -480,7 +480,7 @@ describe("layout template", () => {
     expect(base).toContain("cursor: not-allowed;");
     expect(tailwindCss).toContain('@import "./theme.css";');
     expect(read(join(ROOT, "account-ui/src/index.css"))).toContain(
-      '@import "../../secura/common/resources/css/theme.css";',
+      '@import "../../archscape/common/resources/css/theme.css";',
     );
   });
 

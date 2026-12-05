@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
-// select.js is a classic script: importing it runs it and sets window.SecuraSelect.
+// select.js is a classic script: importing it runs it and sets window.ArchscapeSelect.
 async function load() {
   vi.resetModules();
-  window.__SECURA_SELECT_MANUAL__ = true;
-  await import("../secura/login/resources/js/select.js?" + Math.random());
-  return window.SecuraSelect;
+  window.__ARCHSCAPE_SELECT_MANUAL__ = true;
+  await import("../archscape/login/resources/js/select.js?" + Math.random());
+  return window.ArchscapeSelect;
 }
 
 function mount(html) {
@@ -38,46 +38,46 @@ const PROFILE = `
     </select>
   </form>`;
 
-let SecuraSelect;
+let ArchscapeSelect;
 beforeEach(async () => {
-  SecuraSelect = await load();
+  ArchscapeSelect = await load();
 });
 
 afterEach(() => {
   document.body.innerHTML = "";
-  delete window.SecuraSelect;
-  delete window.__SECURA_SELECT_MANUAL__;
+  delete window.ArchscapeSelect;
+  delete window.__ARCHSCAPE_SELECT_MANUAL__;
 });
 
 describe("helpers", () => {
   it("summarises the chosen options, ignoring the blank one", () => {
     const select = mount(PROFILE);
-    expect(SecuraSelect.summary(select)).toBe("");
+    expect(ArchscapeSelect.summary(select)).toBe("");
     select.value = "ops";
-    expect(SecuraSelect.summary(select)).toBe("Operations");
+    expect(ArchscapeSelect.summary(select)).toBe("Operations");
   });
 
   it("finds options by typed prefix, wrapping and skipping disabled ones", () => {
     const options = Array.from(mount(LOCALE).options);
-    expect(SecuraSelect.typeahead(options, "it", 0)).toBe(4);
-    expect(SecuraSelect.typeahead(options, "D", 2)).toBe(0); // wraps around
-    expect(SecuraSelect.typeahead(options, "fr", 0)).toBe(-1); // disabled
-    expect(SecuraSelect.typeahead(options, "zz", 0)).toBe(-1);
+    expect(ArchscapeSelect.typeahead(options, "it", 0)).toBe(4);
+    expect(ArchscapeSelect.typeahead(options, "D", 2)).toBe(0); // wraps around
+    expect(ArchscapeSelect.typeahead(options, "fr", 0)).toBe(-1); // disabled
+    expect(ArchscapeSelect.typeahead(options, "zz", 0)).toBe(-1);
   });
 
   it("moves to the next enabled option and stops at the ends", () => {
     const options = Array.from(mount(LOCALE).options);
-    expect(SecuraSelect.move(options, 2, 1)).toBe(4); // skips disabled Français
-    expect(SecuraSelect.move(options, 4, 1)).toBe(4);
-    expect(SecuraSelect.move(options, 0, -1)).toBe(0);
-    expect(SecuraSelect.move(options, -1, 1)).toBe(0);
+    expect(ArchscapeSelect.move(options, 2, 1)).toBe(4); // skips disabled Français
+    expect(ArchscapeSelect.move(options, 4, 1)).toBe(4);
+    expect(ArchscapeSelect.move(options, 0, -1)).toBe(0);
+    expect(ArchscapeSelect.move(options, -1, 1)).toBe(0);
   });
 });
 
 describe("enhance", () => {
   it("hides the select and adds an accessible combobox in its place", () => {
     const select = mount(LOCALE);
-    const { trigger, list } = SecuraSelect.enhance(select);
+    const { trigger, list } = ArchscapeSelect.enhance(select);
     expect(select.getAttribute("aria-hidden")).toBe("true");
     expect(select.tabIndex).toBe(-1);
     expect(select.nextElementSibling).toBe(trigger);
@@ -94,13 +94,13 @@ describe("enhance", () => {
 
   it("does not enhance a select twice, and skips data-native", () => {
     mount(LOCALE + "<select data-native><option>x</option></select>");
-    expect(SecuraSelect.enhanceAll()).toHaveLength(1);
-    expect(SecuraSelect.enhanceAll()).toHaveLength(0);
+    expect(ArchscapeSelect.enhanceAll()).toHaveLength(1);
+    expect(ArchscapeSelect.enhanceAll()).toHaveLength(0);
     expect(document.querySelectorAll(".kc-dd-trigger")).toHaveLength(1);
   });
 
   it("shows the placeholder and carries the invalid and required state", () => {
-    const { trigger, list } = SecuraSelect.enhance(mount(PROFILE));
+    const { trigger, list } = ArchscapeSelect.enhance(mount(PROFILE));
     expect(trigger.textContent).toBe("Select an option");
     expect(trigger.hasAttribute("data-placeholder")).toBe(true);
     expect(trigger.getAttribute("aria-invalid")).toBe("true");
@@ -111,7 +111,7 @@ describe("enhance", () => {
   it("is disabled when the select is", () => {
     const select = mount(PROFILE);
     select.disabled = true;
-    const { trigger, list } = SecuraSelect.enhance(select);
+    const { trigger, list } = ArchscapeSelect.enhance(select);
     expect(trigger.disabled).toBe(true);
     trigger.click();
     expect(list.hidden).toBe(true);
@@ -123,7 +123,7 @@ describe("mouse", () => {
     const select = mount(LOCALE);
     const changes = vi.fn();
     select.addEventListener("change", changes);
-    const { trigger, list } = SecuraSelect.enhance(select);
+    const { trigger, list } = ArchscapeSelect.enhance(select);
 
     trigger.click();
     expect(list.hidden).toBe(false);
@@ -144,7 +144,7 @@ describe("mouse", () => {
     const select = mount(LOCALE);
     const changes = vi.fn();
     select.addEventListener("change", changes);
-    const { trigger, list } = SecuraSelect.enhance(select);
+    const { trigger, list } = ArchscapeSelect.enhance(select);
     trigger.click();
     list.querySelectorAll("[role=option]")[1].click();
     expect(changes).not.toHaveBeenCalled();
@@ -152,14 +152,14 @@ describe("mouse", () => {
   });
 
   it("closes on a click outside", () => {
-    const { trigger, list } = SecuraSelect.enhance(mount(LOCALE));
+    const { trigger, list } = ArchscapeSelect.enhance(mount(LOCALE));
     trigger.click();
     document.body.dispatchEvent(new Event("pointerdown", { bubbles: true }));
     expect(list.hidden).toBe(true);
   });
 
   it("focuses the trigger when its label is clicked", () => {
-    const { trigger } = SecuraSelect.enhance(mount(PROFILE));
+    const { trigger } = ArchscapeSelect.enhance(mount(PROFILE));
     document.querySelector("label").click();
     expect(document.activeElement).toBe(trigger);
   });
@@ -168,7 +168,7 @@ describe("mouse", () => {
 describe("keyboard", () => {
   it("opens with ArrowDown, moves, skips disabled options, and picks with Enter", () => {
     const select = mount(LOCALE);
-    const { trigger, list } = SecuraSelect.enhance(select);
+    const { trigger, list } = ArchscapeSelect.enhance(select);
     trigger.focus();
     key(trigger, "ArrowDown");
     expect(list.hidden).toBe(false);
@@ -183,7 +183,7 @@ describe("keyboard", () => {
 
   it("supports Home, End, type-ahead and Escape", () => {
     const select = mount(LOCALE);
-    const { trigger, list } = SecuraSelect.enhance(select);
+    const { trigger, list } = ArchscapeSelect.enhance(select);
     key(trigger, "Enter");
     key(trigger, "End");
     expect(document.getElementById(trigger.getAttribute("aria-activedescendant")).textContent).toBe(
@@ -203,7 +203,7 @@ describe("keyboard", () => {
   });
 
   it("opens on ArrowUp at the last option, and closes on Tab", () => {
-    const { trigger, list } = SecuraSelect.enhance(mount(LOCALE));
+    const { trigger, list } = ArchscapeSelect.enhance(mount(LOCALE));
     key(trigger, "ArrowUp");
     expect(document.getElementById(trigger.getAttribute("aria-activedescendant")).textContent).toBe(
       "Italiano",
@@ -216,7 +216,7 @@ describe("keyboard", () => {
     const select = mount(LOCALE);
     const changes = vi.fn();
     select.addEventListener("change", changes);
-    const { trigger, list } = SecuraSelect.enhance(select);
+    const { trigger, list } = ArchscapeSelect.enhance(select);
     key(trigger, "d");
     expect(select.value).toBe("/de");
     expect(trigger.textContent).toBe("Deutsch");
@@ -234,7 +234,7 @@ describe("multiple", () => {
         <option value="b">Beta</option>
         <option value="c">Gamma</option>
       </select>`);
-    const { trigger, list } = SecuraSelect.enhance(select);
+    const { trigger, list } = ArchscapeSelect.enhance(select);
     expect(list.getAttribute("aria-multiselectable")).toBe("true");
     expect(trigger.textContent).toBe("Select an option");
     trigger.click();
@@ -252,7 +252,7 @@ describe("multiple", () => {
 describe("sync", () => {
   it("follows changes made to the select from code and form resets", async () => {
     const select = mount(PROFILE);
-    const { trigger } = SecuraSelect.enhance(select);
+    const { trigger } = ArchscapeSelect.enhance(select);
     select.value = "eng";
     select.dispatchEvent(new Event("change"));
     expect(trigger.textContent).toBe("Engineering");
@@ -263,7 +263,7 @@ describe("sync", () => {
 
   it("still submits the native value", () => {
     const select = mount(PROFILE);
-    const { trigger, list } = SecuraSelect.enhance(select);
+    const { trigger, list } = ArchscapeSelect.enhance(select);
     trigger.click();
     list.querySelectorAll("[role=option]")[1].click();
     expect(new FormData(select.form).get("dept")).toBe("eng");

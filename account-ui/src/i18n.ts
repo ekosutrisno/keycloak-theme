@@ -8,7 +8,7 @@ type KeyValue = { key: string; value: string };
 
 /**
  * Messages come from Keycloak (`/resources/{realm}/account/{lng}`): the realm's
- * localization overrides, then Secura's account messages, then Keycloak's own.
+ * localization overrides, then Archscape's account messages, then Keycloak's own.
  */
 export function createI18n(environment: AccountEnvironment) {
   const detector: LanguageDetectorModule = {
