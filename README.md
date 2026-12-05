@@ -31,7 +31,7 @@ Enable some Authentcation feature (optional)
 
 This theme focuses on customizing the Standard Login Theme page with full `responsive` support.
 
-CSS Framework: **TailwindCSS v4** (config lives in `eraid.v1/common/resources/css/tailwind.css` via `@theme`; there is no `tailwind.config.js`)
+CSS Framework: **TailwindCSS v4** (config lives in `secura/common/resources/css/tailwind.css` via `@theme`; there is no `tailwind.config.js`)
 
 Customized Pages:
 
@@ -80,7 +80,7 @@ npm run build
 
 ## Build JAR
 
-* If you make any changes and run `npm run dev`, you need to copy and replace the `eraid.v1` folder from the root directory to `theme/eraid.v1`.
+* If you make any changes and run `npm run dev`, you need to copy and replace the `secura` folder from the root directory to `theme/secura`.
 * Ensure that Java (`java -version`) and Maven (`mvn -version`) are installed on your machine.
 * Run `mvn clean package`.
 

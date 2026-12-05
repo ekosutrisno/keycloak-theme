@@ -2,7 +2,7 @@
 layer(base);
 @import 'tailwindcss' source(none);
 
-/* Scan only the eraid.v1 theme (same as the old v3 `content` setting). */
+/* Scan only the secura theme (same as the old v3 `content` setting). */
 @source '../../..';
 /* alert.ftl builds `alert-${message.type}` at runtime, so safelist every variant. */
 @source inline('alert-{success,warning,error,info,general}');

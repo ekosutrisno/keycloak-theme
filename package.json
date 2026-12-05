@@ -1,8 +1,8 @@
 {
   "private": true,
   "scripts": {
-    "dev": "tailwindcss -i ./eraid.v1/common/resources/css/tailwind.css -o ./eraid.v1/common/resources/css/styles.css --watch",
-    "build": "tailwindcss -i ./eraid.v1/common/resources/css/tailwind.css -o ./eraid.v1/common/resources/css/styles.css --minify"
+    "dev": "tailwindcss -i ./secura/common/resources/css/tailwind.css -o ./secura/common/resources/css/styles.css --watch",
+    "build": "tailwindcss -i ./secura/common/resources/css/tailwind.css -o ./secura/common/resources/css/styles.css --minify"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
