@@ -60,6 +60,13 @@
       "_usePromise-Ba099IXb.js"
     ]
   },
+  "_badge-check-MMNmzH_2.js": {
+    "file": "assets/badge-check-MMNmzH_2.js",
+    "name": "badge-check",
+    "imports": [
+      "_usePromise-Ba099IXb.js"
+    ]
+  },
   "_building-complex-Bu4UxqRw.js": {
     "file": "assets/building-complex-Bu4UxqRw.js",
     "name": "building-complex",
@@ -168,13 +175,6 @@
   "_formatDate-DD1juR-x.js": {
     "file": "assets/formatDate-DD1juR-x.js",
     "name": "formatDate"
-  },
-  "_id-card-CBjsTSI6.js": {
-    "file": "assets/id-card-CBjsTSI6.js",
-    "name": "id-card",
-    "imports": [
-      "_usePromise-Ba099IXb.js"
-    ]
   },
   "_info-BlRVovxK.js": {
     "file": "assets/info-BlRVovxK.js",
@@ -382,7 +382,7 @@
     ]
   },
   "src/main.tsx": {
-    "file": "assets/main-BpSXglAO.js",
+    "file": "assets/main-Cy0u13GL.js",
     "name": "main",
     "src": "src/main.tsx",
     "isEntry": true,
@@ -403,7 +403,7 @@
       "_Combination-ChOomBLu.js",
       "_dropdown-menu-DKIpRouY.js",
       "_label-wUj6p5wm.js",
-      "_id-card-CBjsTSI6.js",
+      "_badge-check-MMNmzH_2.js",
       "_building-complex-Bu4UxqRw.js",
       "_link-B0-6ymhz.js",
       "_users-DT153Jti.js"
@@ -421,7 +421,7 @@
       "src/content/ContentComponent.tsx"
     ],
     "css": [
-      "assets/main-CjMsJFTK.css"
+      "assets/main-CLGT5_t9.css"
     ]
   },
   "src/organizations/Organizations.tsx": {
@@ -488,7 +488,7 @@
     ]
   },
   "src/verifiable-credentials/VerifiableCredentials.tsx": {
-    "file": "assets/VerifiableCredentials-DDi-Dhyn.js",
+    "file": "assets/VerifiableCredentials-BXzt0hjM.js",
     "name": "VerifiableCredentials",
     "src": "src/verifiable-credentials/VerifiableCredentials.tsx",
     "isDynamicEntry": true,
@@ -496,7 +496,7 @@
       "_rolldown-runtime-Dl_DZoUm.js",
       "_dialog-CYSIenJr.js",
       "_external-link-ByEwS4dc.js",
-      "_id-card-CBjsTSI6.js",
+      "_badge-check-MMNmzH_2.js",
       "_usePromise-Ba099IXb.js",
       "_useCachedState-CFWe1SYq.js",
       "_alert-dialog-ikbO7BBR.js",

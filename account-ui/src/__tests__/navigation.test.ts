@@ -1,7 +1,7 @@
 import {
   BuildingComplexIcon,
   FileIcon,
-  IdCardIcon,
+  BadgeCheckIcon,
   KeyRoundIcon,
   LinkIcon,
   UserRoundIcon,
@@ -156,7 +156,7 @@ describe("navIcon", () => {
   it("uses the same icon as the page it opens", () => {
     // Linked accounts' Link/Unlink buttons and the credentials empty state use these too.
     expect(navIcon({ path: "account-security/linked-accounts" })).toBe(LinkIcon);
-    expect(navIcon({ path: "verifiable-credentials" })).toBe(IdCardIcon);
+    expect(navIcon({ path: "verifiable-credentials" })).toBe(BadgeCheckIcon);
     expect(navIcon({ path: "organizations" })).toBe(BuildingComplexIcon);
     expect(navIcon({ path: "groups" })).toBe(UsersIcon);
   });

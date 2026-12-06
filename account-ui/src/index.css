@@ -4,6 +4,8 @@
 @import "../../archscape/common/resources/css/theme.css";
 /* The badges, shared with the login pages. */
 @import "../../archscape/common/resources/css/badge.css" layer(components);
+/* The scrollbars, shared with the login pages. */
+@import "../../archscape/common/resources/css/scrollbar.css" layer(base);
 
 /* The console adds `.dark` to <html>, as the login pages do, from the shared `theme` setting. */
 @custom-variant dark (&:where(.dark, .dark *));

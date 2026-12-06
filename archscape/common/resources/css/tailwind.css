@@ -2,6 +2,7 @@
 /* Design tokens, shared with the account console (account-ui/src/index.css). */
 @import "./theme.css";
 @import "./badge.css" layer(components);
+@import "./scrollbar.css" layer(base);
 
 /* Scan only the archscape theme (same as the old v3 `content` setting). */
 @source '../../..';
@@ -1536,4 +1537,264 @@ select.kc-dd-native,
 .kc-powered svg {
   width: 1rem;
   height: 1rem;
+}
+
+/*
+  Terms and Conditions (terms.ftl): the realm's terms in a panel that scrolls, with a shadow at
+  an edge only while there is more to read past it (the "local" backgrounds cover the shadows
+  when scrolled to that end).
+*/
+.kc-terms {
+  --terms-bg: color-mix(in oklab, var(--muted) 55%, var(--card));
+  max-height: 16rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.875rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(var(--terms-bg) 30%, transparent) top / 100% 2.5rem no-repeat local,
+    linear-gradient(transparent, var(--terms-bg) 70%) bottom / 100% 2.5rem no-repeat local,
+    radial-gradient(farthest-side at 50% 0, rgb(0 0 0 / 0.12), transparent) top / 100% 0.75rem
+      no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.12), transparent) bottom / 100% 0.75rem
+      no-repeat scroll,
+    var(--terms-bg);
+}
+
+.dark .kc-terms {
+  background:
+    linear-gradient(var(--terms-bg) 30%, transparent) top / 100% 2.5rem no-repeat local,
+    linear-gradient(transparent, var(--terms-bg) 70%) bottom / 100% 2.5rem no-repeat local,
+    radial-gradient(farthest-side at 50% 0, rgb(0 0 0 / 0.5), transparent) top / 100% 0.75rem
+      no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.5), transparent) bottom / 100% 0.75rem
+      no-repeat scroll,
+    var(--terms-bg);
+}
+
+.kc-terms:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* A realm's own terms may be HTML: give its parts some rhythm. */
+.kc-terms > * + * {
+  margin-top: 0.75rem;
+}
+
+.kc-terms :is(h1, h2, h3, h4) {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.kc-terms :is(ul, ol) {
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+
+.kc-terms ol {
+  list-style: decimal;
+}
+
+/*
+  Legal pages (login/resources/legal/*.html): the Terms of Service and Privacy Policy a client
+  can link to. A header with tabs between the two, then the document in the card shell with an
+  "On this page" list beside it on wide screens.
+*/
+.kc-legal {
+  flex: 1;
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 2.5rem 1rem 4rem;
+}
+
+.kc-legal:focus {
+  outline: none;
+}
+
+.kc-legal-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 42rem;
+  margin-bottom: 2rem;
+}
+
+.kc-legal-tabs {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  margin-bottom: 0.5rem;
+  background-color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius-lg) + 0.25rem);
+}
+
+.kc-legal-tabs a {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  border-radius: var(--radius-lg);
+  transition:
+    color 150ms,
+    background-color 150ms;
+}
+
+.kc-legal-tabs a:hover {
+  color: var(--foreground);
+}
+
+.kc-legal-tabs a[aria-current="page"] {
+  color: var(--foreground);
+  background-color: var(--card);
+  box-shadow: var(--card-shadow);
+}
+
+.kc-legal-title {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.kc-legal-intro {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+.kc-legal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.kc-legal-layout {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .kc-legal-layout {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+
+.kc-legal-toc {
+  display: none;
+}
+
+@media (min-width: 56rem) {
+  .kc-legal-toc {
+    position: sticky;
+    top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+.kc-legal-toc ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  border-inline-start: 1px dashed color-mix(in oklab, var(--foreground) 18%, transparent);
+}
+
+.kc-legal-toc a {
+  display: block;
+  padding: 0.3125rem 0 0.3125rem 0.875rem;
+  margin-inline-start: -1px;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  border-inline-start: 1px solid transparent;
+}
+
+.kc-legal-toc a:hover {
+  color: var(--foreground);
+  border-color: var(--foreground);
+}
+
+.kc-legal-article {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 40rem) {
+  .kc-legal-article {
+    padding: 1.25rem;
+  }
+}
+
+.kc-legal-article section {
+  scroll-margin-top: 1.5rem;
+}
+
+.kc-legal-article section + section {
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.kc-legal-article h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.kc-legal-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.kc-legal-article p + p,
+.kc-legal-article p + ul,
+.kc-legal-article ul + p {
+  margin-top: 0.75rem;
+}
+
+.kc-legal-article ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+
+.kc-legal-article ul ::marker {
+  color: var(--muted-foreground);
+}
+
+.kc-legal-article strong {
+  font-weight: 600;
+}
+
+.kc-legal-article a {
+  color: var(--link);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 3px;
 }

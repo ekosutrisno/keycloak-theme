@@ -1,0 +1,50 @@
+/*
+  Scrollbars, shared by the login pages (tailwind.css) and the account console (index.css):
+  the same slim, rounded thumb on every OS instead of each system's own.
+
+  Chrome, Edge and Safari draw ::-webkit-scrollbar, which allows the rounded thumb with space
+  around it. Firefox only knows the standard scrollbar-width / scrollbar-color, so those apply
+  only where ::-webkit-scrollbar is unsupported: Chrome 121+ would otherwise let the standard
+  properties win and ignore the rest.
+*/
+:root {
+  --scrollbar-thumb: color-mix(in oklab, var(--foreground) 18%, transparent);
+  --scrollbar-thumb-hover: color-mix(in oklab, var(--foreground) 32%, transparent);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* The transparent border keeps the thumb clear of the edge: it shows as a slim pill. */
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: color-mix(in oklab, var(--foreground) 45%, transparent);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}

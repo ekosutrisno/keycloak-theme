@@ -1,4 +1,4 @@
-import { EllipsisIcon, ExternalLinkIcon, IdCardIcon, ListIcon, Trash2Icon } from "lucide-react";
+import { EllipsisIcon, ExternalLinkIcon, BadgeCheckIcon, ListIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { deleteVerifiableCredential, getVerifiableCredentials } from "@/api/methods";
@@ -112,7 +112,7 @@ export default function VerifiableCredentials() {
     <Page {...header}>
       <Section id="verifiable-credentials" title={t("myVerifiableCredentials")}>
         {credentials.length === 0 ? (
-          <EmptyRow icon={IdCardIcon} message={t("noVerifiableCredentials")} />
+          <EmptyRow icon={BadgeCheckIcon} message={t("noVerifiableCredentials")} />
         ) : (
           <Table
             aria-label={t("verifiableCredentials")}
