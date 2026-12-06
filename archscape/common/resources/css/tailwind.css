@@ -1447,8 +1447,18 @@ select.kc-dd-native,
   gap: 0.5rem;
 }
 
-.kc-card a.kc-link-row {
+.kc-links.kc-links-sm {
+  gap: 0.375rem;
+}
+
+/* A row in the card: a link (welcome, terms), a submit button (the organization picker) or a
+   plain panel (the organization being joined). Only the first two react to the pointer. */
+.kc-card :is(a, button, div).kc-link-row {
   display: flex;
+  width: 100%;
+  text-align: start;
+  font: inherit;
+  background-color: transparent;
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem;
@@ -1462,12 +1472,16 @@ select.kc-dd-native,
     border-color 150ms;
 }
 
-.kc-card a.kc-link-row:hover {
+.kc-card :is(a, button).kc-link-row {
+  cursor: pointer;
+}
+
+.kc-card :is(a, button).kc-link-row:hover {
   background-color: var(--muted);
   border-color: color-mix(in oklab, var(--foreground) 20%, transparent);
 }
 
-.kc-card a.kc-link-row:focus-visible {
+.kc-card :is(a, button).kc-link-row:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
@@ -1488,6 +1502,47 @@ select.kc-dd-native,
 .kc-link-icon svg {
   width: 1rem;
   height: 1rem;
+}
+
+.kc-link-initial {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+/* A tighter row, for lists that can grow (the organization picker): a smaller tile, less
+   padding, and the title and its detail set close together. */
+.kc-card .kc-link-row.kc-link-row-sm {
+  gap: 0.625rem;
+  padding: 0.5rem 0.625rem;
+}
+
+.kc-link-row-sm .kc-link-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-sm);
+}
+
+.kc-link-row-sm .kc-link-initial {
+  font-size: 0.75rem;
+}
+
+.kc-link-row-sm .kc-link-title,
+.kc-link-row-sm .kc-link-desc {
+  line-height: 1.25;
+}
+
+.kc-link-row-sm .kc-link-desc {
+  font-size: 0.75rem;
+}
+
+/* The organization being joined: a quiet panel, not a control. */
+.kc-card div.kc-link-row {
+  background-color: var(--muted);
+}
+
+.kc-card div.kc-link-row .kc-link-icon {
+  background-color: var(--card);
 }
 
 .kc-link-text {

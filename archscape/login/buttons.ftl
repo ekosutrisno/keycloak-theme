@@ -12,8 +12,8 @@
   <button class="btn btn-outline" name="${name}" id="${id}" type="submit">${msg(label)}</button>
 </#macro>
 
-<#macro buttonLink href label id="" class=[""]>
-  <a id="${id}" href="${href}" class="btn btn-outline">${kcSanitize(msg(label))?no_esc}</a>
+<#macro buttonLink href label id="" class=[""] primary=false>
+  <a id="${id}" href="${href}" class="btn ${primary?then('btn-primary','btn-outline')}">${kcSanitize(msg(label))?no_esc}</a>
 </#macro>
 
 <#macro loginButton>
