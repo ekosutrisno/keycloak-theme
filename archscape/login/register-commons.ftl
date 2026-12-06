@@ -1,36 +1,25 @@
 <#import "field.ftl" as field>
+<#import "terms-commons.ftl" as terms>
 <#macro termsAcceptance>
+    <#--
+      The registration form's terms step (the registration flow's "Terms and conditions"):
+      the same panel and links as the Terms and Conditions page, then the agreement checkbox.
+    -->
     <#if termsAcceptanceRequired??>
-        <div class="form-group text-gray-800">
-            <div id="kc-registration-terms-text">
-                <p class="font-semibold">${msg("termsTitle")}</p> 
-                <p class="my-4">${kcSanitize(msg("termsText", realm.displayName))?no_esc}</p>
-                <#if client.attributes.policyUri?? || client.attributes.tosUri??>
-                    <p>
-                        <#if client.attributes.tosUri?? || client.attributes.policyUri??>
-                            ${msg("oauthGrantReview")}
-                        </#if>
-                        <#if client.attributes.tosUri??>
-                            <a class="text-brand-600 capitalize" href="${client.attributes.tosUri}" target="_blank">${msg("oauthGrantTos")}</a>
-                        </#if>
-                        <#if client.attributes.tosUri?? && client.attributes.policyUri??>
-                            &
-                        </#if>
-                        <#if client.attributes.policyUri??>
-                            <a class="text-brand-600 capitalize" href="${client.attributes.policyUri}" target="_blank">${msg("oauthGrantPolicy")}</a>
-                        </#if>
-                    </p>
+        <#assign termsError = messagesPerField.existsError('termsAccepted')>
+        <div class="kc-field-group" role="group" aria-labelledby="kc-registration-terms-title">
+            <p id="kc-registration-terms-title" class="kc-field-group-title">${msg("termsTitle")}</p>
+            <div class="mt-2 flex flex-col gap-3">
+                <@terms.panel name=realm.displayName!realm.name compact=true/>
+                <@terms.links/>
+                <@field.checkbox name="termsAccepted" label=msg("acceptTerms") required=true class=""
+                    invalid=termsError/>
+                <#if termsError>
+                    <span id="input-error-terms-accepted" class="text-sm text-red-600" aria-live="polite">
+                        ${kcSanitize(messagesPerField.get('termsAccepted'))?no_esc}
+                    </span>
                 </#if>
             </div>
-        </div>
-        <div class="form-group text-gray-800">
-            <@field.checkbox name="termsAccepted" label=msg("acceptTerms") class=""
-                invalid=messagesPerField.existsError('termsAccepted')/>
-            <#if messagesPerField.existsError('termsAccepted')>
-                <span id="input-error-terms-accepted" class="text-sm text-red-600" aria-live="polite">
-                    ${kcSanitize(messagesPerField.get('termsAccepted'))?no_esc}
-                </span>
-            </#if>
         </div>
     </#if>
 </#macro>

@@ -1565,6 +1565,11 @@ select.kc-dd-native,
     var(--terms-bg);
 }
 
+/* In the registration form, under the other fields: shorter. */
+.kc-terms-compact {
+  max-height: 11rem;
+}
+
 .dark .kc-terms {
   background:
     linear-gradient(var(--terms-bg) 30%, transparent) top / 100% 2.5rem no-repeat local,
