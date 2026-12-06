@@ -130,7 +130,15 @@ const OVERRIDES = {
   en: ["termsText", "emailUpdateConfirmationBodyHtml", ...PASSKEY_LABELS],
   // Keycloak leaves the one-time code label in English.
   de: ["loginOtpOneTime"],
+  // Plus the authenticator setup heading, which Keycloak words as "Penyiapan Autentikator Seluler".
+  id: [...PASSKEY_LABELS, "loginTotpTitle"],
 };
+/**
+ * Keycloak's Indonesian says "surel", "log masuk"/"log keluar" and "peranti", and keeps « », where
+ * people say "email", "masuk"/"keluar" and "perangkat". Archscape may override a key while
+ * Keycloak's text still has one of these; once Keycloak changes it, the override goes.
+ */
+const STIFF_INDONESIAN = /surel|log (masuk|keluar)|peranti|[«»]/i;
 const CHINESE = {
   "messages_zh_CN.properties": "messages_zh_Hans.properties",
   "messages_zh_TW.properties": "messages_zh_Hant.properties",
@@ -147,8 +155,10 @@ describe.skipIf(!haveJars)("login and email messages stay in step with Keycloak"
           ...OVERRIDES.all,
           ...(OVERRIDES[file.replace(/^messages_|\.properties$/g, "")] ?? []),
         ]);
+        const everyday = (key) =>
+          file === "messages_id.properties" && STIFF_INDONESIAN.test(base[key]);
         const stale = Object.entries(own)
-          .filter(([key]) => key in base && !allowed.has(key))
+          .filter(([key]) => key in base && !allowed.has(key) && !everyday(key))
           .filter(([key, value]) => !(file in CHINESE && value === base[key]))
           .map(([key]) => key);
         expect(stale).toEqual([]);
@@ -163,6 +173,14 @@ describe.skipIf(!haveJars)("login and email messages stay in step with Keycloak"
     const account = read("account");
     for (const key of PASSKEY_LABELS) expect(login[key], key).toBe(account[key]);
     expect(login["webauthn-display-name"]).not.toBe(login["webauthn-passwordless-display-name"]);
+  });
+
+  it("writes Indonesian in everyday words, the same passkey names on login and in the console", () => {
+    const read = (kind) =>
+      parse(readFileSync(join(ROOT, `archscape/${kind}/messages/messages_id.properties`), "utf8"));
+    const own = { ...read("login"), ...read("email"), ...read("account") };
+    expect(Object.entries(own).filter(([, value]) => STIFF_INDONESIAN.test(value))).toEqual([]);
+    for (const key of PASSKEY_LABELS) expect(read("login")[key], key).toBe(read("account")[key]);
   });
 
   it("keeps Archscape's English labels without Keycloak's arrows", () => {

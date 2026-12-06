@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased — Indonesian
+
+- **Indonesian (`id`)** on the sign-in pages, emails, account console and admin console
+  (`locales` in the account, admin and email `theme.properties`; the login theme inherits
+  base's list). Keycloak's own Indonesian covers almost every string, so Archscape adds:
+  - its own keys (sign-in page labels, account console navigation and search);
+  - the strings Keycloak hasn't translated yet (some passkey errors, account notification
+    emails, ending an application session);
+  - everyday words for the labels, titles and short messages on these pages: "email" for
+    "surel", "masuk"/"keluar" for "log masuk"/"log keluar", "perangkat" for "peranti", and
+    no « ». The user is addressed as "Anda", as in Keycloak's text. Long instructions and
+    email bodies keep Keycloak's wording.
+- **Tests:** an Indonesian override of a Keycloak key is allowed only while Keycloak's text
+  still uses one of those words (or for the passkey names and the authenticator setup
+  heading), so an override goes once Keycloak fixes its wording. Archscape's own Indonesian
+  must not use them, and names the two passkey types the same on login and in the console.
+
 ## Unreleased — account console rebuild, no PatternFly
 
 The account console is rebuilt as a React + Tailwind CSS + [shadcn/ui](https://ui.shadcn.com)
@@ -231,8 +248,8 @@ Sources:
 
 ### Not verified / known limits
 
-- **Indonesian (`id`):** Keycloak ships no Indonesian translations, so it can't be
-  tested without adding message files. German stood in as the second locale.
+- **Indonesian (`id`):** see "Indonesian" above; Keycloak does ship Indonesian, and it's
+  now supported and checked in a live flow.
 - **OTP and passkey sign-in:** only the setup pages were rendered. Signing in with
   an existing OTP device or passkey, WebAuthn errors, recovery-code entry, IdP
   linking, terms and the OAuth grant screen were styled but not reached in a live
