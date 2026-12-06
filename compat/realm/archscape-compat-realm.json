@@ -42,6 +42,7 @@
   "users": [
     {
       "username": "compat.user",
+      "realmRoles": ["default-roles-archscape-compat"],
       "email": "compat.user@example.com",
       "emailVerified": true,
       "firstName": "Compat",
@@ -51,6 +52,7 @@
     },
     {
       "username": "compat.otp",
+      "realmRoles": ["default-roles-archscape-compat"],
       "email": "compat.otp@example.com",
       "emailVerified": true,
       "firstName": "Compat",
@@ -74,6 +76,7 @@
     },
     {
       "username": "compat.totpsetup",
+      "realmRoles": ["default-roles-archscape-compat"],
       "email": "compat.totpsetup@example.com",
       "emailVerified": true,
       "firstName": "Compat",
@@ -84,6 +87,7 @@
     },
     {
       "username": "compat.passkey",
+      "realmRoles": ["default-roles-archscape-compat"],
       "email": "compat.passkey@example.com",
       "emailVerified": true,
       "firstName": "Compat",
@@ -94,6 +98,7 @@
     },
     {
       "username": "compat.pwchange",
+      "realmRoles": ["default-roles-archscape-compat"],
       "email": "compat.pwchange@example.com",
       "emailVerified": true,
       "firstName": "Compat",
@@ -104,6 +109,7 @@
     },
     {
       "username": "compat.profile",
+      "realmRoles": ["default-roles-archscape-compat"],
       "email": "compat.profile@example.com",
       "emailVerified": true,
       "firstName": "Compat",
@@ -114,6 +120,7 @@
     },
     {
       "username": "compat.verify",
+      "realmRoles": ["default-roles-archscape-compat"],
       "email": "compat.verify@example.com",
       "emailVerified": false,
       "firstName": "Compat",
@@ -124,6 +131,7 @@
     },
     {
       "username": "compat.reset",
+      "realmRoles": ["default-roles-archscape-compat"],
       "email": "compat.reset@example.com",
       "emailVerified": true,
       "firstName": "Compat",

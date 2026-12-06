@@ -257,6 +257,13 @@ async function resetUsers(base) {
         lastName: seed.lastName,
       }),
     });
+    // Users imported with the realm before it listed realmRoles have no roles, so no account access.
+    const defaults = await (await fetch(`${api}/roles/default-roles-${REALM}`, { headers })).json();
+    await fetch(`${userApi}/role-mappings/realm`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify([defaults]),
+    });
     await fetch(`${userApi}/consents/${CLIENT}`, { method: "DELETE", headers });
     await fetch(`${userApi}/logout`, { method: "POST", headers });
     const seeded = new Set((seed.credentials ?? []).map((c) => c.userLabel ?? c.type));

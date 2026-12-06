@@ -1,5 +1,28 @@
 # Changelog
 
+## 26.8.2
+
+- **Version 26.8.2** in `pom.xml`; the jar is now `archscape-26.8.2.jar`.
+- **`example/`** runs Keycloak 26.8.2 with the built jar (`example/archscape-26.8.2.jar`),
+  uses `KC_BOOTSTRAP_ADMIN_*` in place of the deprecated `KEYCLOAK_ADMIN*`, and moves the
+  smtp4dev web UI to port 5050 (5000 is taken by AirPlay Receiver on macOS).
+- **Sample realm:** the example imports `example/archscape-realm-sample.json` on first start: realm
+  `theme` with registration, terms, passkeys, a GitHub button, four languages, a grouped user profile,
+  the `demo` / `demo123` user and the Acme and Globex organizations. Its mail goes to the example's
+  smtp4dev.
+- **README** rewritten: features, screenshots, compatibility, install, configuration and
+  development, with the deeper notes folded away. 22 new screenshots at 2× resolution as WebP
+  (26–88 KB each) in `.github/screenshots/`, replacing the four PNGs in `public/`.
+- **README: "Make it your brand"**: where the name, logo, favicons, colours and footer come from, and
+  how to replace each, including the dark-mode inversion of the logo.
+- **README** says the account console is built on Keycloak's `keycloak.v3` account theme and keeps
+  its 26.8.2 structure.
+- **Removed unused images**: `common/resources/public/archscape_black.svg`,
+  `login/resources/img/question.svg` and `welcome/resources/background_white.png` (the jar drops
+  from 592 KB to 528 KB).
+- **`compat/`:** test users now get the realm's default roles (the realm import gave them none,
+  so the account console's API calls failed with 401).
+
 ## Unreleased — compatibility tests on Keycloak 26.0 to 26.8
 
 - **`compat/`:** a Docker Compose setup running Keycloak 26.0.8, 26.2.5, 26.4.7, 26.6.4,

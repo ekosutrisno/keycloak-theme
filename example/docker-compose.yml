@@ -1,23 +1,33 @@
-# After cloning this repo go to `/docker` folder and run command `docker compose up -d`
+# Keycloak 26.8.2 with the Archscape theme jar. From this folder, run `docker compose up -d`,
+# then open http://localhost:8888 (admin / admin123). Emails land in http://localhost:5050.
+#
+# On first start Keycloak imports the sample realm "theme" (archscape-realm-sample.json) to show
+# the theme's features: sign in to http://localhost:8888/realms/theme/account as demo / demo123.
+#
+# To use a jar you built yourself (`npm run package`), copy target/archscape-<version>.jar
+# here and change the file name below.
 
 services:
   keycloak:
-    image: quay.io/keycloak/keycloak:26.3.2
+    image: quay.io/keycloak/keycloak:26.8.2
     container_name: keycloak
     volumes:
       - ./keycloak.conf:/opt/keycloak/conf/keycloak.conf
-      - ./archscape-26.3.3-RC2.jar:/opt/keycloak/providers/archscape-26.3.3-RC2.jar
+      - ./archscape-26.8.2.jar:/opt/keycloak/providers/archscape-26.8.2.jar
+      - ./archscape-realm-sample.json:/opt/keycloak/data/import/archscape-realm-sample.json:ro
     environment:
-      KEYCLOAK_ADMIN: admin
-      KEYCLOAK_ADMIN_PASSWORD: admin123
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin123
     ports:
       - "8888:8080"
     command:
       - start-dev
       - --features=preview
+      - --import-realm
   smptpdev:
     image: rnwood/smtp4dev
     container_name: smptpdev
     ports:
-      - "5000:80"
+      # 5000 is taken by AirPlay Receiver on macOS.
+      - "5050:80"
       - "2525:25"
