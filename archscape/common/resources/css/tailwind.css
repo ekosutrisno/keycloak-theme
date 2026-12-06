@@ -529,6 +529,15 @@
 }
 
 /* Password field with its show/hide toggle inside, at the end. */
+/*
+  Edge (and old IE) draw their own reveal button in password fields, so next to ours there
+  were two eyes. Where the field has our toggle, hide the browser's.
+*/
+.kc-password input::-ms-reveal,
+.kc-password input::-ms-clear {
+  display: none;
+}
+
 .kc-password {
   position: relative;
   display: flex;
