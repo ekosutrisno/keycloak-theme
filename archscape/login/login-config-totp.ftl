@@ -2,19 +2,22 @@
 <#import "field.ftl" as field>
 <#import "buttons.ftl" as buttons>
 <#import "password-commons.ftl" as passwordCommons>
-
+<#--
+  Authenticator setup (CONFIGURE_TOTP), as three numbered steps: get an app, add the key (the
+  QR code in a panel, or the key itself and its settings when the user cannot scan), then the
+  device name and the code it shows. Device Name is required once the user already has one
+  authenticator, so the two can be told apart.
+-->
 <@layout.registrationLayout displayRequiredFields=false displayMessage=!messagesPerField.existsError('totp','userLabel'); section>
-<!-- template: login-config-totp.ftl -->
     <#if section = "header">
         ${msg("loginTotpTitle")}
     <#elseif section = "form">
-        <ol id="kc-totp-settings" class="ps-4 flex flex-col gap-2 text-gray-800 list-disc">
+        <ol id="kc-totp-settings" class="kc-steps">
             <li>
                 <p>${msg("loginTotpStep1")}</p>
-
-                <ul id="kc-totp-supported-apps" class="ps-2">
+                <ul id="kc-totp-supported-apps" class="kc-chips">
                     <#list totp.supportedApplications as app>
-                        <li> - ${msg(app)}</li>
+                        <li>${msg(app)}</li>
                     </#list>
                 </ul>
             </li>
@@ -22,89 +25,48 @@
             <#if mode?? && mode = "manual">
                 <li>
                     <p>${msg("loginTotpManualStep2")}</p>
-                    <p><span id="kc-totp-secret-key" class="font-semibold">${totp.totpSecretEncoded}</span></p>
-                    <p><a class="text-brand-500 hover:text-brand-600 transition font-semibold" href="${totp.qrUrl}" id="mode-barcode">${msg("loginTotpScanBarcode")}</a></p>
-                </li>
-                <li class="list-disc">
-                    <p>${msg("loginTotpManualStep3")}</p>
-                    
-                    <ul class="mt-2">
-                        <li id="kc-totp-type">${msg("loginTotpType")}: ${msg("loginTotp." + totp.policy.type)}</li>
-                        <li id="kc-totp-algorithm">${msg("loginTotpAlgorithm")}: ${totp.policy.getAlgorithmKey()}</li>
-                        <li id="kc-totp-digits">${msg("loginTotpDigits")}: ${totp.policy.digits}</li>
-                        <#if totp.policy.type = "totp">
-                            <li id="kc-totp-period">${msg("loginTotpInterval")}: ${totp.policy.period}</li>
-                        <#elseif totp.policy.type = "hotp">
-                            <li id="kc-totp-counter">${msg("loginTotpCounter")}: ${totp.policy.initialCounter}</li>
-                        </#if>
-                    </ul>
+                    <div class="kc-totp-panel">
+                        <code id="kc-totp-secret-key" class="kc-totp-key">${totp.totpSecretEncoded}</code>
+                        <dl class="kc-totp-config">
+                            <div id="kc-totp-type"><dt>${msg("loginTotpType")}</dt><dd>${msg("loginTotp." + totp.policy.type)}</dd></div>
+                            <div id="kc-totp-algorithm"><dt>${msg("loginTotpAlgorithm")}</dt><dd>${totp.policy.getAlgorithmKey()}</dd></div>
+                            <div id="kc-totp-digits"><dt>${msg("loginTotpDigits")}</dt><dd>${totp.policy.digits}</dd></div>
+                            <#if totp.policy.type = "totp">
+                                <div id="kc-totp-period"><dt>${msg("loginTotpInterval")}</dt><dd>${totp.policy.period}</dd></div>
+                            <#elseif totp.policy.type = "hotp">
+                                <div id="kc-totp-counter"><dt>${msg("loginTotpCounter")}</dt><dd>${totp.policy.initialCounter}</dd></div>
+                            </#if>
+                        </dl>
+                        <a href="${totp.qrUrl}" id="mode-barcode" class="text-sm">${msg("loginTotpScanBarcode")}</a>
+                    </div>
                 </li>
             <#else>
                 <li>
                     <p>${msg("loginTotpStep2")}</p>
-                    <img id="kc-totp-secret-qr-code" class="rounded-lg mt-3 border border-border bg-white p-2" src="data:image/png;base64, ${totp.totpSecretQrCode}" alt="${msg("loginTotpStep2")}"><br/>
-                    <p><a class="text-brand-500 hover:text-brand-600 transition font-semibold" href="${totp.manualUrl}" id="mode-manual">${msg("loginTotpUnableToScan")}</a></p>
+                    <div class="kc-totp-panel">
+                        <img id="kc-totp-secret-qr-code" class="kc-totp-qr" src="data:image/png;base64, ${totp.totpSecretQrCode}" alt="${msg("loginTotpStep2")}">
+                        <a href="${totp.manualUrl}" id="mode-manual" class="text-sm">${msg("loginTotpUnableToScan")}</a>
+                    </div>
                 </li>
             </#if>
+
             <li>
                 <p>${msg("loginTotpStep3")}</p>
-                <p>${msg("loginTotpStep3DeviceName")}</p>
+                <form action="${url.loginAction}" id="kc-totp-settings-form" method="post" novalidate="novalidate" class="mt-3">
+                    <@field.input name="userLabel" label=msg("loginTotpDeviceName") required=(totp.otpCredentials?size gte 1) />
+                    <@field.input name="totp" label=msg("authenticatorCode") required=true autocomplete="one-time-code" inputmode="numeric" />
+                    <input type="hidden" id="totpSecret" name="totpSecret" value="${totp.totpSecret}" />
+                    <#if mode??><input type="hidden" id="mode" name="mode" value="${mode}"/></#if>
+                    <@passwordCommons.logoutOtherSessions/>
+                </form>
             </li>
         </ol>
 
-        <form action="${url.loginAction}" class="mt-3" id="kc-totp-settings-form" method="post" novalidate="novalidate">
-            <div id="inp-device-name">
-                <div class="mb-2">
-                    <label for="form-vertical-name">
-                        <span class="text-gray-700 text-sm">${msg("loginTotpDeviceName")}</span><#if totp.otpCredentials?size gte 1>&nbsp;<span class="text-destructive" aria-hidden="true">*</span></#if>
-                    </label>
-                </div>
-                <input type="text" id="userLabel" name="userLabel" autocomplete="off"
-                        aria-invalid="<#if messagesPerField.existsError('userLabel')>true</#if>"
-                        dir="ltr"
-                       
-                />
-                <#if messagesPerField.existsError('userLabel')>
-                    <div class="inline-flex items-center gap-2 mt-1 text-sm">
-                        <@field.errorIcon error=kcSanitize(messagesPerField.get('userLabel'))?no_esc/>
-                        <span id="input-error-otp-label" class="text-gray-700" aria-live="polite">
-                            ${kcSanitize(messagesPerField.get('userLabel'))?no_esc}
-                        </span>
-                    </div>
-                </#if>
-            </div>
-            <div id="inp-otp-code" class="mt-3">
-                <div class="mb-2">
-                    <label for="form-vertical-name">
-                        <span class="text-gray-700 text-sm">${msg("authenticatorCode")}</span>&nbsp;<span class="text-destructive" aria-hidden="true">*</span>
-                    </label>
-                </div>
-                <div class="<#if messagesPerField.existsError('totp')>text-red-600</#if>">
-                    <input type="text" required id="totp" name="totp" autocomplete="one-time-code" inputmode="numeric"
-                           aria-invalid="<#if messagesPerField.existsError('totp')>true</#if>"
-                           dir="ltr"
-                    />
-                </div>
-                <#if messagesPerField.existsError('totp')>
-                    <div class="inline-flex items-center gap-2 mt-1 text-sm">
-                        <span id="input-error-otp-code" class="text-red-600" aria-live="polite">
-                            ${kcSanitize(messagesPerField.get('totp'))?no_esc}
-                        </span>
-                    </div>
-                </#if>
-                <input type="hidden" id="totpSecret" name="totpSecret" value="${totp.totpSecret}" />
-                <#if mode??><input type="hidden" id="mode" name="mode" value="${mode}"/></#if>
-            </div>
-            <@passwordCommons.logoutOtherSessions/>
-
-            <div class="kc-actions">
-                <#if isAppInitiatedAction??>
-                    <@buttons.buttonOutline id="cancelTOTPBtn" name="cancel-aia" label="doCancel" class=[]/>
-                    <@buttons.button id="saveTOTPBtn" label="doSubmit" class=[]/>
-                <#else>
-                    <@buttons.button id="saveTOTPBtn" label="doSubmit" class=[]/>
-                </#if>
-            </div>
-        </form>
+        <@buttons.actionGroup>
+            <#if isAppInitiatedAction??>
+                <button type="submit" form="kc-totp-settings-form" class="btn btn-outline" id="cancelTOTPBtn" name="cancel-aia" value="true">${msg("doCancel")}</button>
+            </#if>
+            <button type="submit" form="kc-totp-settings-form" class="btn btn-primary" id="saveTOTPBtn">${msg("doSubmit")}</button>
+        </@buttons.actionGroup>
     </#if>
 </@layout.registrationLayout>

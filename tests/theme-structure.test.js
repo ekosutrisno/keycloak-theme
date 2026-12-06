@@ -69,7 +69,11 @@ describe("templates", () => {
   it("every theme script loaded by a template exists or comes from the parent theme", () => {
     const own = new Set(readdirSync(join(THEME, "login/resources/js")));
     // Provided by Keycloak's base login theme, not by this theme.
-    const inherited = new Set(["webauthnAuthenticate.js", "webauthnRegister.js"]);
+    const inherited = new Set([
+      "passkeysConditionalAuth.js",
+      "webauthnAuthenticate.js",
+      "webauthnRegister.js",
+    ]);
     const used = templates.flatMap((path) =>
       [...read(path).matchAll(/resourcesPath}\/js\/([\w-]+\.js)/g)].map((m) => m[1]),
     );

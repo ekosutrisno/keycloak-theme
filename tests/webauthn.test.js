@@ -32,6 +32,9 @@ describe.skipIf(!existsSync(BASE_JAR))("passkey templates match Keycloak's scrip
     // allowCredentials and additionalOptions are filled in by the script itself.
     ["webauthn-register", "webauthnRegister", []],
     ["webauthn-authenticate", "webauthnAuthenticate", ["allowCredentials", "additionalOptions"]],
+    // The sign-in pages' passkey button (passkeys.ftl) drives both scripts with one set of inputs.
+    ["passkeys", "webauthnAuthenticate", ["allowCredentials", "additionalOptions", "errmsg"]],
+    ["passkeys", "passkeysConditionalAuth", ["errmsg"]],
   ])("%s holds what %s.js needs", (page, script, filledByScript) => {
     const ftl = template(page);
     const { ids, inputs } = needs(fromJar(`theme/base/login/resources/js/${script}.js`));
@@ -43,7 +46,7 @@ describe.skipIf(!existsSync(BASE_JAR))("passkey templates match Keycloak's scrip
   });
 
   it("writes the script's inputs as JavaScript literals, not hand-quoted strings", () => {
-    for (const page of ["webauthn-register", "webauthn-authenticate"]) {
+    for (const page of ["webauthn-register", "webauthn-authenticate", "passkeys"]) {
       const ftl = template(page);
       expect(ftl).toContain('<#outputformat "JavaScript">');
       expect(ftl).not.toMatch(/:\s*'\$\{/);

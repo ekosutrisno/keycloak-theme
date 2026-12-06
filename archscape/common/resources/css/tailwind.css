@@ -811,6 +811,147 @@
   border-top: 1px solid var(--border);
 }
 
+/*
+  Numbered steps (login-config-totp.ftl): each step's number in a small round badge at the
+  start, its text and controls in a column beside it.
+*/
+.kc-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: kc-step;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+.kc-steps > li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  counter-increment: kc-step;
+}
+
+.kc-steps > li::before {
+  content: counter(kc-step);
+  display: flex;
+  grid-row: span 9;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--foreground);
+  background-color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+}
+
+.kc-steps > li > * {
+  grid-column: 2;
+}
+
+/* The passkeys a user can sign in with (webauthn-authenticate.ftl): compact rows, with a label
+   above when there are several. */
+.kc-passkeys {
+  margin-bottom: 1rem;
+}
+
+.kc-passkeys > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kc-passkeys-label {
+  margin-bottom: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Short names in a row of quiet pills (the authenticator apps). */
+.kc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kc-chips > li {
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  color: var(--muted-foreground);
+  background-color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+}
+
+/* The key to add: the QR code, or the key and its settings, centred in a muted panel. */
+.kc-totp-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.625rem;
+  padding: 1rem;
+  background-color: color-mix(in oklab, var(--muted) 60%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.kc-totp-qr {
+  width: 9rem;
+  height: 9rem;
+  padding: 0.375rem;
+  background-color: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  image-rendering: pixelated;
+}
+
+.kc-totp-key {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.kc-totp-config {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.375rem 1rem;
+  width: 100%;
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.kc-totp-config > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.kc-totp-config dt {
+  color: var(--muted-foreground);
+}
+
+.kc-totp-config dd {
+  margin: 0;
+  font-weight: 500;
+}
+
 /* Field groups space themselves, except inside containers that already use a gap. */
 .kc-card :is(.gap-4, .kc-profile-grid) > .type-input-label {
   margin-bottom: 0;
@@ -1451,9 +1592,10 @@ select.kc-dd-native,
   gap: 0.375rem;
 }
 
-/* A row in the card: a link (welcome, terms), a submit button (the organization picker) or a
-   plain panel (the organization being joined). Only the first two react to the pointer. */
-.kc-card :is(a, button, div).kc-link-row {
+/* A row in the card: a link (welcome, terms), a submit button (the organization picker), a
+   radio's label (the OTP device picker) or a plain panel (the organization being joined). All
+   but the panel react to the pointer. */
+.kc-card :is(a, button, div, label).kc-link-row {
   display: flex;
   width: 100%;
   text-align: start;
@@ -1472,11 +1614,11 @@ select.kc-dd-native,
     border-color 150ms;
 }
 
-.kc-card :is(a, button).kc-link-row {
+.kc-card :is(a, button, label).kc-link-row {
   cursor: pointer;
 }
 
-.kc-card :is(a, button).kc-link-row:hover {
+.kc-card :is(a, button, label).kc-link-row:hover {
   background-color: var(--muted);
   border-color: color-mix(in oklab, var(--foreground) 20%, transparent);
 }
@@ -1632,6 +1774,69 @@ select.kc-dd-native,
 
 [dir="rtl"] .kc-link-arrow {
   transform: scaleX(-1);
+}
+
+/*
+  OTP device picker (login-otp.ftl): a radio group of compact rows. The radio itself is hidden
+  but still focusable; the row shows its state, with a ring indicator at the end that fills in
+  for the chosen device, and a focus ring when the keyboard is on the group.
+*/
+.kc-otp-devices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.kc-otp-devices > legend {
+  margin-bottom: 0.375rem;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.kc-otp-device > input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.kc-card label.kc-link-row.kc-otp-device:has(input:checked) {
+  background-color: var(--muted);
+  border-color: var(--foreground);
+}
+
+.kc-card label.kc-link-row.kc-otp-device:has(input:checked) .kc-link-icon {
+  color: var(--foreground);
+  background-color: var(--card);
+}
+
+.kc-card label.kc-link-row.kc-otp-device:has(input:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.kc-otp-device-check {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid color-mix(in oklab, var(--foreground) 30%, transparent);
+  border-radius: 9999px;
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.kc-otp-device:has(input:checked) .kc-otp-device-check {
+  border: 5px solid var(--foreground);
+  box-shadow: inset 0 0 0 1px var(--card);
 }
 
 .kc-powered {

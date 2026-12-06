@@ -6,11 +6,19 @@
     <#if section = "title">
         title
     <#elseif section = "header">
-        <span class="inline-flex items-center gap-1">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></g></svg>
-            ${kcSanitize(msg("webauthn-registration-title"))?no_esc}
-        </span>
+        ${kcSanitize(msg("webauthn-registration-title"))?no_esc}
     <#elseif section = "form">
+        <#-- What the browser is about to create: a key for this account, on this site (named by the realm,
+             since the WebAuthn policy's relying party name defaults to "keycloak"). -->
+        <div id="kc-webauthn-account" class="kc-link-row kc-link-row-sm">
+            <span class="kc-link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+            </span>
+            <span class="kc-link-text">
+                <span class="kc-link-title truncate">${username}</span>
+                <span class="kc-link-desc truncate">${(realm.displayName)!realm.name}</span>
+            </span>
+        </div>
 
         <form id="register" action="${url.loginAction}" method="post">
             <div>

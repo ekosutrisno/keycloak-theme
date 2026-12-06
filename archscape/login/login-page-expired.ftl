@@ -1,14 +1,18 @@
 <#import "template.ftl" as layout>
+<#import "buttons.ftl" as buttons>
+<#--
+  Page expired: a stale form (Back, a second tab) was sent. One line on what happened, then two
+  ways on as the card's usual action row: start the sign-in again, or carry on from the step
+  the session is really at.
+-->
 <@layout.registrationLayout; section>
     <#if section = "header">
         ${msg("pageExpiredTitle")}
     <#elseif section = "form">
-        <div class="bg-[url(../img/question.svg)] h-64 w-full bg-cover bg-center"></div>
-        <div id="instruction1-restart" class="instruction text-gray-700 flex gap-2 mt-4">
-            ${msg("pageExpiredMsg1")} <a id="loginRestartLink" class="text-brand-600 transition font-medium" href="${url.loginRestartFlowUrl}">${msg("doClickHere")}</a>
-        </div>
-        <div id="instruction1-continue" class="instruction text-gray-700 flex gap-2">
-            ${msg("pageExpiredMsg2")} <a id="loginContinueLink" class="text-brand-600 transition font-medium" href="${url.loginAction}">${msg("doClickHere")}</a>        
-        </div>
+        <p class="text-sm text-muted-foreground">${msg("archscapePageExpired")}</p>
+        <@buttons.actionGroup>
+            <a id="loginRestartLink" href="${url.loginRestartFlowUrl}" class="btn btn-outline">${msg("restartLoginTooltip")}</a>
+            <a id="loginContinueLink" href="${url.loginAction}" class="btn btn-primary">${msg("doContinue")}</a>
+        </@buttons.actionGroup>
     </#if>
 </@layout.registrationLayout>

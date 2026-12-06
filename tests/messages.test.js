@@ -128,6 +128,8 @@ const OVERRIDES = {
   all: ["backToLogin", "backToApplication", "proceedWithAction"],
   // Archscape's own English wording, and names that tell the two passkey types apart.
   en: ["termsText", "emailUpdateConfirmationBodyHtml", ...PASSKEY_LABELS],
+  // Keycloak leaves the one-time code label in English.
+  de: ["loginOtpOneTime"],
 };
 const CHINESE = {
   "messages_zh_CN.properties": "messages_zh_Hans.properties",
@@ -143,7 +145,7 @@ describe.skipIf(!haveJars)("login and email messages stay in step with Keycloak"
         const own = parse(readFileSync(join(dir, file), "utf8"));
         const allowed = new Set([
           ...OVERRIDES.all,
-          ...(file === "messages_en.properties" ? OVERRIDES.en : []),
+          ...(OVERRIDES[file.replace(/^messages_|\.properties$/g, "")] ?? []),
         ]);
         const stale = Object.entries(own)
           .filter(([key]) => key in base && !allowed.has(key))
