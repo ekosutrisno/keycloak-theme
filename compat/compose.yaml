@@ -1,0 +1,64 @@
+# Archscape on several Keycloak 26 releases side by side, for compatibility testing.
+#
+#   docker compose -f compat/compose.yaml up -d      # all versions, plus Mailpit
+#   node compat/run.mjs                              # smoke-test every running version
+#   docker compose -f compat/compose.yaml down -v
+#
+# One release every other minor, plus 26.7: each Keycloak change the theme follows (26.1 dark
+# mode, 26.4 OTP inputs and the passkeys setting, 26.5 plain-text messages, 26.6 RTL and
+# Indonesian, 26.7 new passkey options, 26.8 IdP buttons) has a tested version on each side. The theme is mounted read-only from ../archscape, and each
+# Keycloak imports the same test realm (realm/archscape-compat-realm.json) on start.
+# Local test containers only, reachable from this machine alone: the admin login is admin / admin.
+
+x-keycloak: &keycloak
+  command:
+    [
+      "start-dev",
+      "--import-realm",
+      "--spi-theme-cache-themes=false",
+      "--spi-theme-cache-templates=false",
+    ]
+  environment:
+    KC_BOOTSTRAP_ADMIN_USERNAME: admin
+    KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+  volumes:
+    - ../archscape:/opt/keycloak/themes/archscape:ro
+    - ./realm:/opt/keycloak/data/import:ro
+  depends_on:
+    - mailpit
+
+services:
+  kc-26-0:
+    <<: *keycloak
+    image: quay.io/keycloak/keycloak:26.0.8
+    ports: ["127.0.0.1:18260:8080"]
+
+  kc-26-2:
+    <<: *keycloak
+    image: quay.io/keycloak/keycloak:26.2.5
+    ports: ["127.0.0.1:18262:8080"]
+
+  kc-26-4:
+    <<: *keycloak
+    image: quay.io/keycloak/keycloak:26.4.7
+    ports: ["127.0.0.1:18264:8080"]
+
+  kc-26-6:
+    <<: *keycloak
+    image: quay.io/keycloak/keycloak:26.6.4
+    ports: ["127.0.0.1:18266:8080"]
+
+  kc-26-7:
+    <<: *keycloak
+    image: quay.io/keycloak/keycloak:26.7.2
+    ports: ["127.0.0.1:18267:8080"]
+
+  kc-26-8:
+    <<: *keycloak
+    image: quay.io/keycloak/keycloak:26.8.2
+    ports: ["127.0.0.1:18268:8080"]
+
+  # Catches every email the realms send (password reset, verification), for the email theme.
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:18025:8025"]

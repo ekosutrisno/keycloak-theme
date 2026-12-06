@@ -1,10 +1,28 @@
 # Changelog
 
+## Unreleased — compatibility tests on Keycloak 26.0 to 26.8
+
+- **`compat/`:** a Docker Compose setup running Keycloak 26.0.8, 26.2.5, 26.4.7, 26.6.4,
+  26.7.2 and 26.8.2 side by side with Mailpit, a shared test realm, and `node compat/run.mjs`,
+  which runs 16 smoke checks per version: sign-in and its assets, three languages, errors,
+  registration, password reset, consent, sign-out, OTP, authenticator and passkey setup,
+  required actions, emails, the device flow, passkey sign-in and the account console, plus a
+  scan of the server log. All six pass. See `compat/README.md`.
+- **Fixed on older releases:**
+  - Passkey sign-in (`passkeys.ftl`) failed with a server error on Keycloak 26.4 and 26.6,
+    which don't send `authenticatorAttachment` or `mediation`; both now have defaults.
+  - Passkey registration (`webauthn-register.ftl`) failed on 26.6 and older, which don't send
+    `residentKey`; it now has a default.
+  - The language menu showed a bare "id" on 26.4 and older, which have no Indonesian; it now
+    reads "Indonesian (Bahasa Indonesia)" ("Bahasa Indonesia" on Indonesian pages).
+
 ## Unreleased — Indonesian
 
 - **Indonesian (`id`)** on the sign-in pages, emails, account console and admin console
   (`locales` in the account, admin and email `theme.properties`; the login theme inherits
-  base's list). Keycloak's own Indonesian covers almost every string, so Archscape adds:
+  base's list). Keycloak ships Indonesian from 26.6 (26.4 and older have none, so there only
+  Archscape's own strings are translated). Its Indonesian covers almost every string, so
+  Archscape adds:
   - its own keys (sign-in page labels, account console navigation and search);
   - the strings Keycloak hasn't translated yet (some passkey errors, account notification
     emails, ending an application session);
@@ -248,8 +266,8 @@ Sources:
 
 ### Not verified / known limits
 
-- **Indonesian (`id`):** see "Indonesian" above; Keycloak does ship Indonesian, and it's
-  now supported and checked in a live flow.
+- **Indonesian (`id`):** see "Indonesian" above; Keycloak ships Indonesian from 26.6, and
+  it's now supported and checked in a live flow.
 - **OTP and passkey sign-in:** only the setup pages were rendered. Signing in with
   an existing OTP device or passkey, WebAuthn errors, recovery-code entry, IdP
   linking, terms and the OAuth grant screen were styled but not reached in a live

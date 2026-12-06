@@ -1,0 +1,135 @@
+{
+  "realm": "archscape-compat",
+  "displayName": "Archscape",
+  "enabled": true,
+  "loginTheme": "archscape",
+  "accountTheme": "archscape",
+  "emailTheme": "archscape",
+  "registrationAllowed": true,
+  "resetPasswordAllowed": true,
+  "rememberMe": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "verifyEmail": false,
+  "bruteForceProtected": false,
+  "otpPolicyCodeReusable": true,
+  "internationalizationEnabled": true,
+  "supportedLocales": ["en", "de", "ar", "id"],
+  "defaultLocale": "en",
+  "smtpServer": {
+    "host": "mailpit",
+    "port": "1025",
+    "from": "noreply@example.com",
+    "fromDisplayName": "Archscape"
+  },
+  "clients": [
+    {
+      "clientId": "compat-app",
+      "name": "Compat App",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "consentRequired": true,
+      "redirectUris": ["http://localhost:1/callback"],
+      "webOrigins": ["+"],
+      "attributes": {
+        "oauth2.device.authorization.grant.enabled": "true",
+        "post.logout.redirect.uris": "http://localhost:1/*"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "compat.user",
+      "email": "compat.user@example.com",
+      "emailVerified": true,
+      "firstName": "Compat",
+      "lastName": "User",
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "qapass", "temporary": false }]
+    },
+    {
+      "username": "compat.otp",
+      "email": "compat.otp@example.com",
+      "emailVerified": true,
+      "firstName": "Compat",
+      "lastName": "Otp",
+      "enabled": true,
+      "credentials": [
+        { "type": "password", "value": "qapass", "temporary": false },
+        {
+          "type": "otp",
+          "userLabel": "Phone",
+          "secretData": "{\"value\":\"compatPhoneSecret0001\"}",
+          "credentialData": "{\"subType\":\"totp\",\"digits\":6,\"counter\":0,\"period\":30,\"algorithm\":\"HmacSHA1\"}"
+        },
+        {
+          "type": "otp",
+          "userLabel": "Laptop",
+          "secretData": "{\"value\":\"compatLaptopSecret002\"}",
+          "credentialData": "{\"subType\":\"totp\",\"digits\":6,\"counter\":0,\"period\":30,\"algorithm\":\"HmacSHA1\"}"
+        }
+      ]
+    },
+    {
+      "username": "compat.totpsetup",
+      "email": "compat.totpsetup@example.com",
+      "emailVerified": true,
+      "firstName": "Compat",
+      "lastName": "Totpsetup",
+      "enabled": true,
+      "requiredActions": ["CONFIGURE_TOTP"],
+      "credentials": [{ "type": "password", "value": "qapass", "temporary": false }]
+    },
+    {
+      "username": "compat.passkey",
+      "email": "compat.passkey@example.com",
+      "emailVerified": true,
+      "firstName": "Compat",
+      "lastName": "Passkey",
+      "enabled": true,
+      "requiredActions": ["webauthn-register-passwordless"],
+      "credentials": [{ "type": "password", "value": "qapass", "temporary": false }]
+    },
+    {
+      "username": "compat.pwchange",
+      "email": "compat.pwchange@example.com",
+      "emailVerified": true,
+      "firstName": "Compat",
+      "lastName": "Pwchange",
+      "enabled": true,
+      "requiredActions": ["UPDATE_PASSWORD"],
+      "credentials": [{ "type": "password", "value": "qapass", "temporary": false }]
+    },
+    {
+      "username": "compat.profile",
+      "email": "compat.profile@example.com",
+      "emailVerified": true,
+      "firstName": "Compat",
+      "lastName": "Profile",
+      "enabled": true,
+      "requiredActions": ["UPDATE_PROFILE"],
+      "credentials": [{ "type": "password", "value": "qapass", "temporary": false }]
+    },
+    {
+      "username": "compat.verify",
+      "email": "compat.verify@example.com",
+      "emailVerified": false,
+      "firstName": "Compat",
+      "lastName": "Verify",
+      "enabled": true,
+      "requiredActions": ["VERIFY_EMAIL"],
+      "credentials": [{ "type": "password", "value": "qapass", "temporary": false }]
+    },
+    {
+      "username": "compat.reset",
+      "email": "compat.reset@example.com",
+      "emailVerified": true,
+      "firstName": "Compat",
+      "lastName": "Reset",
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "qapass", "temporary": false }]
+    }
+  ]
+}

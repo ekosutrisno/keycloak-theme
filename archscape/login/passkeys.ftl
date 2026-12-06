@@ -33,8 +33,9 @@
                 userVerification : ${userVerification?c},
                 rpId : ${rpId?c},
                 createTimeout : ${createTimeout?c},
+                <#-- Keycloak 26.6 and older send neither; their scripts don't read them. -->
                 mediation : ${(mediation!'conditional')?c},
-                authenticatorAttachment : ${authenticatorAttachment?c},
+                authenticatorAttachment : ${(authenticatorAttachment!"not specified")?c},
             };
 
             document.addEventListener("DOMContentLoaded", () => initAuthenticate({errmsg : ${msg("passkey-unsupported-browser-text")?c}, ...args}));

@@ -50,7 +50,8 @@
                     attestationConveyancePreference : ${attestationConveyancePreference?c},
                     authenticatorAttachment : ${authenticatorAttachment?c},
                     requireResidentKey : ${requireResidentKey?c},
-                    residentKey : ${residentKey?c},
+                    <#-- Keycloak 26.6 and older send only requireResidentKey. -->
+                    residentKey : ${(residentKey!"not specified")?c},
                     userVerificationRequirement : ${userVerificationRequirement?c},
                     createTimeout : ${createTimeout?c},
                     excludeCredentialIds : ${excludeCredentialIds?c},
